@@ -3,9 +3,9 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'179217ef63e4';
+const VERSION=PREFIX+'09ded887107d';
 const GALLERY=PREFIX+'galeria-264-v1';
-const files=['./','estilo.css','cocina.js','recetas.js','app.js','manifest.webmanifest','olla.svg',
+const files=['./','actualizar.js','estilo.css','cocina.js','recetas.js','app.js','manifest.webmanifest','olla.svg',
   'icono-192.png','icono-512.png','icono-adaptable.png','fonts/dm-sans-latin-wght-normal.woff2',
   'fonts/fraunces-latin-standard-normal.woff2','fonts/fraunces-latin-standard-italic.woff2'];
 const main=new Set(files.map(at));
@@ -37,7 +37,14 @@ self.addEventListener('fetch',ev=>{
    ev.respondWith((async()=>{
      const cached=await (await caches.open(VERSION)).match(href);
      if(req.mode==='navigate'&&url.hostname.endsWith('.chatgpt.site')){
-       try{return await fetch(req)}catch{if(cached)return cached}
+       // Comprueba primero la sesión privada. Mantén juntos HTML y scripts
+       // mientras el navegador instala la nueva versión en segundo plano.
+       try{
+         const live=await fetch(req);
+         if(!cached||!live.ok||live.redirected||!live.headers.get('content-type')?.includes('text/html'))return live;
+         const text=await live.clone().text();
+         return text.includes('id="appPanel"')?cached:live;
+       }catch{if(cached)return cached}
      }
      return cached||fetch(req);
    })());
