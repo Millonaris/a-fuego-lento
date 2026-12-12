@@ -90,6 +90,57 @@ const choices=[73,84,89,85,78,87,95,76,92,86,75,90,81,91,83,74,96,88,77,82,94,80
 const winterIds=[97,100,106,116,114,105,98,120,112,101,108,113,99,110,115,104,111,118,102,107,119,103,109,117];
 const featuredMeals=[[233,'Pollo en salsa','de piquillos'],[257,'Merluza con','pimientos asados'],[246,'Lentejas rojas','con pavo'],[122,'Pollo jalfrezi','con pimientos'],[221,'Pastel de ternera','y boniato'],[191,'Ropa vieja','de ternera'],[171,'Mafé de pollo','y cacahuete'],[224,'Pastel de choclo','y ternera'],[131,'Curry rojo','de pollo'],[97,'Pollo con castañas','y setas'],[116,'Lentejas con pavo','y boniato'],[106,'Ternera a la','bourguignon'],[100,'Albóndigas de pavo','en salsa de setas'],[114,'Alubias con pollo','y berza'],[85,'Pavo con calabaza','y garbanzos'],[90,'Lentejas con pollo','y pimiento asado'],[86,'Ternera a la','jardinera'],[80,'Pollo con boniato','y jengibre'],[31,'Fajitas de pollo','y pimientos'],[55,'Pizza de pollo','barbacoa'],[49,'Tortilla de patata','y cebolla']];
 
+// Cada plato admite solo las guarniciones que encajan con su preparación.
+// Los índices son estables para que las compras y comidas guardadas se conserven.
+function pairings(r){
+ if(r.pie||r.id===54)return [];
+ if([10,26].includes(r.id))return [3];
+ if([52,63,64].includes(r.id))return [6];
+ if([61,62].includes(r.id))return [1,2,4,6];
+ if(!r.stew)return [];
+ const options=[1,2,4,6];
+ if([6,12,14,42,78,100,110,233,238,240,244,257,260,263,264].includes(r.id))options.push(3);
+ if([7,18,30,96].includes(r.id)||r.zone==='México y Centroamérica'||/tortillas? de maíz/i.test(r.side))options.push(7);
+ return options;
+}
+function fixedText(r){
+ if([227,228,229].includes(r.id))return 'Puré de patata incluido';
+ if([221,230].includes(r.id))return 'Boniato incluido';
+ if(r.pie||r.id===54)return 'Pastel sin guarnición extra';
+ if([43,44,45,46,49,50,51,67].includes(r.id))return 'Patata incluida';
+ if([47,65,66,69].includes(r.id))return 'Pasta incluida';
+ if(r.group==='Fajitas')return 'Tortillas incluidas';
+ if(r.group==='Pizzas')return 'Masa incluida';
+ if(r.group==='Bocadillos'||r.id===53)return 'Pan incluido';
+ return 'Se sirve tal cual';
+}
+function pairing(r,f){
+ const x=Number(f.side);
+ if(!x||!r.options.includes(x)||!sides[x])return {x:0,g:0};
+ return {x,g:Math.max(1,Math.min(500,Math.round(Number(f.grams)||sides[x][1])))};
+}
+function compareDish(r,f){
+ const {x,g}=pairing(r,f);
+ if(!x)return r;
+ const [kcal,protein,carbs,fat]=portion(r,x,g);
+ const sideName=norm(sides[x][0]);
+ return {...r,kcal,protein,carbs,fat,sideX:x,sideG:g,products:r.products+' '+sideName,key:r.key+' '+sideName};
+}
+function compareOrder(key,goal){
+ return {
+  amount:(a,b)=>a.amount-b.amount,
+  fat:(a,b)=>a.fat-b.fat,
+  active:(a,b)=>a.active-b.active,
+  time:(a,b)=>a.time-b.time,
+  kcal:(a,b)=>a.kcal-b.kcal,
+  protein:(a,b)=>b.protein-a.protein,
+  carbs:(a,b)=>b.carbs-a.carbs,
+  carbsLow:(a,b)=>a.carbs-b.carbs,
+  carbsGoal:(a,b)=>Math.abs(a.carbs-goal)-Math.abs(b.carbs-goal),
+  az:(a,b)=>a.name.localeCompare(b.name,'es')
+ }[key];
+}
+
 const countries=[...new Set(recipes.filter(r=>r.origin).map(r=>r.origin))].sort((a,b)=>a.localeCompare(b,'es'));
 const zoneNames=['Asia del Sur','Sudeste Asiático','Asia Oriental','África','México y Centroamérica','Caribe','Sudamérica','Europa y Cáucaso'];
 function region(id){
@@ -116,7 +167,7 @@ for(const r of recipes){
  r.group=r.pie?'Horno':r.stew?'Guisos':r.id<=36?'Fajitas':r.id<=41?'Bocadillos':r.id<=48||r.id===53||r.id>=67?'Ensaladas':r.id<=52?'Tortillas':r.id>=55&&r.id<=60?'Pizzas':r.id<=64?'Horno':'Pasta';
  r.cold=!!enFrio[r.id];r.parts=!!porPartes[r.id];
  r.mode=r.cold?'cold':r.parts?'parts':'full';
- r.baseCarb=[221,224,225,227,228,229,230,232].includes(r.id)||(r.id>=31&&r.id<=41)||(r.id>=43&&r.id<=51)||(r.id>=55&&r.id<=60)||(r.id>=65&&r.id<=72);
+ r.options=pairings(r);r.baseCarb=!r.options.length;
  const foodNames=r.ingredients.filter(i=>!i[2].startsWith('caldo')).map(i=>i[2]).join(' ');
  r.beans=/frijoles|gandules|carillas|judías rojas|habichuelas|garbanzos|alubias|lentejas|judiones|judías (blancas|pintas)|habas/.test(foodNames);
  r.key=norm([r.name,foodNames,r.recent?'nuevas recientes nuevas recetas':'',r.group,r.origin||'',r.zone,r.world?'cocinas del mundo internacionales':'',r.pie?'pastel pasteles de carne sin aceite añadido '+r.format:'',/frijoles|habichuelas|judías rojas|carillas/.test(foodNames)?'alubias':'',r.stew?'guisos estofados sin aceite añadido sin sofrito':'',r.winter?'nuevos nuevas invierno invernal':'',r.beans?'legumbres':'',/judiones|judías (blancas|pintas)/.test(foodNames)?'alubias':'',/champiñ|seta/.test(foodNames)?'setas':''].join(' '));
@@ -218,8 +269,15 @@ function locality(r){
  return '<span class="origin">'+ico(r.world?'pin':'bake')+(r.world?r.origin:r.format)+'</span>';
 }
 const types=['Todas','Nuevas','Mundo','Pasteles','Invierno','Guisos','Fajitas','Bocadillos','Ensaladas','Tortillas','Pizzas','Horno','Pasta'];
-function chips(){edition();$('#chips').innerHTML=types.map(n=>`<button class="chip ${filter===n?'active':''}" aria-pressed="${filter===n}" data-filter="${n}">${n}</button>`).join('')}
-function card(r){return `<article class="card"><a href="#receta-${r.id}"><div class="picture"><img src="img/${r.id}.webp" loading="lazy" alt=""><span class="mode ${r.mode}">${ico(r.cold?'fridge':r.parts?'split':'ice')}${storageName[r.mode]}</span><span class="time">${ico('clock')}${r.time} min</span></div>${locality(r)}<h3>${r.name}</h3>${stats(r,false)}${r.parts?'<div class="nextday">'+splitText(r)+'</div>':r.cold?'<div class="nextday fridgeNote">'+enFrio[r.id]+'</div>':''}</a>${fav(r)}</article>`}
+function expandTypes(open){
+ const block=$('#chips'),toggle=$('#moreTypes');
+ block.classList.toggle('expanded',open);
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.innerHTML=(open?'Menos':'Más tipos')+ico('down');
+}
+$('#moreTypes').onclick=()=>expandTypes(!$('#chips').classList.contains('expanded'));
+function chips(){expandTypes(false);edition();$('#chips').innerHTML=types.map(n=>`<button class="chip ${filter===n?'active':''}" aria-pressed="${filter===n}" data-filter="${n}">${n}</button>`).join('')}
+function card(r){return `<article class="card"><a href="#receta-${r.id}"><div class="picture"><img src="img/${r.id}.webp" loading="lazy" alt=""><span class="mode ${r.mode}">${ico(r.cold?'fridge':r.parts?'split':'ice')}${storageName[r.mode]}</span><span class="time">${ico('clock')}${r.time} min</span></div>${locality(r)}<h3>${r.name}</h3>${pairingNote(r)}${stats(r,false)}${r.parts?'<div class="nextday">'+splitText(r)+'</div>':r.cold?'<div class="nextday fridgeNote">'+enFrio[r.id]+'</div>':''}</a>${fav(r)}</article>`}
 // Índices de ingredientes. Un caldo por sí solo no hace que un plato sea de pollo.
 const proteinFamilies={
  'Carne o pescado':s=>/\b(pollo|pavo|ternera|cordero|cerdo|merluza|abadejo|pescadilla|salmon|atun|bonito|bacalao)\b/.test(s),
@@ -233,7 +291,7 @@ const proteinFamilies={
  'Huevo':s=>/\bhuevo m\b|\byema de huevo/.test(s)
 };
 const extras={lean:'Sin aceite añadido',veg:'Sin carne ni pescado',noHot:'Sin chile',fav:'Solo favoritas',ice:'En mi congelador'};
-const limits={time:['Tiempo total',[20,30,45,60,90,120],' min'],active:['Trabajo activo',[10,15,20,25,30],' min'],amount:['Ingredientes',[5,6,7,8,10,12,15],''],fat:['Grasa',[5,8,10,12,15,20,25],' g'],protein:['Proteína',[20,25,30,35,40,45,50],' g'],kcal:['Calorías',[250,300,350,400,450,500,550,600,700],' kcal'],carbs:['Hidratos'],oven:['Horno']};
+const limits={time:['Tiempo total',[20,30,45,60,90,120],' min'],active:['Trabajo activo',[10,15,20,25,30],' min'],amount:['Ingredientes',[5,6,7,8,10,12,15],''],fat:['Grasa',[5,8,10,12,15,20,25],' g'],protein:['Proteína',[20,25,30,35,40,45,50],' g'],kcal:['Calorías',[250,300,350,400,450,500,550,600,700],' kcal'],carbs:['Hidratos'],oven:['Horno'],plate:['Tipo de plato']};
 const suggested=['Pollo','Pavo','Ternera','Cerdo','Cordero','Pescado','Merluza','Pescadilla','Abadejo','Atún','Bacalao','Lentejas','Garbanzos','Alubias','Judiones','Legumbres','Setas','Champiñones','Guisantes','Brócoli','Tomate','Cebolla','Pimiento','Ajo','Zanahoria','Calabaza','Boniato','Patata','Calabacín','Berenjena','Maíz','Puerro','Espinacas','Alcachofas','Coliflor','Huevo','Queso','Cilantro','Limón','Curry','Coco','Almendra','Castañas','Mostaza','Vino','Pimentón','Jengibre'];
 function enrich(r){
  const names=r.ingredients.map(i=>norm(i[2]));
@@ -287,6 +345,7 @@ function balanceLeft(){
  return {kcal:db.goal[0]-db.plan.reduce((n,a)=>n+(a.id&&by(a.id)?portion(by(a.id),a.x||0,a.g||0)[0]:a.values[0]),0),fat:dec(db.goal[3]-plannedFat())};
 }
 function satisfies(r,f,b){
+ if(f.plate==='flex'&&(f.side?!r.sideX:r.baseCarb)||f.plate==='fixed'&&!r.baseCarb)return false;
  if(f.foods.length&&!f.foods.some(k=>r.families.includes(k)))return false;
  if(f.inc.some(x=>!hasIngredient(r,x))||f.exc.some(x=>hasIngredient(r,x,true)))return false;
  if(f.time&&r.time>+f.time||f.active&&r.active>+f.active||f.amount&&r.amount>+f.amount||f.oven&&r.oven!==(f.oven==='yes'))return false;
@@ -301,7 +360,7 @@ function satisfies(r,f,b){
 }
 function matching(f){
  const b=balanceLeft();
- return order.filter(r=>(page!=='favoritas'||isFav(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
+ return (f.side?order.map(r=>compareDish(r,f)):order).filter(r=>(page!=='favoritas'||isFav(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
 }
 function forMode(list){return kind.value?list.filter(r=>r.mode===kind.value):list}
 const refine=$('#refine'),applyButton=$('#applyCriteria'),strip=$('#selections'),familyBox=$('#families');
@@ -381,12 +440,12 @@ function openFilters(){
  draft=clone(criteria);
  const b=balanceLeft();
  $('#myBalance').textContent='Mi día · Quedan '+Math.max(b.kcal,0).toLocaleString('es-ES',{useGrouping:'always'})+' kcal y '+gramsText(Math.max(b.fat,0))+' de grasa';
- const scope=[page==='favoritas'?'Favoritas':'',filter!=='Todas'?filter:'',kind.value?storageTitle[kind.value]:'',zone.value,country.value,query.value].filter(Boolean);
+ const scope=[draft.side?draft.grams+' g de '+shortSides[draft.side]+' si encaja':'',page==='favoritas'?'Favoritas':'',filter!=='Todas'?filter:'',kind.value?storageTitle[kind.value]:'',zone.value,country.value,query.value].filter(Boolean);
  $('#scope').hidden=!scope.length;$('#scope').textContent='Buscando dentro de '+scope.join(' · ');
  for(const el of Object.values(elements))el.value='';
  refreshDraft();refine.showModal();$('.scrollFilters').scrollTop=0;$('.filtersBtn').setAttribute('aria-expanded','true');
 }
-$('#clearCriteria').onclick=()=>{draft=blankFilters();for(const el of Object.values(elements))el.value='';refreshDraft()};
+$('#clearCriteria').onclick=()=>{draft=criteria.side?{...blankFilters(),side:criteria.side,grams:criteria.grams}:blankFilters();for(const el of Object.values(elements))el.value='';refreshDraft()};
 $('#cancelFilters').onclick=()=>refine.close();
 refine.onclose=()=>$('.filtersBtn').setAttribute('aria-expanded','false');
 refine.onclick=e=>{if(e.target===refine)refine.close()};
@@ -396,6 +455,53 @@ for(const el of $$('[data-fast]'))el.onclick=()=>{
  if(criteria[k]===v)delete criteria[k];else criteria[k]=v;
  render();
 };
+const sideChoice=$('#compareSide'),sideAmount=$('#compareGrams'),onlyMatches=$('#onlyMatches');
+function updateComparison(list){
+ const x=Number(criteria.side)||0;
+ const target=average()[2];
+ $('#byTarget').textContent='Cerca de '+target+' g de hidratos';
+ const carbOrder=['carbs','carbsLow','carbsGoal'].includes(sort.value);
+ $('#library').classList.toggle('carbOrder',carbOrder);
+ $('#plateBar').classList.toggle('withSide',!!x);
+ sideChoice.value=String(x);
+ $('#weighCompare').hidden=$('#pairOnly').hidden=!x;
+ onlyMatches.checked=criteria.plate==='flex';
+ if(x&&document.activeElement!==sideAmount)sideAmount.value=criteria.grams||sides[x][1];
+ $('#sortText').textContent=sort.selectedOptions[0]?.text||'Recomendadas';
+ $('#sideText').textContent=sideChoice.selectedOptions[0]?.text||'Sin extra';
+ const text=[];
+ if(x){
+   const count=list.filter(r=>r.sideX).length;
+   if(!list.length)text.push('La guarnición solo se suma a las recetas compatibles.');
+   else if(!count)text.push('Ninguna de estas recetas combina con esa guarnición. Se muestran tal cual.');
+   else text.push('Extra incluido en '+count+' de '+list.length+(list.length===1?' plato.':' platos.')+(count===list.length?'':' El resto se sirve tal cual.'));
+ }
+ if(sort.value==='carbsGoal')text.push('Tu media es de '+target+' g de hidratos por comida según Mi día.');
+ $('#plateHint').textContent=text.join(' ');
+ $('#plateHint').hidden=!text.length;
+}
+sideChoice.onchange=()=>{
+ const x=Number(sideChoice.value);
+ if(x){criteria.side=x;criteria.grams=sides[x][1]}
+ else{delete criteria.side;delete criteria.grams}
+ render();
+};
+onlyMatches.onchange=()=>{criteria.plate=onlyMatches.checked?'flex':'';render()};
+sideAmount.oninput=()=>{
+ if(!criteria.side||!sideAmount.value||!sideAmount.validity.valid)return;
+ criteria.grams=Number(sideAmount.value);render();
+};
+sideAmount.onchange=()=>{
+ if(!criteria.side)return;
+ criteria.grams=Math.max(1,Math.min(500,Math.round(+sideAmount.value||criteria.grams)));
+ sideAmount.value=criteria.grams;render();
+};
+function pairingNote(r){
+ const label=r.sideX?'Con '+r.sideG+' g de '+shortSides[r.sideX]:
+  r.baseCarb?fixedText(r):criteria.side?'Sin ese extra':r.options.length===1?'Admite '+shortSides[r.options[0]]:'Admite guarnición';
+ return '<div class="pairNote '+(r.sideX?'added':r.baseCarb?'fixed':'')+'">'+ico(r.sideX?'check':r.baseCarb?'bake':'plus')+label+'</div>';
+}
+
 function currentPreset(){
  return {criteria:clone(criteria),filter,method:kind.value,showNew,zone:zone.value,country:country.value,sort:sort.value,search:query.value};
 }
@@ -414,6 +520,7 @@ function activeFilters(){
  $('.filtersBtn').classList.toggle('dark',n>0);
  for(const el of $$('[data-fast]'))el.setAttribute('aria-pressed',String(criteria[el.dataset.fast]===(el.dataset.v||true)));
  if(query.value.trim())labels.unshift(['«'+query.value.trim()+'»',()=>{query.value=''}]);
+ if(criteria.side)labels.push([criteria.grams+' g de '+shortSides[criteria.side],()=>{delete criteria.side;delete criteria.grams}]);
  if(sort.value!=='default')labels.push([sort.selectedOptions[0].text,()=>{sort.value='default'}]);
  if(zone.value)labels.push([zone.value,()=>{zone.value='';const keep=country.value;setCountries();country.value=keep}]);
  if(country.value)labels.push([country.value,()=>{country.value=''}]);
@@ -440,11 +547,12 @@ $('#lottery').onclick=()=>{
 function render(){
  let list=matching(criteria);
  updateBar(list);list=forMode(list);
- const sorter={amount:(a,b)=>a.amount-b.amount,fat:(a,b)=>a.fat-b.fat,active:(a,b)=>a.active-b.active,time:(a,b)=>a.time-b.time,kcal:(a,b)=>a.kcal-b.kcal,protein:(a,b)=>b.protein-a.protein,carbs:(a,b)=>b.carbs-a.carbs,az:(a,b)=>a.name.localeCompare(b.name,'es')}[sort.value];
+ updateComparison(list);
+ const sorter=compareOrder(sort.value,average()[2]);
  if(sorter)list.sort(sorter);
  pool=list;$('#lottery').disabled=!pool.length;
  activeFilters();
- $('#results').textContent=criteria.day?'Se tienen en cuenta las calorías y la grasa disponibles en Mi día, sin guarnición extra.':'';
+ $('#results').textContent=criteria.day?'Se tienen en cuenta las calorías y la grasa disponibles en Mi día para el plato que ves.':'';
  $('#heading').innerHTML=(page==='favoritas'?'Mis favoritas':filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':'Explora las recetas')+'<span class="resultnum">'+list.length+'</span>';
  grid.innerHTML=list.map(card).join('')||(page==='favoritas'&&!db.fav.length?empty('heart','Guarda tus platos favoritos','Pulsa el corazón de una receta para encontrarla aquí.'):empty('search','Sin coincidencias','Quita un filtro o prueba con otro ingrediente.',true));
 }
@@ -476,7 +584,7 @@ document.addEventListener('click',e=>{
  if(d.fav){const id=+d.fav;db.fav=isFav(id)?db.fav.filter(x=>x!==id):[...db.fav,id];save();$$('[data-fav="'+id+'"]').forEach(x=>{x.classList.toggle('on',isFav(id));x.setAttribute('aria-pressed',isFav(id))});if((page==='favoritas'||criteria.fav)&&!dialog.open)render()}
  else if(d.slide){slide=(slide+featuredMeals.length+Number(d.slide))%featuredMeals.length;featured();hero.querySelector('[data-slide="'+d.slide+'"]').focus({preventScroll:true})}
  else if('method' in d)pickMethod(d.method);
- else if(d.filter){showNew=false;filter=d.filter;
+ else if(d.filter){expandTypes(false);showNew=false;filter=d.filter;
  edition();if((filter==='Nuevas'||filter==='Invierno'||filter==='Mundo'||filter==='Pasteles'&&kind.value==='cold')&&kind.value!=='full')kind.value='';setLibraryHash();$$('.chip').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()}
  else if('reset'in d){reset();setLibraryHash()}
  else act(d,b);
@@ -493,33 +601,38 @@ function ing(){
  $('#portions').innerHTML=stepper(count,'count');
  $('#foods').innerHTML=cur.ingredients.map(([n,u,k])=>`<li><span>${k}</span><b>${qty(n*count/4,u)}</b></li>`).join('');
  $('#addcart').innerHTML=ico('basket')+(db.cart[cur.id]?(db.cart[cur.id]===count&&garnish===(db.sides[cur.id]?.x||0)&&(!garnish||grams===db.sides[cur.id]?.grams)?'Ver lista de la compra':'Actualizar la compra'):'Añadir a la compra');
- $('#split').innerHTML=batchHTML(cur);
- const btn=$('#addice'),f=splitBatch(cur).ice;
+ const btn=$('#addice');
  btn.innerHTML=ico('ice')+'Anotar '+count+(count===1?' ración':' raciones');
- $('#restice').hidden=!f;
- $('#restice').textContent='Anotar '+f+(f===1?' ración':' raciones')+' del reparto';
- if($('#selection'))total();
+ total();
 }
 function recipe(r){
  cur=r;count=['tandas','plan-invierno'].includes(page)?2:(db.cart[r.id]||(r.cold?2:4));
  const edit=history.state?.mealIndex;
  const old=edit!=null&&page==='dia'&&db.plan[edit]?.id===r.id?db.plan[edit]:null;
- garnish=old?old.x:db.sides[r.id]?.x||0;grams=old?old.g:db.sides[r.id]?.grams||0;
+ const saved=page==='compra'?db.sides[r.id]:null;
+ const fromLibrary=page==='inicio'||page==='favoritas';
+ const selected=old||saved||pairing(r,fromLibrary?criteria:{});
+ garnish=sides[selected.x]?+selected.x:0;
+ grams=garnish?(selected.g||selected.grams||sides[garnish][1]):0;
+ const legacy=garnish&&!r.options.includes(garnish);
+ const available=[0,...r.options,...(legacy?[garnish]:[])];
+ const flexible=!r.baseCarb||legacy;
  $('#sheet').innerHTML=`<div class="bar"><button class="round" data-back aria-label="Cerrar receta">${ico('close')}</button>${fav(r)}</div>
  <img class="cover" src="img/${r.id}.webp" alt="${r.name}"><div class="inset">
- <div class="label">${ico('pot')} ${r.active} min de trabajo activo${r.stew||r.pie?' · Sin aceite añadido':''}</div>${r.recent?"":locality(r)}<h2 id="rtitle">${r.name}</h2><p>${r.desc}</p>${stats(r)}
- <p class="tiny">Tiempo para 4 raciones. Valores por persona con los ingredientes de la receta, sin extras.</p>
+ <div class="label">${ico('pot')} ${r.active} min de trabajo activo${r.stew||r.pie?' · Sin aceite añadido':''}</div>${r.recent?"":locality(r)}<h2 id="rtitle">${r.name}</h2><p>${r.desc}</p><div id="servingStats"></div>
+ <p class="tiny" id="servingCaption"></p>
  <button class="jump" data-jump>${ico(r.cold?'fridge':r.parts?'split':'ice')} ${storageTitle[r.mode]}</button>
  ${r.parts?'<div class="nextday breakdown">'+splitText(r)+'</div>':r.cold?'<div class="nextday breakdown fridgeNote">'+enFrio[r.id]+'</div>':''}
- <div class="storageBox" id="split"></div>
+
  <div class="build"><div class="line"><h3>Tu plato</h3><span class="tiny">Por ración</span></div>
  <p>${plateIntro(r)}</p>
- <div class="line gauge"><label>Guarnición opcional<select id="selection">${sides.map(([name],x)=>'<option value="'+x+'" '+(x===garnish?'selected':'')+'>'+name+'</option>').join('')}</select></label>
+ ${legacy?'<p class="legacySide">Conservamos la guarnición que guardaste antes. Elige «Sin guarnición extra» para retirarla de esta ración.</p>':''}
+ <div class="line gauge" ${flexible?'':'hidden'}><label>Guarnición opcional<select id="selection">${available.map(x=>'<option value="'+x+'" '+(x===garnish?'selected':'')+'>'+sides[x][0]+'</option>').join('')}</select></label>
  <div id="portion-extra" ${garnish?'':'hidden'}><label for="grams">Gramos por persona</label><div class="stepper"><button data-grams="-5" aria-label="Restar cinco gramos">${ico('minus')}</button><input id="grams" type="number" step="1" min="1" max="500" inputmode="numeric" value="${grams||50}"><button data-grams="5" aria-label="Sumar cinco gramos">${ico('plus')}</button></div></div></div>
  <div id="macros" aria-live="polite"></div><p class="tiny" id="extra"></p>
  <div id="targetBand"></div><div class="dayactions"><button class="btn fit" data-fit></button><button class="btn dark" data-plan>${ico('day')} Añadir a mi día</button></div></div>
  <div class="cols"><aside><h3>Ingredientes</h3><div class="line"><strong>Raciones</strong><div id="portions"></div></div><ul id="foods"></ul><p class="tiny">Prueba antes de añadir sal. Pesos en crudo salvo indicación. Ajusta el tamaño del recipiente y cocina por tandas si hace falta.</p><button class="btn dark" id="addcart" data-addcart></button></aside>
- <section><h3>Preparación</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol><h3>Idea para servir</h3><p>${r.side}</p><p class="tiny">Es una sugerencia. El cálculo incluye solo la guarnición que selecciones arriba.</p></section></div>
+ <section><h3>Preparación</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol><h3>Idea para servir</h3><p>${r.side}</p><p class="tiny">${r.baseCarb?'Los acompañamientos sugeridos fuera de la receta no se suman al cálculo.':'La idea para servir es opcional. Solo se suma la guarnición elegida en Tu plato.'}</p></section></div>
  <div class="chill"><h3>${ico(r.cold?'fridge':r.parts?'split':'ice')} ${r.cold?'De la nevera al plato':r.parts?'Qué congelar y qué dejar aparte':'Del congelador al plato'}</h3>
  <h4>${r.cold?'Guarda en frío':'Al congelar'}</h4><p>${r.freeze}</p>
  ${r.mode==='full'&&r.products.includes('garbanzos cocidos')?'<p><strong>Textura de los garbanzos.</strong> Congélalos cubiertos de caldo o salsa. Pueden ablandarse un poco, así que procura que sigan enteros al terminar el guiso.</p>':''}
@@ -528,7 +641,7 @@ function recipe(r){
  <h4>${r.cold?'Al servir':'Al descongelar'}</h4>
  ${r.cold?'':'<p>Pasa una ración del congelador a la nevera la víspera. Espera a que se descongele por completo.</p>'}
  <p>${r.finish}</p><p class="tiny">${r.cold?'Si recalientas, hazlo una sola vez, hasta 75 °C en el centro. Mantén fríos los ingredientes que se sirven en frío.':'Recalienta una sola vez, hasta alcanzar 75 °C en el centro.'+(r.parts&&!r.pie?' Añade después los ingredientes reservados.':'')}</p>
- <div ${r.cold?'hidden':''}><div class="line"><strong>Mi congelador</strong><div class="iceBtns"><button class="btn" id="restice" data-addice="rest"></button><button class="btn dark" id="addice" data-addice="all"></button></div></div><p class="tiny">Puedes ajustar el número de raciones en Mi congelador.</p></div></div></div>`;
+ <div ${r.cold?'hidden':''}><div class="line"><strong>Mi congelador</strong><div class="iceBtns"><button class="btn dark" id="addice" data-addice="all"></button></div></div><p class="tiny">Puedes ajustar el número de raciones en Mi congelador.</p></div></div></div>`;
  if(old){const pb=$('[data-plan]');pb.removeAttribute('data-plan');pb.dataset.pending=edit;pb.innerHTML=ico('check')+'Actualizar mi día'}
  ing();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
  $('#selection').onchange=e=>{garnish=+e.target.value;grams=sides[garnish][1];$('#portion-extra').hidden=!garnish;$('#grams').value=grams||50;ing()};
@@ -556,34 +669,36 @@ const sides=[
 let garnish=0,grams=0;
 function total(){
  const name=sides[garnish][0],v=portion(cur,garnish,grams);
+ $('#servingStats').innerHTML=stats({...cur,kcal:v[0],protein:v[1]});
+ $('#servingCaption').textContent='Tiempo para 4 raciones. Por persona, '+v[2]+' g de hidratos y '+gramsText(v[3])+' de grasa'+(garnish?' con '+grams+' g de '+shortSides[garnish]+'.':cur.baseCarb?'. '+fixedText(cur)+'.':' sin guarnición extra.');
  $('#macros').innerHTML=v.map((x,i)=>'<div><b>'+(i?gramsText(x):x)+'</b><span>'+['kcal','Proteína','Hidratos','Grasa'][i]+'</span></div>').join('');
  const a=Math.round(grams*sides[garnish][2]/100),c=Math.round(grams*sides[garnish][4]/100);
  const avg=average();
  $('#targetBand').innerHTML='<b>Referencia para '+db.meals+' comidas</b><span>'+brief(avg)+'</span>'+fatPreview(v[3]);
  const target=fit();
  const button=$('[data-fit]');
- if(target.g)$('#targetBand').insertAdjacentHTML('beforeend','<small>La cantidad sugerida busca aproximar el plato a '+avg[2]+' g de hidratos. Puedes cambiarla.</small>');
+ if(target.g)$('#targetBand').insertAdjacentHTML('beforeend','<small>La cantidad sugerida acerca el plato a tu media de '+avg[2]+' g de hidratos, con un límite para cada guarnición. Puedes cambiarla.</small>');
  button.disabled=garnish===target.x&&grams===target.g;
  button.innerHTML=(button.disabled?ico('check'):'')+(button.disabled?'Ya incluido ·':'Usar')+' '+target.g+' g de '+shortSides[target.x]+(button.disabled?'':'');
  button.hidden=!target.g;
- $('#extra').textContent=(garnish?'La guarnición suma unas '+a+' kcal y '+c+' g de hidratos. '+sides[garnish][6]+' Para la compra se añadirán '+qty(grams*count,'g')+' de '+name.toLowerCase()+'.':'Estimación de la receta sin extras. Los hidratos se indican sin la fibra. Elige un acompañamiento para ver el total.');
+ $('#extra').textContent=(garnish?'La guarnición suma unas '+a+' kcal y '+c+' g de hidratos. '+sides[garnish][6]+' Para la compra se añadirán '+qty(grams*count,'g')+' de '+name.toLowerCase()+'.':cur.baseCarb?fixedText(cur)+'. Los valores corresponden a una ración del plato completo.':'Valores de la receta sin extras. Elige una guarnición para ver el total.');
 }
 function act(d,b){
  if('fromprep'in d){for(const i of (page==='plan-invierno'?winterPlan:[21,31,49]))db.cart[i]=Math.max(2,db.cart[i]||0);save();location.hash='compra'}
  if('filters'in d)openFilters();
  if('back'in d)closeR();
- if('fit'in d){const t=fit();garnish=t.x;grams=t.g;$('#selection').value=garnish;$('#portion-extra').hidden=false;$('#grams').value=grams;ing()}
+ if('fit'in d){const t=fit();if(!t.g)return;garnish=t.x;grams=t.g;$('#selection').value=garnish;$('#portion-extra').hidden=false;$('#grams').value=grams;ing()}
  if('plan'in d){db.plan.push({id:cur.id,x:garnish,g:grams,values:portion(cur,garnish,grams)});save();location.replace('#dia');notify('Una ración añadida al día')}
  if('drop'in d){db.plan.splice(+d.drop,1);save();dayView()}
  if('demo'in d&&db.plan.length===0){for(let [id,x] of [[10,3],[11,2]]){const {g}=fit(by(id),x);db.plan.push({id,x:g?x:0,g,values:portion(by(id),x,g)})}save();dayView()}
  if('pending'in d){db.plan[+d.pending]={id:cur.id,x:garnish,g:grams,values:portion(cur,garnish,grams)};save();location.replace('#dia')}
  if('jump'in d)dialog.scrollTop+=$('#sheet .chill').getBoundingClientRect().top-dialog.getBoundingClientRect().top-64;
- if(d.count||d.batch){count=Math.max(1,Math.min(12,count+Number(d.count||d.batch)));ing();$(d.count?'#portions [data-count="'+d.count+'"]':'#split [data-batch="'+d.batch+'"]')?.focus({preventScroll:true})}
+ if(d.count){count=Math.max(1,Math.min(12,count+Number(d.count)));ing();$('#portions [data-count="'+d.count+'"]')?.focus({preventScroll:true})}
  if(d.grams){grams=Math.max(1,Math.min(500,grams+Number(d.grams)));$('#grams').value=grams;ing()}
  if('addcart'in d){
    db.cart[cur.id]=count;db.sides[cur.id]={x:garnish,grams};save();location.replace('#compra');
  }
- if('addice'in d&&!cur.cold){db.ice.push({id:cur.id,n:d.addice==='rest'?splitBatch(cur).ice:count,date:Date.now()});save();location.replace('#congelador');notify('Raciones guardadas')}
+ if('addice'in d&&!cur.cold){db.ice.push({id:cur.id,n:count,date:Date.now()});save();location.replace('#congelador');notify('Raciones guardadas')}
  if(d.change!==undefined){let i=+d.i;db.ice[i].n+=Number(d.change);if(db.ice[i].n<=0)db.ice.splice(i,1);save();dashboard()}
  if(d.remove){delete db.cart[d.remove];delete db.sides[d.remove];save();dashboard()}
  if(d.cartchange){db.cart[d.id]=Math.max(1,Math.min(12,db.cart[d.id]+Number(d.cartchange)));save();dashboard()}
@@ -621,7 +736,7 @@ function guide(){
  <h3>Ensaladillas y tortillas</h3><p>Prepara solo lo que vayas a comer hoy y en las siguientes 24 horas. Mantén la ensaladilla fría, reserva la mayonesa comercial para el final y cuaja del todo el huevo de la tortilla. La patata cocida puede quedar harinosa al descongelarse.</p><h3>La noche anterior</h3><p>Descongela una ración en la nevera, nunca en la encimera. Si usas la función de descongelación del microondas, recalienta de inmediato. Remueve, comprueba que todo el plato alcance 75 °C y sírvelo. Recalienta una sola vez. Los minutos de cada ficha se refieren a una ración descongelada y pueden variar.</p>
  <h3>Si también congelas arroz</h3><p>Enfríalo rápido en pequeñas porciones y congélalo aparte dentro de la primera hora. Si lo refrigeras, úsalo en 24 horas. Descongélalo en la nevera, recalienta una sola vez hasta que esté bien caliente en todo el plato y consúmelo de inmediato.</p>
  <h3>Los hidratos de tu plato</h3><p>La lenteja, el garbanzo y la alubia aportan hidratos además de proteína. Elige el acompañamiento según tus preferencias y el resto de tus comidas. Puedes añadir, por ejemplo, arroz integral al pollo y servir las lentejas con pimientos asados.</p>
- <h3>La grasa por ración</h3><p>Los guisos se hacen sin aceite añadido. La carne, los frutos secos y otros ingredientes ya aportan grasa. Los filtros cuentan los gramos estimados de la receta base por persona. Al elegir una guarnición, la ficha te muestra cómo quedaría el total de grasa de Mi día. La media por comida es orientativa.</p><h3>Cómo se calculan los valores</h3><p>Sumamos los ingredientes de la olla y dividimos entre las raciones. Para repartirlas por igual, pesa el guiso sin el recipiente y divide el peso entre el número de táperes. La guarnición seleccionada se calcula por persona y se añade al total del plato. Las cifras son orientativas y dependen de la marca y del corte de carne. Los hidratos se indican sin fibra. Los tiempos se estiman para cuatro raciones. Si la receta lleva vino, cerveza o sidra, el cálculo incluye la cantidad inicial de la bebida.</p>
+ <h3>La grasa por ración</h3><p>Los guisos se hacen sin aceite añadido. La carne, los frutos secos y otros ingredientes ya aportan grasa. Los filtros cuentan los gramos estimados por persona, incluida la guarnición elegida si es compatible. Al elegir una guarnición, la ficha te muestra cómo quedaría el total de grasa de Mi día. La media por comida es orientativa.</p><h3>Cómo se calculan los valores</h3><p>Sumamos los ingredientes de la olla y dividimos entre las raciones. Para repartirlas por igual, pesa el guiso sin el recipiente y divide el peso entre el número de táperes. En el recetario puedes ordenar por más o menos hidratos, o por cercanía a tu media. Elige un extra y compara los platos por ración. Los pasteles, pizzas, bocadillos y demás platos que se sirven tal cual mantienen sus valores. El cálculo usa el peso del arroz cocido, la patata cruda y la pasta seca. Las cifras son orientativas y dependen de la marca y del corte de carne. Los hidratos se indican sin fibra. Los tiempos se estiman para cuatro raciones. Si la receta lleva vino, cerveza o sidra, el cálculo incluye la cantidad inicial de la bebida.</p>
  <h3>Referencias</h3><p><a href="https://nchfp.uga.edu/how/freeze/vegetable/freezing-sweet-potatoes/" target="_blank" rel="noopener">Universidad de Georgia, congelar boniato</a> · <a href="https://www.ndsu.edu/agriculture/extension/publications/pulse-healthful-eating-making-freezer-meals-lentils-chickpeas-and-split-peas" target="_blank" rel="noopener">Universidad Estatal de Dakota del Norte, legumbres</a> · <a href="https://www.bbcgoodfood.com/recipes/best-ever-creamy-mashed-potatoes" target="_blank" rel="noopener">Good Food, puré de patata</a> · <a href="https://www.aesan.gob.es/AECOSAN/docs/documentos/publicaciones/seguridad_alimentaria/congelar_descongelar.pdf" target="_blank" rel="noopener">AESAN, congelar y descongelar en casa</a> · <a href="https://nchfp.uga.edu/how/freeze/thawing-and-preparing-foods-for-serving/" target="_blank" rel="noopener">Universidad de Georgia, recalentado de platos preparados</a> · <a href="https://www.comunidad.madrid/salud/precauciones-tortillas" target="_blank" rel="noopener">Comunidad de Madrid, tortillas</a> · <a href="https://www.comunidad.madrid/salud/aprovechar-restos-comidas" target="_blank" rel="noopener">Comunidad de Madrid, conservación de sobras</a> · <a href="https://www.aesan.gob.es/es/seguridad-alimentaria/higiene-alimentos" target="_blank" rel="noopener">AESAN, higiene alimentaria</a> · <a href="https://www.food.gov.uk/safety-hygiene/home-food-fact-checker" target="_blank" rel="noopener">Food Standards Agency, arroz</a> · <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central, composición de alimentos</a> · <a href="https://www.who.int/es/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">OMS, alimentación saludable</a></p></div>
  <a href="#inicio" class="btn dark plain">Volver a las recetas</a>`;
 }
@@ -655,7 +770,12 @@ for(const r of recipes)if(r.world||r.pie||r.recent){
  const tip=norm(r.side);
  preferred[r.id]=tip.includes('arroz integral')?1:tip.includes('arroz')?2:tip.includes('tortilla')?7:tip.includes('pan')?6:r.world||r.recent?2:6;
 }
-function portion(r,x,g){return r.macro.map((m,i)=>(i===3?dec:Math.round)(m+g*sides[x][i+2]/100))}
+for(const r of recipes){
+ if(!r.options.length)preferred[r.id]=0;
+ else if(!r.options.includes(preferred[r.id]))preferred[r.id]=r.options[0];
+}
+preferred[9]=6;
+function portion(r,x,g){if(!sides[x]||!x){x=0;g=0}return r.macro.map((m,i)=>(i===3?dec:Math.round)(m+g*sides[x][i+2]/100))}
 function plannedFat(skip=-1){
  return dec(db.plan.reduce((sum,entry,index)=>{
   if(index===skip)return sum;
@@ -672,9 +792,11 @@ function fatPreview(fat){
 function average(){return db.goal.map(x=>Math.round(x/db.meals))}
 function brief(v){return v[0]+' kcal · '+v[1]+' g de proteína · '+v[2]+' g de hidratos · '+gramsText(v[3])+' de grasa'}
 function fit(r=cur,x=garnish||preferred[r.id]||6){
- if(r.baseCarb&&!garnish&&r===cur)return {x,g:0};
+ if(!r.options.length||!r.options.includes(x)||!sides[x])return {x:0,g:0};
+ if(r===cur&&!garnish&&(r.beans||[80,97,99,105,170,182,206,208,209].includes(r.id))&&![26,149].includes(r.id))return {x:0,g:0};
  const missing=Math.max(0,db.goal[2]/db.meals-r.macro[2]);
- return {x,g:Math.min(500,Math.round(missing*20/sides[x][4])*5)};
+ const cap=[0,250,250,110,350,0,100,100][x];
+ return {x,g:Math.min(cap,Math.round(missing*20/sides[x][4])*5)};
 }
 function dayView(){
  for(const entry of db.plan)if(entry.id&&by(entry.id))entry.values=portion(by(entry.id),entry.x||0,entry.g||0);
@@ -695,7 +817,7 @@ function dayView(){
  '<div class="demo"><div><b>¿Por dónde empezar?</b><p>Prueba un día con boloñesa de pollo y pasta, y estofado de pavo con arroz. Puedes ajustar la guarnición al abrir cada plato.</p></div><button class="btn" data-demo>Probar ejemplo</button></div>'}
  <details class="edit manualadd"><summary>Añadir otra comida a mano</summary>
  <form id="other"><label>Comida<select name="title"><option>Desayuno</option><option>Media mañana</option><option>Comida</option><option>Merienda</option><option>Cena</option><option>Otro alimento</option></select></label><div class="fields">${fields([],'manual')}</div><button class="btn dark">Añadir al día</button></form></details>
- <p class="saving">Los valores son aproximados. El ajuste automático de la guarnición busca acercarte a la media de hidratos por comida, en saltos de 5 g y hasta 500 g. No ajusta los otros nutrientes. El registro del día y el congelador funcionan por separado.</p><p class="saving">Tu menú y tus ajustes se guardan en este navegador.</p>`;
+ <p class="saving">Los valores son aproximados. El ajuste automático de la guarnición busca acercarte a la media de hidratos por comida, en saltos de 5 g. El máximo sugerido es de 250 g de arroz cocido, 350 g de patata cruda, 110 g de pasta seca o 100 g de pan o tortillas. Puedes ajustar la cantidad a mano. Revisa también los demás nutrientes. El registro del día y el congelador funcionan por separado.</p><p class="saving">Tu menú y tus ajustes se guardan en este navegador.</p>`;
  $('[data-settings]').onclick=()=>{$('#goals').hidden=!$('#goals').hidden};
  const vals=f=>names.map((_,i)=>Number(f.get('v'+i)));
  $('#goals').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);db.meals=Number(f.get('meals'));db.goal=vals(f);save();dayView();notify('Objetivos guardados')};
@@ -710,38 +832,12 @@ function plateIntro(r){
  if(r.id>=257||r.id===253)return 'Congela el pescado con la salsa. Para que conserve su textura, recalienta a fuego suave y mueve la cazuela por las asas.';
  if(r.group==='Pizzas')return 'La masa y los ingredientes de la pizza ya cuentan en el cálculo. Una ración es la parte que te corresponde al dividir la receta.';
  if(r.pie)return r.parts?'Congela el relleno con su salsa y monta la fuente cuando vayas a comer. El cálculo incluye la cobertura.':'La cobertura y el relleno ya cuentan en el cálculo. Puedes congelar y recalentar la porción entera.';
+ if(r.id===54)return 'El pastel se porciona ya montado. Puedes recalentarlo tal cual.';
  if(r.group==='Horno')return 'Congela porciones individuales una vez horneadas y frías. Si te apetece, añade una guarnición al servir.';
  if(r.beans)return 'Las legumbres del guiso ya aportan hidratos y proteína. Puedes servirlo tal cual.';
  return 'Congela el guiso con su salsa. Si te apetece añadir una guarnición, prepárala aparte cuando vayas a comer.';
 }
 
-function splitBatch(r){
- if(page==='plan-invierno'&&count===2){
-  if(r.id===108)return {now:1,fridge:0,ice:1,note:'Come una ración de ternera ahora y congela la otra en cuanto se enfríe. Será la comida de pasado mañana.'};
-  if(r.id===97)return {now:0,fridge:2,ice:0,note:'Refrigera las dos raciones de pollo enseguida. Una es para la cena de hoy y la otra para mañana por la noche, dentro de las 48 horas.'};
-  if(r.id===116)return {now:0,fridge:1,ice:1,note:'Reserva una ración en la nevera para mañana al mediodía. Congela la otra hoy para la cena de pasado mañana.'};
- }
- if(page==='tandas'&&count===2){
-  if(r.id===21)return {now:1,fridge:0,ice:1,note:'Come una ración hoy y congela la otra para pasado mañana, en cuanto se haya enfriado en la nevera.'};
-  if(r.id===31)return {now:0,fridge:1,ice:1,note:'Guarda un relleno en la nevera para mañana y congela el otro hoy para la cena de pasado mañana.'};
-  if(r.id===49)return {now:0,fridge:2,ice:0,note:'Refrigera las dos raciones enseguida. Toma la primera esta noche y la segunda mañana antes de que se cumplan 24 horas.'};
- }
- if([95,253,257,258,259,260,261,262,263,264].includes(r.id))return {now:1,fridge:Math.min(count-1,1),ice:Math.max(count-2,0),note:'Toma la ración de hoy y guarda en frío solo lo que vayas a comer antes de 24 horas. Congela las demás hoy mismo.'};
- const ice=r.cold?0:Math.max(count-2,0);
- const note=r.cold?(count>2?'Para una persona, haz como máximo dos si comes una al día. Reparte las demás entre más personas dentro de las primeras 24 h.':'Mejor sin congelar. Guarda en frío a 4 °C o menos y consume en un máximo de 24 horas.'):(count>2?'Para una persona, reserva una para ahora y otra para mañana. Congela el resto hoy mismo.':'Para una persona, guarda en la nevera solo lo que vayas a comer antes de 48 horas.');
- return {now:1,fridge:count-1-ice,ice,note};
-}
-function batchHTML(r){
- const {now,fridge,ice,note}=splitBatch(r);
- return `<div class="line"><strong>Organiza tu tanda</strong>${stepper(count,'batch')}</div>
- <div class="splitgrid">
- <div><b>${count}</b><span>${count===1?'ración':'raciones'}</span></div>
- <div><b>${now}</b><span>para ahora</span></div>
- <div><b>${fridge}</b><span>en nevera</span></div>
- <div><b>${ice}</b><span>al congelador</span></div></div>
- <p>${note}</p>
- ${!r.cold?'<p>'+r.freeze+'</p>':''}`;
-}
 function prepView(){
  const meal=(id,desc)=>`<a href="#receta-${id}" class="meal"><img src="img/${id}.webp" alt=""><div><strong>${by(id).name}</strong><p>${desc}</p></div></a>`;
  personal.innerHTML=`
@@ -779,4 +875,5 @@ function winterPrep(){
  <p class="saving">Los valores son aproximados y solo incluyen los dos guisos de cada día. En Mi día puedes añadir tus guarniciones y el resto de comidas. La lista de la compra mantiene las cantidades mayores y las guarniciones que ya tengas.</p>`;
 }
 
+for(const x of [2,1,4,3,6,7])sideChoice.add(new Option(sides[x][0],String(x)));
 badge();route();

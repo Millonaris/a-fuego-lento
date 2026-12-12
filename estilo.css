@@ -259,13 +259,13 @@ summary{font-weight:650;cursor:pointer}
 @media(max-width:500px){#chips{display:grid;grid-template-columns:repeat(3,1fr);flex:1}#chips .chip{font-size:.865rem;padding:0 5px}#heading{font-size:1.83rem}.resultnum{font-size:.94rem}.tools .search{padding:0 10px;gap:4px}.tools input{font-size:.94rem}.filtersBtn{font-size:.87rem;padding:0 10px}.filtersBtn svg{width:16px}}
 .preplink{color:var(--bg);font-weight:600;gap:7px;margin-left:10px;font-size:.95rem}
 .preplink:hover{color:var(--butter)}
-.storageBox{margin:20px 0;padding:20px 24px;border:1px solid #d5dfd2;border-radius:20px;background:#edf3eb}
-.storageBox p{font-size:.955rem;margin:6px 0 0}
-.splitgrid{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 16px}
-.splitgrid>div{text-align:center;border-left:1px solid #ccdbcd}
-.splitgrid>div:first-child{border:0}
-.splitgrid b{display:block;font:555 1.65rem Fra,Georgia,serif}
-.splitgrid span{font-size:.93rem}
+
+
+
+
+
+
+
 .iceBtns{display:flex;gap:9px;flex-wrap:wrap}
 .tandas{margin:30px 0 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .meal,.meal img{display:block;width:100%}
@@ -276,7 +276,7 @@ summary{font-weight:650;cursor:pointer}
 #personal .chill p+p{margin-top:12px}
 #personal .chill p{line-height:1.55}
 @media(min-width:761px) and (max-width:950px){.heroText .actions{gap:9px}.preplink{margin-left:2px;font-size:.88rem}.preplink svg{display:none}.heroText .butter{padding:0 20px}}
-@media(max-width:760px){.tandas{display:block}.tandas section{margin-bottom:28px}.meal{display:flex;align-items:start;gap:15px}.meal img{width:30%;aspect-ratio:1.18}.preplink{margin:0;font-size:.89rem}#hero .fav{display:none}.storageBox{padding:16px;margin:20px -3%}.splitgrid span{font-size:.81rem;line-height:1.1;display:block;margin:4px 2px 0}.storageBox .line{flex-wrap:nowrap;gap:2px}.storageBox .line strong{font-size:.94rem}.storageBox .stepper{gap:0}.storageBox .stepper button{width:32px}.preplink svg{display:none}.splitgrid b{font-size:1.3rem}}
+@media(max-width:760px){.tandas{display:block}.tandas section{margin-bottom:28px}.meal{display:flex;align-items:start;gap:15px}.meal img{width:30%;aspect-ratio:1.18}.preplink{margin:0;font-size:.89rem}#hero .fav{display:none}.preplink svg{display:none}}
 @media(max-width:400px){.preplink{font-size:.85rem}.heroText .butter{padding:0 14px;font-size:.92rem}}
 @media(max-width:350px){.heroText .actions{gap:6px}.preplink{font-size:.8rem}#hero .pager{gap:2px;right:4%}.pager .round{width:28px;height:28px}}
 /* Cómo conservar cada plato */
@@ -679,3 +679,221 @@ summary{font-weight:650;cursor:pointer}
 @media(min-width:341px) and (max-width:365px){#appOpen span{display:inline}#appOpen{padding-inline:9px}}
 @media(max-width:355px){.heroText .preplink{font-size:.76rem}#hero .actions .butter{font-size:.87rem;padding:0 10px}}
 @media(min-width:1061px) and (max-width:1279px){#chips{gap:4px}#chips .chip{padding-inline:clamp(6px,.6vw,9px);font-size:.8rem}#library .menu{gap:8px}}
+
+/* Comparación de raciones */
+#library .menu {display:flex;justify-content:start}
+#library .fastBar {margin-bottom:13px}
+#plateBar {display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 20px;padding-top:14px;border-top:1px solid var(--line)}
+#plateBar:has(+.filterStrip:not([hidden])) {margin-bottom:10px}
+#plateBar+.filterStrip {margin-top:0;border-top:0;padding:0}
+.plateSelect,#weighCompare {position:relative;display:flex;align-items:center;gap:10px;min-width:0;background:#fff;border:1px solid #d5dad1;border-radius:14px;padding-left:14px;color:var(--ink);font-weight:655}
+.plateSelect>span,#weighCompare>span {font-size:.84rem;font-weight:530;color:#576b60;white-space:nowrap}
+.plateSelect:focus-within,#weighCompare:focus-within {box-shadow:0 0 0 2px var(--bg),0 0 0 4px #44745e}
+.plateSelect select {height:44px;min-width:0;max-width:100%;padding:0 36px 0 0;font:inherit;font-size:.92rem;cursor:pointer;field-sizing:content;color:inherit;outline:none}
+.plateSelect i {pointer-events:none;position:absolute;right:11px;top:50%;transform:translateY(-50%);display:flex}
+.plateSelect svg {width:17px;height:17px;stroke-width:2}
+.plateSelect:has(option:not(:first-child):checked) {background:#fff5da;border-color:#e4c372;color:#664010}
+.plateSelect:has(option:not(:first-child):checked)>span {color:#76551e}
+#weighCompare {padding-right:14px;min-height:46px}
+#weighCompare div {display:flex;align-items:center;gap:4px}
+#compareGrams {font-size:1rem;font-weight:700;width:60px;border:0;background:transparent;color:inherit;text-align:right;padding:0;outline:none}
+#compareGrams:invalid {color:var(--red)}
+#pairOnly {display:flex;align-items:center;gap:9px;font-size:.91rem;font-weight:620;cursor:pointer;min-height:43px}
+#onlyMatches {accent-color:var(--green);height:18px;width:18px;margin:0}
+#plateHint {color:var(--muted);font-size:.87rem;line-height:1.32;flex:1;min-width:240px}
+.pairNote {display:flex;align-items:center;gap:6px;color:#456753;font-size:.86rem;font-weight:600;line-height:1.3}
+.pairNote svg {width:15px;height:15px}
+.pairNote.fixed {color:#83552a}
+.pairNote.added {color:#14563f;font-weight:700}
+#library.carbOrder .nutrients span:nth-child(3) {background:#fff1c8;color:#754613;border:none;border-radius:9px;box-shadow:0 3px #fff1c8,0 -3px #fff1c8}
+#library.carbOrder .nutrients span:nth-child(3) b {color:#673c12}
+#library.carbOrder .nutrients span:nth-child(4) {border-color:transparent}
+#refine .plateFilter {display:block;margin-top:12px;color:var(--ink);font-size:.88rem;font-weight:650}
+#refine .plateFilter select {display:block;width:100%;margin-top:5px;border:1px solid #d5dad1;background-color:white;border-radius:12px;font-weight:550;padding-left:13px;appearance:auto}
+.build .legacySide {font-size:.9rem}
+@media(min-width:761px) and (max-width:1160px){
+ #plateBar {gap:8px}#plateHint{min-width:200px}
+ .plateSelect>span,#weighCompare>span {font-size:.78rem}
+ .plateSelect,#weighCompare {gap:7px;padding-left:10px}
+}
+@media(max-width:760px){
+ #library .fastBar {margin-bottom:10px}
+ #plateBar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:0;border:0;margin-bottom:15px}
+ #plateBar .plateSelect {display:block;padding:7px 10px 6px;min-height:54px}
+ #plateBar .plateSelect>span {display:block;font-size:.75rem;line-height:1.25}
+ #plateBar .plateSelect select {position:static;width:100%;min-height:24px;height:24px;padding-right:14px;margin:0;font-size:.87rem;line-height:1.2;text-overflow:ellipsis}
+ #plateBar .plateSelect i {right:7px;top:auto;bottom:10px;transform:none}
+ #plateBar .plateSelect svg {width:15px;height:15px}
+ #weighCompare {padding:6px 9px;display:grid;grid-template-columns:1fr auto;gap:0;min-height:45px}
+ #weighCompare>span {white-space:normal;line-height:1.05;font-size:.76rem}
+ #compareGrams {width:45px;padding:0;height:30px}
+ #pairOnly {justify-self:center;gap:6px;font-size:.85rem}
+ #plateHint {grid-column:1/-1;font-size:.815rem;padding-inline:3px;min-width:0}
+ #library .filterStrip .savequery {margin-left:0}
+ #plateBar+.filterStrip [aria-label^="Quitar "] {min-height:32px}
+ .pairNote {font-size:.87rem}
+}
+@media(max-width:375px){
+ #plateBar .plateSelect {padding-inline:9px}#plateBar .plateSelect select {font-size:.82rem}
+ #plateBar .plateSelect i {right:5px}#pairOnly {font-size:.81rem}
+}
+
+/* Controles táctiles y pantallas estrechas */
+#moreTypes,.plateSelect>b {display:none}
+#toast {min-width:0;width:max-content;max-width:90vw}
+html {scroll-padding-top:8px}
+#library .menu {min-width:0}
+#chips {overflow:visible;flex-wrap:wrap}
+#sheet,.row>a,.row>a>div,.row .manual,.meal>div,.tools,.fields>label,.meter,.gauge label,.collectionTitle>div,.balance,.planrow .manual,.card,.pantry span {min-width:0}
+#sheet h2,#sheet li,#sheet p,.row>*,.card h3,.meal,.guide,.advice,.meter,.pantry span {overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1060px) {
+ #library .menu {display:block}
+ #chips {display:flex;gap:6px;flex-wrap:wrap}
+ #chips .chip {flex:1 0 auto;min-height:42px}
+ #plateBar .plateSelect select {max-width:35vw}
+ #plateBar {gap:8px}
+ .head nav{gap:15px}
+ .head .basket {min-height:44px}
+}
+@media(max-width:760px) {
+ html {scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ body {padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ header {padding-top:env(safe-area-inset-top)}
+ .wrap {width:92%}
+ .head {gap:6px}
+ .head .brand {min-width:0;font-size:clamp(1.17rem,5.75vw,1.58rem)}
+ .brand img {width:clamp(30px,9vw,38px);height:auto;margin-right:5px}
+ .head .basket,#appOpen {flex:none;min-height:44px;min-width:44px}
+ .head .basket {padding-inline:9px}
+ .head .basket .badge {margin-left:3px}
+ #appOpen {padding-inline:10px;font-size:.8rem}
+ .head nav{padding-left:max(1%,env(safe-area-inset-left));padding-right:max(1%,env(safe-area-inset-right));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ .head nav a {padding:0 2px;font-size:clamp(.715rem,3.2vw,.86rem);min-width:0}
+ .head nav a[href="#congelador"] {flex:1.55}
+ footer.wrap {padding-bottom:calc(112px + env(safe-area-inset-bottom));margin-top:42px}
+ #toast {bottom:calc(82px + env(safe-area-inset-bottom));padding:10px 18px;font-size:.875rem}
+ #hero .pager {right:4%;gap:5px;bottom:20px}
+ #hero .pager .round {width:41px;height:43px}
+ #hero .heroText {padding-inline:5%}
+ #hero h1,#hero h1 em {white-space:normal;overflow-wrap:anywhere}
+ #hero .actions {gap:10px;margin-right:86px}
+ #hero .actions .butter {white-space:nowrap;min-height:44px;padding-inline:15px;font-size:.91rem}
+ #hero .actions .preplink {font-size:.84rem;white-space:nowrap;min-height:44px}
+ #library .menu {display:grid;grid-template-columns:2fr 1fr;gap:6px;align-items:start;margin:9px 0}
+ #chips {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:6px;padding:0;overflow:visible}
+ #chips:not(.expanded) .chip:not(.active):not([data-filter="Todas"]){display:none}
+ #chips:not(.expanded):has([data-filter="Todas"].active) .chip[data-filter="Nuevas"]{display:flex}
+ #chips .chip,#moreTypes {border-radius:24px;padding:0 5px;font-weight:650;font-size:clamp(.8rem,3.55vw,.9rem);min-width:0;min-height:43px;white-space:normal}
+ #moreTypes {display:flex;gap:4px;padding-inline:4px;border:1px solid #d5dad1;background:white}
+ #moreTypes svg {width:16px;height:16px}
+ #moreTypes[aria-expanded=true] svg {transform:rotate(180deg)}
+ #library .menu:has(.expanded) {grid-template-columns:minmax(0,1fr)}
+ #chips.expanded {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #moreTypes[aria-expanded=true] {border:0;min-height:39px;background:transparent;text-decoration:underline;text-underline-offset:3px}
+ #chips .chip.active {color:white}
+ #library .fastBar button {min-height:42px;line-height:1.15;padding-inline:6px;font-size:clamp(.775rem,3.36vw,.88rem)}
+ #plateBar {align-items:stretch}
+ #plateBar .plateSelect {display:flex;gap:2px;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 23px 8px 11px;min-width:0}
+ #plateBar .plateSelect>b {display:block;font-size:.88rem;line-height:1.24;font-weight:680;overflow-wrap:anywhere}
+ #plateBar .plateSelect i {top:50%;right:6px;bottom:auto;transform:translateY(-50%)}
+ #plateBar .plateSelect select {position:absolute;inset:0;height:100%;width:100%;opacity:0;z-index:1;cursor:pointer;min-height:44px;font-size:1rem}
+ #weighCompare {min-height:48px}
+ #plateBar+.filterStrip {gap:6px;margin-bottom:12px}
+ #plateBar+.filterStrip [aria-label^="Quitar "] {min-height:39px}
+ #plateBar+.filterStrip .removeall,#plateBar+.filterStrip .savequery {min-height:40px}
+ #library .collectionFilters {align-items:stretch}
+ #library .collectionFilters select {min-height:27px}
+ .tools input,.gauge select,.gauge input,#refine input,#refine select,.fields input,.edit select {font-size:1rem}
+ .tools .search input {min-height:42px;flex:1;min-width:0}
+ #library .tools input::placeholder {font-size:.9rem}
+ dialog {max-height:calc(100dvh - env(safe-area-inset-top) - 8px)}
+ #refine {--panel-height:calc(100dvh - env(safe-area-inset-top) - 12px)}
+ #refine .scrollFilters {-webkit-overflow-scrolling:touch}
+ #refine .rFoot {padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ #refine .picks button {min-height:43px}
+ #refine .selectorGrid select {font-size:.92rem;padding-left:9px;padding-right:24px}
+ #refine .selectorGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sheet .inset {padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+ .bar,.rHead {min-height:54px}
+ .stepper button,.row .stepper button,#sheet .stepper button {width:41px;min-height:43px}
+ .build .gauge select,.build .gauge #portion-extra {width:100%;min-width:0}
+ .build .gauge #portion-extra {flex-wrap:wrap;gap:4px 8px}
+ #sheet .build .dayactions button {min-height:48px;height:auto;padding:11px 12px;line-height:1.28}
+ #sheet .build .dayactions {display:grid;grid-template-columns:1fr}
+ #sheet #macros {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #sheet .jump {min-height:44px}
+ .dayactions button,.iceBtns button,.row>a,.pantry label,.stepper,.ref,.balance {max-width:100%}
+ .pantry label {min-height:44px}
+ .inset .cols aside{min-width:0}
+ .inset #foods li {display:flex;align-items:start;gap:12px}
+ .inset #foods li b {white-space:nowrap}
+ .row>a>div {flex:1}
+}
+@media(min-width:500px) and (max-width:760px) {
+ #chips.expanded {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #library .fastBar {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px) {
+ .collectionFilters:has(#zoneBox:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ #library .collectionFilters label {display:flex;align-items:center;gap:8px;padding:7px 12px;min-height:45px}
+ #library .collectionFilters label span {flex:none;font-size:.78rem}
+ #library .collectionFilters label select {flex:1;text-align:right;font-size:.88rem;padding-right:19px}
+ #library .collectionFilters label i {right:9px}
+ #sheet #rtitle {font-size:clamp(1.68rem,8vw,2.2rem)}
+ #sheet .bar {padding-inline:10px}
+ #sheet .stats {flex-wrap:wrap}
+ .line .tools:has(#useSaved:not([hidden])) .search input::placeholder {font-size:.8rem}
+ #sheet .inset .build {margin-top:15px}
+ #appPanel .appTop {gap:9px}
+}
+@media(max-width:380px) {
+ .head .basket:has(.badge:not([hidden])) {padding-inline:7px}
+ .head #appOpen {padding-inline:8px}
+ #hero .actions {gap:6px}
+ #hero .actions .preplink {font-size:.76rem}
+ #hero .actions .butter {font-size:.87rem;padding-inline:12px}
+ #plateBar .plateSelect>b {font-size:.83rem}
+ #weighCompare {padding-inline:8px}
+ #refine .selectorGrid select {font-size:.86rem}
+ #sheet #macros {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 0}
+ #sheet #macros div:nth-child(3){border:0}
+ #sheet #macros b {font-size:1.28rem}
+ #sheet #macros span {font-size:.85rem}
+}
+@media(max-width:350px) {
+ #appOpen span {display:none}
+ #hero .pager {gap:4px}
+ #hero .pager .round {width:38px;height:42px}
+ #hero .actions {margin-right:78px;gap:7px}
+ #hero .actions .butter {padding-inline:10px;font-size:.815rem}
+ #hero .heroText .preplink {font-size:.72rem}
+ #hero .label {font-size:.72rem;letter-spacing:.075em}
+ #refine .selectorGrid {grid-template-columns:1fr}
+ #refine .selectorGrid select {font-size:1rem}
+ #library .tools .filtersBtn {padding-inline:8px}
+ #library .tools .search {padding-inline:7px}
+ .head nav a {font-size:.7rem}
+ #library .methods button {gap:4px;padding-inline:6px}
+ #library .methods button svg {width:16px}
+}
+@media(orientation:landscape) and (max-height:500px) {
+ #refine {--panel-height:calc(100dvh - 8px)}
+ #refine .rHead,#refine .rFoot {padding-block:5px}
+ #refine .rHead h2 {font-size:1.44rem}
+ #refine .rFoot {padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ #refine .rFoot button {min-height:42px;padding-block:6px}
+ #detail,#appPanel {max-height:98dvh}
+ #detail .cover {max-height:40dvh}
+ .head nav a {min-height:44px;height:44px;gap:1px}
+ .head nav a svg {height:18px}
+ .wrap {max-width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px)}
+}
+@media(max-width:390px) {
+ .head:has(.badge:not([hidden])) .brand {font-size:clamp(1.12rem,5.25vw,1.28rem)}
+ .head:has(.badge:not([hidden])) .brand img {max-width:31px}
+ .head:has(.badge:not([hidden])) #appOpen {gap:4px;padding-inline:7px}
+}
+@media(max-width:355px) {
+ .head nav {display:grid;grid-template-columns:1fr .75fr 1fr 1.48fr}
+ .head nav a {letter-spacing:-.02em}
+}

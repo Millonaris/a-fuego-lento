@@ -34,8 +34,8 @@
 <div class="line"><h2 id="heading">Explora las recetas</h2>
 <div class="tools"><div class="search"><i data-ico="search"></i><input id="query" type="search" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente"></div><button id="useSaved" class="btn" aria-label="Aplicar mis filtros guardados" title="Aplicar mis filtros guardados" data-ico="bookmark" hidden></button><button class="btn filtersBtn" data-ico="sort" aria-expanded="false" aria-controls="refine" aria-haspopup="dialog" data-filters>Filtros</button></div></div>
 <div class="methods" id="methods" role="group" aria-label="Conservación"></div>
-<div class="line menu"><div id="chips" aria-label="Tipo de receta"></div>
-<label class="sort"><select id="sort" aria-label="Ordenar recetas"><option value="default">Recomendadas</option><option value="time">Menos tiempo</option><option value="active">Menos trabajo activo</option><option value="amount">Menos ingredientes</option><option value="fat">Menos grasa</option><option value="kcal">Menos calorías</option><option value="protein">Más proteína</option><option value="carbs">Más hidratos</option><option value="az">Nombre A-Z</option></select><i data-ico="down"></i></label>
+<div class="line menu"><div id="chips" aria-label="Tipo de receta"></div><button id="moreTypes" type="button" aria-controls="chips" aria-expanded="false">Más tipos</button>
+
 </div>
 <div class="fastBar">
  <div class="shortcuts" role="group" aria-label="Filtros rápidos">
@@ -46,6 +46,22 @@
   <button data-fast="day" data-ico="day">Cabe en mi día</button>
  </div>
  <button id="lottery" data-ico="dice" title="Elegir una receta al azar de los resultados">Sorpréndeme</button>
+</div>
+<div id="plateBar" role="group" aria-label="Comparar por ración">
+ <label class="plateSelect"><span>Ordenar por</span>
+ <select id="sort" aria-label="Ordenar recetas">
+ <option value="default">Recomendadas</option>
+ <option value="carbs">Más hidratos</option>
+ <option value="carbsLow">Menos hidratos</option>
+ <option value="carbsGoal" id="byTarget">Cerca de mi media</option>
+ <option value="time">Menos tiempo</option><option value="active">Menos trabajo activo</option>
+ <option value="amount">Menos ingredientes</option><option value="fat">Menos grasa</option>
+ <option value="kcal">Menos calorías</option><option value="protein">Más proteína</option><option value="az">Nombre A-Z</option>
+ </select><b id="sortText" aria-hidden="true"></b><i data-ico="down"></i></label>
+ <label class="plateSelect"><span>Guarnición</span><select id="compareSide" aria-label="Guarnición para comparar"><option value="0">Sin extra</option></select><b id="sideText" aria-hidden="true"></b><i data-ico="down"></i></label>
+ <label id="weighCompare" hidden><span>Gramos por ración</span><div><input id="compareGrams" aria-label="Gramos de guarnición por ración" type="number" step="1" min="1" max="500" inputmode="numeric"> g</div></label>
+ <label id="pairOnly" hidden><input type="checkbox" id="onlyMatches">Solo compatibles</label>
+ <small id="plateHint" aria-live="polite"></small>
 </div>
 <div class="filterStrip" id="selections" hidden></div>
 <section class="collection" id="collection" hidden aria-label="Explorar la colección">
@@ -93,10 +109,11 @@
     <label>Grasa máxima<select data-limit="fat" aria-label="Grasa máxima"></select></label>
     <label>Proteína mínima<select data-limit="protein" aria-label="Proteína mínima"></select></label>
     <label>Calorías máximas<select data-limit="kcal" aria-label="Calorías máximas"></select></label>
-    <label>Hidratos<select data-limit="carbs" aria-label="Hidratos"><option value="">Sin límite</option><option value="20">Hasta 20 g</option><option value="40">Hasta 40 g</option><option value="20-40">De 20 a 40 g</option><option value="40+">40 g o más</option><option value="60+">60 g o más</option></select></label>
+    <label>Hidratos<select data-limit="carbs" aria-label="Hidratos"><option value="">Sin límite</option><option value="20">Hasta 20 g</option><option value="40">Hasta 40 g</option><option value="20-40">De 20 a 40 g</option><option value="40+">40 g o más</option><option value="60+">60 g o más</option><option value="80+">80 g o más</option></select></label>
    </div>
+   <label class="plateFilter">Tipo de plato<select data-limit="plate" aria-label="Tipo de plato"><option value="">Todos los platos</option><option value="flex">Admite guarnición</option><option value="fixed">Se sirve tal cual</option></select></label>
    <label class="mydayToggle"><input type="checkbox" data-flag="day"><span>Dentro de mis calorías y grasas de hoy<small id="myBalance"></small></span></label>
-   <p>Valores aproximados de la receta, sin guarnición extra. Puedes ajustar el acompañamiento en la ficha.</p>
+   <p>Los valores por ración incluyen la guarnición elegida cuando encaja con la receta. Los tiempos y el número de ingredientes son los de la receta base.</p>
    </fieldset>
    <fieldset><legend>Ingredientes concretos</legend>
      <p>Combina los que quieres usar y descarta los que prefieres evitar.</p>

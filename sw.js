@@ -3,7 +3,7 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'75354a921641';
+const VERSION=PREFIX+'179217ef63e4';
 const GALLERY=PREFIX+'galeria-264-v1';
 const files=['./','estilo.css','cocina.js','recetas.js','app.js','manifest.webmanifest','olla.svg',
   'icono-192.png','icono-512.png','icono-adaptable.png','fonts/dm-sans-latin-wght-normal.woff2',

@@ -1,7 +1,8 @@
 const fs=require('fs'), assert=require('node:assert/strict');
 const src=fs.readFileSync('recetas.js','utf8'),js=fs.readFileSync('cocina.js','utf8');
-const run=src+'\n'+js.split("const key=")[0]+'\n'+js.slice(js.indexOf('function splitBatch'),js.indexOf('function batchHTML'))+'\nreturn {recipes,order,porPartes,split:(r,count0)=>{count=count0;page="inicio";return splitBatch(r)}};'
-const {recipes,order,porPartes,split}=Function('document','page','count',run)({querySelector:()=>({}),querySelectorAll:()=>[]});
+const run=src+'\n'+js.split("const key=")[0]+'\nreturn {recipes,order,porPartes};';
+const {recipes,order,porPartes}=Function('document',run)({querySelector:()=>({}),querySelectorAll:()=>[]});
+assert(!/Organiza tu tanda|splitBatch|splitgrid|del reparto|storageBox/.test(js));
 const counts=rs=>rs.reduce((o,r)=>{o[r.mode]=(o[r.mode]||0)+1;return o},{});
 const guisos=recipes.filter(r=>r.stew),nuevos=recipes.filter(r=>r.isNew);
 assert.deepEqual(counts(recipes),{full:224,parts:28,cold:12});
@@ -20,9 +21,10 @@ for(let i=0;i<recipes.length;i++){
  if(r.parts)assert(porPartes[r.id].length===2);
  if((r.id>72&&r.id<=220)||r.id>=233)assert(r.stew&&r.mode==='full'&&r.steps.length>=3&&r.freeze.length>50&&r.finish.length>50);
  assert(fs.statSync('img/'+r.id+'.webp').size>10000,'Imagen inválida para '+r.id);
- for(let n=1;n<=12;n++){const {now,fridge,ice}=split(r,n);assert(now+fridge+ice===n&&ice>=0&&fridge>=0&&(!r.cold||ice===0))}
+ for(let n=1;n<=12;n++)assert(r.ingredients.every(([q])=>Number.isFinite(q*n/4)&&q*n/4>0));
+
 }
-console.log('264 recetas correctas, 3168 repartos comprobados. Guisos',counts(guisos),'Nuevos',counts(nuevos))
+console.log('264 recetas correctas, 3168 tamaños de receta comprobados. Guisos',counts(guisos),'Nuevos',counts(nuevos))
 
 const winter=recipes.filter(r=>r.winter);
 assert.deepEqual(counts(winter),{full:24});
@@ -48,13 +50,14 @@ const part=(text,start,end)=>{
 };
 const filterCode=part(js,'const proteinFamilies=', 'const refine=');
 const matchingCode=part(js,'function matches(r)', 'function locality(');
-const engine=Function('recipes','order','portion',`
+const engine=Function('recipes','order','portion','sides',`
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
  const dec=n=>Math.round(n*10)/10,by=id=>recipes[id-1];
  const db={fav:[257,233],ice:[{id:257,n:2},{id:233,n:0}],goal:[2800,180,340,80],plan:[]};
  const isFav=id=>db.fav.includes(id),plannedFat=()=>0;
  const kind={value:''},query={value:''},country={value:''},zone={value:''};
  let page='inicio',filter='Todas',showNew=false;
+ ${part(js,'function pairings(r)','const countries=')}
  ${matchingCode}
  ${filterCode}
  return {
@@ -63,9 +66,9 @@ const engine=Function('recipes','order','portion',`
      filter=category;kind.value=mode;query.value=q;
      return forMode(matching({...blankFilters(),...f}));
    },
-   naturalQuery,hasIngredient
+   naturalQuery,hasIngredient,compareOrder,compareDish,pairing
  };
-`)(recipes,order,portion);
+`)(recipes,order,portion,sides);
 const ids=list=>list.map(r=>r.id).sort((a,b)=>a-b);
 const recent=recipes.filter(r=>r.recent);
 const objective={foods:['Carne o pescado'],fat:'10',protein:'35',lean:true};
@@ -116,3 +119,45 @@ for(const i of fish){
 }
 console.log('32 novedades verificadas · carne o pescado · 35 g de proteína o más · hasta 10 g de grasa · sin aceite añadido.');
 console.log('Filtros de pescado, ingredientes, tiempos, favoritas, congelador y límites de Mi día verificados.',quick.length,'novedades de 30 min o menos con hasta 15 min activos.');
+
+// Cada orden debe usar exactamente los mismos valores por ración que la ficha.
+const goal=85;
+const prep=engine.find({plate:'fixed'}), accepts=engine.find({plate:'flex'});
+assert.equal(prep.length+accepts.length,264);
+assert(prep.every(r=>!r.options.length&&preferred[r.id]===0));
+assert(accepts.every(r=>r.options.includes(preferred[r.id])));
+assert(pies.every(r=>r.baseCarb));
+assert([31,37,43,47,49,53,54,55,60,65,66,67,69,72,221,222,223,227,228,229,231].every(id=>recipes[id-1].baseCarb));
+assert.deepEqual(recipes[9].options,[3]);
+assert.deepEqual(recipes[25].options,[3]);
+const baseline=recipes.map(r=>[r.kcal,r.protein,r.carbs,r.fat]);
+for(const side of [0,1,2,3,4,6,7]){
+ for(const grams of [1,125,200,500]){
+  const settings={side,grams};
+  const items=engine.find(settings);
+  assert.equal(items.length,264);
+  for(const item of items){
+    const base=recipes[item.id-1],active=base.options.includes(side);
+    assert.deepEqual([item.kcal,item.protein,item.carbs,item.fat],active?portion(base,side,grams):baseline[item.id-1],item.name);
+    assert.equal(item.sideX||0,active?side:0);
+  }
+  for(const key of ['carbs','carbsLow','carbsGoal']){
+    const sorted=items.slice().sort(engine.compareOrder(key,goal));
+    const score=r=>key==='carbs'?-r.carbs:key==='carbsLow'?r.carbs:Math.abs(r.carbs-goal);
+    assert(sorted.every((r,i)=>!i||score(sorted[i-1])<=score(r)));
+  }
+  for(const [f,fn] of [[{carbs:'40+'},r=>r.carbs>=40],[{carbs:'20-40'},r=>r.carbs>=20&&r.carbs<=40],[{fat:'8',kcal:'450'},r=>r.fat<=8&&r.kcal<=450],[{protein:'40'},r=>r.protein>=40]]){
+    assert.deepEqual(ids(engine.find({...settings,...f})),ids(items.filter(fn)));
+  }
+  assert.deepEqual(ids(engine.find({...settings,plate:'flex'})),ids(items.filter(r=>side?r.options.includes(side):!r.baseCarb)));
+ }
+}
+assert.deepEqual(recipes.map(r=>[r.kcal,r.protein,r.carbs,r.fat]),baseline);
+assert.equal(engine.find({side:2,grams:125},'Pasteles').length,12);
+assert.equal(engine.find({side:2,grams:125,plate:'flex'},'Pasteles').length,0);
+assert(!engine.find({side:2,grams:125,exc:['arroz']}).some(r=>r.sideX));
+for(const id of [11,227]){
+ const r=recipes[id-1];
+ console.log(r.name,'· base',r.carbs,'· arroz 125 g',engine.compareDish(r,{side:2,grams:125}).carbs,'· patata 200 g',engine.compareDish(r,{side:4,grams:200}).carbs);
+}
+console.log('Platos que se sirven tal cual',prep.length,'· admiten guarnición',accepts.length);

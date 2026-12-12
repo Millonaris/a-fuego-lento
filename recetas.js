@@ -502,7 +502,7 @@ const recipes = [
     ],
     "freeze": "Reparte las láminas de setas junto al pollo y cúbrelas con la crema. Si la salsa está muy densa, añade un poco de agua para que penetre entre los trozos.",
     "finish": "Calienta 7–9 minutos en un cazo a fuego medio-bajo con una cucharada de agua. Remueve la crema desde el fondo para que vuelva a quedar lisa.",
-    "side": "Sirve con 100 g de pasta corta ya cocida al dente. Mézclala con la salsa caliente justo al final."
+    "side": "La salsa de setas combina con pasta corta. Pésala en seco si la vas a añadir en Tu plato y mézclala al dente con la salsa caliente."
   },
   {
     "id": 7,
@@ -3888,7 +3888,7 @@ const recipes = [
     ],
     "freeze": "Guarda la verdura, los huevos y el pimiento por separado, tapados a 4 °C o menos. Conserva la mayonesa en frío y monta la ensaladilla en las próximas 24 horas.",
     "finish": "En 4 minutos, escurre el atún, desmenúzalo y mézclalo con la verdura fría y el huevo picado. Incorpora la mayonesa comercial justo antes de comer y coloca las tiras de pimiento encima.",
-    "side": "Unas regañás o picos integrales para contrastar con la patata cremosa."
+    "side": "Sirve la ensaladilla con pimiento asado en tiras y un poco de cebollino picado."
   },
   {
     "id": 44,
@@ -3978,7 +3978,7 @@ const recipes = [
     ],
     "freeze": "Guarda el pollo y las verduras en recipientes bajos y el aliño de yogur en un tarro cerrado. Mantenlos a 4 °C o menos y consume en 24 horas.",
     "finish": "En 4 minutos, lava, pela y descorazona la manzana. Córtala en dados pequeños y pásalos por el aliño para que no se oscurezcan. Incorpora las verduras y el pollo fríos y mezcla con suavidad.",
-    "side": "Prueba a servir la ensaladilla sobre una tostada fina."
+    "side": "Termina con un poco de cebollino y unas gotas de limón."
   },
   {
     "id": 45,
@@ -4311,7 +4311,7 @@ const recipes = [
     ],
     "freeze": "Refrigera los garbanzos con la cebolla y las aceitunas a 4 °C o menos. Mantén aparte el pepino, el tomate, el feta y la vinagreta. Consume en 24 horas.",
     "finish": "En 3 minutos, trocea el tomate y añádelo a los garbanzos fríos con el pepino. Agita el aliño y mezcla. Desmiga el feta encima y prueba antes de salar, porque el queso y las aceitunas ya son salados.",
-    "side": "Una rebanada de pan de masa madre tostado sirve para recoger el jugo de tomate y limón."
+    "side": "Prueba con pimiento asado y orégano."
   },
   {
     "id": 49,
@@ -4412,7 +4412,7 @@ const recipes = [
     ],
     "freeze": "Conserva la tortilla en un recipiente bajo y cerrado a 4 °C o menos. Separa las porciones para que no se acumule humedad entre ellas. Consume en 24 horas.",
     "finish": "En 2 minutos, seca con papel de cocina cualquier gota que haya soltado el calabacín y sirve la cuña fría. Si la prefieres caliente, caliéntala tapada en el microondas 2–4 minutos a potencia media, hasta alcanzar 75 °C en el centro.",
-    "side": "Tuesta un poco de pan y ralla un tomate maduro por encima."
+    "side": "Acompaña con tomate rallado y unas gotas de vinagre."
   },
   {
     "id": 51,
@@ -4974,7 +4974,7 @@ const recipes = [
     ],
     "freeze": "Congela las porciones ya horneadas y frías, con el tomate y la mozzarella. Envuelve cada una por separado y deja la albahaca fresca para el día de servir.",
     "finish": "Calienta la porción descongelada en el horno ya caliente a 190 °C durante 6–8 minutos. Cuando el centro esté caliente, añade las hojas de albahaca recién lavadas y secas.",
-    "side": "Añade unas hojas de albahaca fresca y un toque de pimienta justo antes de servir."
+    "side": "Sirve recién horneada, con el borde crujiente y el queso aún fundido."
   },
   {
     "id": 59,
@@ -6136,7 +6136,7 @@ const recipes = [
     ],
     "freeze": "Congela solo los dados de ternera cocinados con sus jugos. Escurre el maíz, corta el pepino y los tomates y prepara el aliño de limón el día de comer.",
     "finish": "Calienta la ternera descongelada con sus jugos en una sartén tapada a fuego medio 5–7 minutos, hasta que el centro alcance 75 °C. Mientras, mezcla el maíz con el pepino, el tomate y el limón. Reparte la carne sobre las verduras frías.",
-    "side": "Unas tiras de pan integral recién tostado sirven para aprovechar el jugo de tomate y limón."
+    "side": "Sirve con unas láminas de rábano para darle un punto crujiente."
   },
   {
     "id": 72,
@@ -21463,7 +21463,7 @@ const recipes = [
     ],
     "freeze": "Usa recipientes bajos y ajustados al tamaño de la porción para que la coliflor conserve la forma. Evita apoyar la tapa sobre el gratinado.",
     "finish": "Pasa la porción a una fuente de horno. Calienta a 180 °C unos 20–25 minutos tapada y termina con 2 minutos de gratinador. Comprueba los 75 °C en el centro de la carne.",
-    "side": "Una tostada de pan integral combina bien con el puré suave.",
+    "side": "Puedes servirlo con zanahorias asadas y un poco de tomillo.",
     "format": "Puré por encima"
   },
   {
@@ -21555,7 +21555,7 @@ const recipes = [
     ],
     "freeze": "Reparte con una cuchara ancha para que cada porción tenga pollo y puré. Guarda el jugo de puerro debajo del pollo y congela la ración entera ya fría.",
     "finish": "Coloca la ración descongelada en un plato y tapa con una cubierta ventilada. Calienta a 700 W en tandas de 90 segundos, gira el plato y comprueba que también el centro esté a 75 °C.",
-    "side": "Si te apetece más guarnición, añade arroz integral cocido al lado.",
+    "side": "Acompaña el pastel con judías verdes al vapor y unas gotas de limón.",
     "format": "Puré por encima"
   },
   {
@@ -21766,7 +21766,7 @@ const recipes = [
     ],
     "freeze": "Congela en porciones de una sola capa. Extiende la crema hasta los bordes para proteger el pavo y guarda los jugos de las setas en el fondo.",
     "finish": "Tapa la ración descongelada en un plato apto para microondas. Calienta a 700 W en tandas de un minuto, girando el plato hasta que el relleno alcance 75 °C en varios puntos.",
-    "side": "El puré aporta hidratos. Si te apetece algo crujiente, tuesta un poco de pan integral.",
+    "side": "El puré de alubias ya aporta hidratos. Prueba con pimientos asados al lado.",
     "format": "Puré por encima"
   },
   {
@@ -21867,7 +21867,7 @@ const recipes = [
     ],
     "freeze": "Pasa cada trozo a un recipiente bajo con una pala ancha. La berenjena quedará más suave al descongelarse. Guarda la porción sin apilar y con la costra hacia arriba.",
     "finish": "Cubre la porción en una fuente de horno a 180 °C durante unos 20 minutos. Destapa 3–5 minutos para gratinar y comprueba que la capa central de cordero llegue a 75 °C.",
-    "side": "Si quieres aprovechar la salsa de tomate, sírvelo con una rebanada de pan.",
+    "side": "Unas rodajas de calabacín asado combinan con el cordero y su salsa.",
     "format": "Capas de berenjena"
   },
   {
@@ -22401,7 +22401,7 @@ const recipes = [
     ],
     "freeze": "Reparte la ternera con el jugo de vino bien reducido para que no empape la base. Congela las piezas de parmentier ya frías con el gratinado hacia arriba.",
     "finish": "Pon la ración descongelada en una fuente cubierta a 180 °C durante unos 20–25 minutos. Descubre los últimos minutos y verifica los 75 °C en el centro de la capa de carne.",
-    "side": "Una rebanada de pan de cereales te servirá para aprovechar los jugos de la ternera.",
+    "side": "Acompaña con unos champiñones asados y pimienta recién molida.",
     "format": "Doble capa de puré"
   },
   {
