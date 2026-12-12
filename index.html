@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#193e30">
+<title>A fuego lento · Cocina para varios días</title>
+<meta name="description" content="264 recetas para cocinar en tandas, congelar por raciones o guardar en la nevera. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="icon" href="olla.svg" type="image/svg+xml">
+<link rel="preload" href="img/233.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="recetas.js"></script>
+<script defer src="cocina.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#inicio"><img src="olla.svg" alt="" width="45" height="45">A fuego <em>lento</em></a>
+<nav aria-label="Principal">
+<a href="#inicio" class="selected" data-ico="book">Recetario</a>
+<a href="#dia" data-ico="day">Mi día</a>
+<a href="#favoritas" data-ico="heart">Favoritas</a>
+<a href="#congelador" data-ico="ice">Mi congelador</a>
+<a href="#compra" data-ico="basket" class="navcart">Compra</a>
+</nav>
+<button id="appOpen" type="button" aria-label="Instalar y guardar sin conexión" title="Instalar y guardar sin conexión" aria-haspopup="dialog" aria-controls="appPanel" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span>Instalar</span></button>
+<a class="basket btn" href="#compra" data-ico="basket">Lista de la compra <b class="badge" hidden></b></a>
+</div></header>
+<main class="wrap" id="main">
+<section id="hero" aria-label="Recetas destacadas"></section>
+<section id="library">
+<div class="line"><h2 id="heading">Explora las recetas</h2>
+<div class="tools"><div class="search"><i data-ico="search"></i><input id="query" type="search" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente"></div><button id="useSaved" class="btn" aria-label="Aplicar mis filtros guardados" title="Aplicar mis filtros guardados" data-ico="bookmark" hidden></button><button class="btn filtersBtn" data-ico="sort" aria-expanded="false" aria-controls="refine" aria-haspopup="dialog" data-filters>Filtros</button></div></div>
+<div class="methods" id="methods" role="group" aria-label="Conservación"></div>
+<div class="line menu"><div id="chips" aria-label="Tipo de receta"></div>
+<label class="sort"><select id="sort" aria-label="Ordenar recetas"><option value="default">Recomendadas</option><option value="time">Menos tiempo</option><option value="active">Menos trabajo activo</option><option value="amount">Menos ingredientes</option><option value="fat">Menos grasa</option><option value="kcal">Menos calorías</option><option value="protein">Más proteína</option><option value="carbs">Más hidratos</option><option value="az">Nombre A-Z</option></select><i data-ico="down"></i></label>
+</div>
+<div class="fastBar">
+ <div class="shortcuts" role="group" aria-label="Filtros rápidos">
+  <button data-fast="fat" data-v="10">Hasta 10 g de grasa</button>
+  <button data-fast="protein" data-v="40">40 g o más de proteína</button>
+  <button data-fast="time" data-v="30" data-ico="clock">En 30 min o menos</button>
+  <button data-fast="amount" data-v="7">Hasta 7 ingredientes</button>
+  <button data-fast="day" data-ico="day">Cabe en mi día</button>
+ </div>
+ <button id="lottery" data-ico="dice" title="Elegir una receta al azar de los resultados">Sorpréndeme</button>
+</div>
+<div class="filterStrip" id="selections" hidden></div>
+<section class="collection" id="collection" hidden aria-label="Explorar la colección">
+<div class="collectionTitle"><div id="symbol"></div><div><b id="edition"></b><p id="editionDesc"></p></div></div>
+<div class="collectionFilters"><label id="zoneBox"><span>Región</span><select id="zone" aria-label="Región"></select><i data-ico="down"></i></label>
+<label><span id="chooser">País</span><select id="country" aria-labelledby="chooser"></select><i data-ico="down"></i></label></div>
+</section>
+<div class="methodinfo" id="methodinfo" hidden></div>
+<div id="results" aria-live="polite"></div>
+<div id="grid" class="grid"></div></section>
+<section id="personal" hidden></section>
+</main>
+<footer class="wrap"><a href="#guia" data-ico="ice">Guía de congelación</a><span>Imágenes generadas con IA · Valores nutricionales aproximados</span></footer>
+<dialog id="appPanel" aria-labelledby="appHeading">
+ <div class="appTop"><img src="olla.svg" width="48" height="48" alt=""><h2 id="appHeading">A fuego lento</h2><button class="round" data-ico="close" id="appClose" aria-label="Cerrar"></button></div>
+ <div id="howInstall"><h3>Instala el recetario</h3>
+ <p>Ten las recetas a mano con el icono de la olla en tu pantalla de inicio.</p>
+ <button class="btn dark" id="installNow" hidden>Instalar aplicación</button>
+ <p id="manualInstall">En Chrome para Android, abre <strong>⋮</strong> y toca <strong>Instalar y crear acceso directo</strong> o <strong>Añadir a pantalla de inicio</strong>. Elige <strong>Instalar</strong> y confirma.</p></div>
+ <div class="offlineBox">
+ <h3>Cocina sin conexión</h3>
+ <p id="appState" role="status">Comprobando la disponibilidad del recetario…</p>
+ <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 31 MB</button>
+ <progress id="photoProgress" max="265" value="0" aria-label="Fotos guardadas" hidden></progress>
+ <p id="photoStatus" role="status"></p>
+ </div>
+ <p class="tiny">Favoritas, filtros guardados, compra, congelador y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>
+</dialog>
+<dialog id="refine" aria-labelledby="refineTitle">
+ <div class="filterInner">
+  <div class="rHead"><h2 id="refineTitle">Filtrar recetas</h2><button class="round" data-ico="close" id="cancelFilters" aria-label="Cerrar filtros sin aplicar"></button></div>
+  <div class="scrollFilters">
+   <fieldset><legend>¿Qué te apetece?</legend>
+    <p>Elige una o varias opciones. Verás recetas con cualquiera de ellas.</p>
+    <div id="families" class="picks"></div>
+   </fieldset>
+   <fieldset><legend>Tiempo y preparación</legend><div class="selectorGrid">
+    <label>Tiempo total<select data-limit="time" aria-label="Tiempo total"></select></label>
+    <label>Trabajo activo<select data-limit="active" aria-label="Trabajo activo"></select></label>
+    <label>Ingredientes<select data-limit="amount" aria-label="Número de ingredientes"></select></label>
+    <label>Preparación<select data-limit="oven" aria-label="Preparación"><option value="">Cualquiera</option><option value="no">Sin horno</option><option value="yes">Al horno</option></select></label>
+   </div><p>El trabajo activo es el tiempo que dedicas a cortar, mezclar o cocinar. Contamos las especias y omitimos el agua.</p>
+   </fieldset>
+   <fieldset><legend>Por ración</legend><div class="selectorGrid">
+    <label>Grasa máxima<select data-limit="fat" aria-label="Grasa máxima"></select></label>
+    <label>Proteína mínima<select data-limit="protein" aria-label="Proteína mínima"></select></label>
+    <label>Calorías máximas<select data-limit="kcal" aria-label="Calorías máximas"></select></label>
+    <label>Hidratos<select data-limit="carbs" aria-label="Hidratos"><option value="">Sin límite</option><option value="20">Hasta 20 g</option><option value="40">Hasta 40 g</option><option value="20-40">De 20 a 40 g</option><option value="40+">40 g o más</option><option value="60+">60 g o más</option></select></label>
+   </div>
+   <label class="mydayToggle"><input type="checkbox" data-flag="day"><span>Dentro de mis calorías y grasas de hoy<small id="myBalance"></small></span></label>
+   <p>Valores aproximados de la receta, sin guarnición extra. Puedes ajustar el acompañamiento en la ficha.</p>
+   </fieldset>
+   <fieldset><legend>Ingredientes concretos</legend>
+     <p>Combina los que quieres usar y descarta los que prefieres evitar.</p>
+     <div class="foodRow"><label>Con<input type="search" maxlength="45" id="inclText" placeholder="Ej. lentejas" list="knownFoods" autocomplete="off"></label><button aria-label="Añadir ingrediente" data-addterm="inc" class="round" data-ico="plus"></button></div>
+     <div id="inclList" class="picks"></div>
+     <div class="foodRow"><label>Sin<input type="search" maxlength="45" id="exclText" placeholder="Ej. cebolla" list="knownFoods" autocomplete="off"></label><button aria-label="Excluir ingrediente" data-addterm="exc" class="round" data-ico="plus"></button></div>
+     <div id="exclList" class="picks"></div>
+     <datalist id="knownFoods"></datalist>
+     <p>Se comprueban los ingredientes de la ficha. Para alergias, revisa también las etiquetas de los productos.</p>
+   </fieldset>
+   <fieldset><legend>Otras preferencias</legend>
+     <div class="picks" id="extras"></div>
+   </fieldset>
+   <div id="scope" hidden></div>
+  </div>
+  <div class="rFoot">
+   <button id="clearCriteria">Limpiar</button>
+   <button id="applyCriteria" class="btn dark" aria-live="polite"></button>
+  </div>
+ </div>
+</dialog>
+<dialog id="detail" aria-labelledby="rtitle"><div id="sheet"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
