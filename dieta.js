@@ -235,15 +235,14 @@ const Planner=(()=>{
    const st=state(),filled=allDays().length,used=reserved().used;
    const frozen=Object.values(stock()).reduce((a,b)=>a+b,0);
    personal.innerHTML=heading('Mi dieta',btn('goals','Objetivos','sort'))+`
-    <p class="pLead">Toca la cámara junto a cada ingrediente para ver el producto y los macros de tu ración. Con «Sustituir» puedes cambiar una comida y ajustar el resto del día.</p>
-    <button class="snackShelf" data-ui="gallery"><span class="shelfPics"><img src="img/${470}.webp" alt=""><img src="img/${446}.webp" alt=""><img src="img/${488}.webp" alt=""></span><span><b>Desayunos y meriendas</b><small>${snacks.length} recetas · Tostadas francesas, bocadillos y bizcochos</small></span>${ico('next')}</button>
     <div class="pControls">${btn('new','Generar día','dice','','btn dark')}${btn('week','Generar semana','day')}
-    <label class="pCheck"><input id="pSimple" type="checkbox" ${st.simple!==false?'checked':''}>Priorizar mis básicos</label>
-    <label class="pCheck"><input id="pIce" type="checkbox" ${st.frozen?'checked':''}>Usar mi congelador · ${frozen}</label></div>
+    <details class="menuSettings"><summary>${ico('sort')} Preferencias ${ico('down')}</summary><div><label class="pCheck"><input id="pSimple" type="checkbox" ${st.simple!==false?'checked':''}>Priorizar mis básicos</label>
+    <label class="pCheck"><input id="pIce" type="checkbox" ${st.frozen?'checked':''}>Usar mi congelador · ${frozen}</label></div></details></div>
     ${st.frozen?`<p class="pNote">${frozen?'Al generar, se priorizan los táperes con referencias de Mercadona. La compra incluye la parte que falta por preparar. Al usar un táper, descuéntalo en Mi congelador.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
     ${weekNav()}<div class="pWeekLabel"><h3>${dayNames[active]}</h3>${undo?btn('undo','Deshacer último cambio','','','pText'):''}</div>
     ${balance()}
     <div class="pCards">${current().map((m,s)=>mealCard(m,s,used)).join('')}</div>
+    <button class="snackShelf" data-ui="gallery"><span class="shelfPics"><img src="img/${470}.webp" alt=""><img src="img/${446}.webp" alt=""><img src="img/${488}.webp" alt=""></span><span><b>Desayunos y meriendas</b><small>${snacks.length} recetas · Tostadas francesas, bocadillos y bizcochos</small></span>${ico('next')}</button>
     <div class="pControls pBottom">${btn('use','Pasar a Mi día','check','','btn dark')}<a class="btn" href="#cesta">${ico('basket')} Compra del menú</a>${filled?btn('clear','Vaciar día','','','pText'):''}</div>
     <p class="pNote">Es una semana tipo. Los básicos usan un cacito de 30 g cuando llevan Evowhey. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. El menú automático usa referencias de Mercadona y tu Evowhey de HSN. Algunas cifras son estimaciones o datos colaborativos. Las comidas fijadas se respetan. El menú y el registro de Mi día se guardan por separado en este navegador. La energía declarada puede diferir del cálculo por macros. Las imágenes de los platos son ilustraciones generadas con IA. Las fotos de productos se cargan al abrir su ficha y requieren conexión. Las cantidades corresponden a la lista, y el tiempo indicado no incluye el reposo ni la congelación.</p>`;
    $('#pSimple').onchange=e=>{st.simple=e.target.checked;save();notify(st.simple?'Básicos al generar el menú':'Toda la variedad al generar')};
@@ -702,9 +701,9 @@ const Planner=(()=>{
    const button=e.target.closest('[data-ui]');if(!button)return;
    const {ui,v}=button.dataset,i=+v;
    switch(ui){
-     case 'useBreakfast':case 'useSnack':
+     case 'useBreakfast':case 'useSnack':case 'useLunch':case 'useDinner':
        history.replaceState(null,'','#dieta');route();
-       which=ui==='useBreakfast'?0:2;browseState=initialPicker();preview(i);break;
+       which=({useBreakfast:0,useLunch:1,useSnack:2,useDinner:3})[ui];browseState=initialPicker();preview(i);break;
      case 'gallery':
        if(page!=='dieta'){history.pushState(null,'','#dieta');route()}
        browse(0);break;
@@ -759,5 +758,5 @@ const Planner=(()=>{
        modal().close();draft=null;commit();break;
    }
  });
- return {view,tabs,escape,dismiss,current,galleryData,snackDetails};
+ return {view,tabs,escape,dismiss,current,galleryData,snackDetails,activeDay:()=>dayNames[active]};
 })();

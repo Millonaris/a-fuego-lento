@@ -1,8 +1,15 @@
 # A fuego lento
 
-[Abre el recetario](https://millonaris.github.io/a-fuego-lento/) y elige qué quieres cocinar según los ingredientes, el tiempo disponible y los objetivos por ración. En el móvil, **Más tipos** despliega las categorías. Abre una receta y cambia las raciones en **Ingredientes** para ajustar las cantidades y la lista de la compra.
+[Abre el recetario](https://millonaris.github.io/a-fuego-lento/) y elige qué quieres cocinar según los ingredientes, el tiempo disponible y los objetivos por ración. En el móvil, **Más** despliega las categorías. Abre una receta y cambia las raciones en **Ingredientes** para ajustar las cantidades y la lista de la compra.
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
+
+## Encontrar una receta
+
+- En **Categorías** (o **Más** en móvil) tienes accesos a [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos), [Dulces](https://millonaris.github.io/a-fuego-lento/#dulces) y [Mis básicos](https://millonaris.github.io/a-fuego-lento/#basicos). Pulsa **Todas** para volver al catálogo completo.
+- Busca, por ejemplo, «pollo sin cebolla». En **Filtros** puedes combinar ingredientes, tiempo, conservación, objetivos por ración y guarnición. El botón inferior indica cuántas recetas cumplen las condiciones.
+- **Guardar mis filtros** conserva una combinación en este navegador. Para recuperarla, pulsa el marcador del buscador. La vista de lista permite comparar los cuatro valores nutricionales.
+- En la ficha, pulsa **Mi dieta** y elige **Comida** o **Cena** para ver cómo quedaría el menú con la receta base. El día cambia al confirmar.
 
 ## Desayunos y meriendas
 

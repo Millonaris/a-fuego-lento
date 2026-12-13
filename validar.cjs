@@ -371,6 +371,12 @@ const categories=[
  ['Bizcochos',14,[347,392,...newFamilyIds('bizcocho')]]
 ];
 const search=q=>ids(engine.find({},'Todas','',q));
+for(const alias of ['bocata','sándwich','sandwiches'])assert.deepEqual(search(alias),ids(engine.find({},'Bocadillos')),alias);
+assert.deepEqual(search('french toast'),search('tostadas francesas'));
+assert.deepEqual(ids(engine.find({sweet:true})),ids(engine.find({},'Dulces')));
+assert.deepEqual(ids(engine.find({basic:true})),ids(engine.find({},'Mis básicos')));
+assert.equal(engine.find({sweet:true}).length+engine.find({savory:true}).length,allRecipes.length);
+assert.deepEqual(ids(engine.find({sweet:true,savory:true})),ids(allRecipes));
 for(const [category,n,expected] of categories){
  assert.equal(expected.length,n,category);
  assert.deepEqual(ids(engine.find({},category)),expected,category);
