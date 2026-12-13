@@ -252,3 +252,76 @@
  .shelfPics img{width:46px;height:56px}
  .snackShelf svg{width:16px}
 }
+
+/* Consulta de producto y nutrición. La cámara no cambia la comida ni la selección. */
+.seeLabel{width:37px;height:37px;border-radius:50%;background:#edf4ed;color:#235942;flex:none;vertical-align:middle}
+.seeLabel:hover,.seeLabel:focus-visible{background:var(--green);color:white}
+.seeLabel svg{width:19px;height:19px;stroke-width:1.75}
+.pPortions li,#foods li,.inset #foods li,.pantry li,.pBuyRow{display:flex;align-items:center;gap:10px}
+.pPortions li,#foods li{padding:5px 0}
+.pPortions li>span,#foods li>span,.pIng>.seeLabel+div,.pBuyRow label,.pantry li label{flex:1;min-width:0;overflow-wrap:anywhere}
+#foods li>b,.pantry li b{white-space:nowrap;flex:none}
+.pBuyRow{border-bottom:1px solid var(--line)}
+.pBuyRow label{border:0}
+.peekBase details{width:100%;min-width:0}
+.peekBase summary{cursor:pointer;color:var(--green);font-weight:650;padding:7px 0}
+.peekBase summary::after{content:" · Ingredientes";font-weight:500;color:var(--muted)}
+.peekBase .pPortions{margin:4px 0;font-size:.95em}
+.pPeekCompare,#extra .seeLabel{margin:8px 8px 8px 0}
+.pPeekCompare{font-weight:600;font-size:.9rem}
+.productPeek{width:min(94%,540px);background:#fff;max-height:92dvh;border-radius:25px;padding:22px 26px 26px;overflow:auto;box-shadow:0 12px 64px #0e292337}
+.productPeek .pTop{margin-bottom:4px}
+.productPeek .label{font-size:.82rem;letter-spacing:.07em;color:#196641}
+.peekHero{display:flex;align-items:center;gap:18px;margin:6px 0 16px;overflow-wrap:anywhere}
+.peekHero>div:last-child{min-width:0;flex:1}
+.peekHero h2,#foodTitle{font-size:clamp(1.34rem,4vw,1.76rem);line-height:1.14;letter-spacing:-.035em;margin:0}
+.peekHero p,.peekHero small,.peekNotes{color:var(--muted);font-size:.9rem;line-height:1.38}
+.peekHero p,.peekHero small{display:block;margin-top:8px}
+.peekHero small{font-size:.81rem}
+.peekPhoto{flex:0 0 44%;border-radius:16px;overflow:hidden;background:white}
+.peekZoom{width:100%;display:block;cursor:zoom-in;position:relative}
+.peekZoom svg{position:absolute;bottom:2px;right:2px;width:28px;height:28px;border-radius:50%;background:var(--pale);padding:5px;color:var(--green)}
+.peekZoom:focus-visible{outline-offset:-3px}
+.peekBig .peekZoom svg path:last-of-type{display:none}
+.peekBig .peekZoom{cursor:zoom-out}
+.peekHero.peekBig{flex-direction:column;align-items:stretch}
+.peekHero.peekBig .peekPhoto{flex:auto;width:min(100%,360px,46dvh);align-self:center}
+.unconfirmed{margin:12px 0;font-size:.95rem;color:var(--muted)}
+
+.peekPhoto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.peekMissing{background:var(--pale);padding:12px;border-radius:14px;text-align:center;flex:0 0 34%;font-size:.86rem}
+.peekTable{width:100%;border-spacing:0;border-collapse:separate;text-align:right;font-size:.99rem;font-variant-numeric:tabular-nums}
+.peekTable caption{text-align:left;font-size:1.08rem;font-weight:720;margin-bottom:8px}
+.peekTable td,.peekTable th{padding:9px 10px;line-height:1.25;font-weight:520}
+.peekTable th:first-child{text-align:left;padding-left:0}
+.peekTable thead th{font-size:.89em;color:var(--muted);font-weight:650}
+.peekTable tbody :is(td,th){border-top:1px solid var(--line)}
+.peekTable tr>:last-child{background:#edf4ed;color:var(--ink);font-weight:730}
+.peekTable thead th:last-child{border-radius:12px 12px 0 0;background:var(--green);color:#fff}
+.peekTable small{display:block;font-weight:500;color:#ffe4a8;margin-top:3px}
+.peekTable tbody tr:last-child td:last-child{border-radius:0 0 12px 12px}
+.peekNotes{margin-top:19px}
+.peekNotes strong{color:var(--green)}
+.peekNotes p{margin:5px 0}
+.peekNotes a{font-weight:650;color:var(--green);padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+.peekNotes .pRefs{flex-wrap:wrap;gap:0 15px}
+@media (max-width:560px){
+ .productPeek{padding:14px 17px 18px;border-radius:20px;margin:auto}
+ .peekHero{gap:12px}
+ .peekHero h2,#foodTitle{font-size:1.29rem}
+ .peekHero p,.peekMissing,.peekNotes,.peekHero small{font-size:.82rem}
+ .peekTable{font-size:1rem}
+ .peekTable td,.peekTable th{padding:9px 5px}
+ .seeLabel{width:40px;height:40px}
+ .pPortions li,#foods li,.inset #foods li,.pIng,.pBuyRow{gap:8px}
+ .pPortions li,#foods li{padding:4px 0}
+ .pIng>.seeLabel+div .pInline{flex-wrap:wrap;gap:4px 14px}
+ .pIng:has(.seeLabel){font-size:.95rem}
+ .peekBase summary::after{content:" · Ver productos"}
+}
+@media (max-width:355px){
+ .peekTable{font-size:.91rem}
+ .peekTable td,.peekTable th{padding:9px 3px}
+ .pPortions li,#foods li,.inset #foods li{font-size:.96rem}
+ .peekHero h2,#foodTitle{font-size:1.13rem}
+}

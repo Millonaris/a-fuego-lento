@@ -1,7 +1,7 @@
 'use strict';
 // Los planes, las listas y el registro de lo comido funcionan de forma independiente.
 const Diet = (() => {
- const foods = new Map(foodsMarket.map(p=>[p.code,p]));
+ const foods = foodIndex;
  const dayNames=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
  const slots=['Desayuno','Comida','Merienda','Cena'];
  const zero=()=>[0,0,0,0];
@@ -22,10 +22,10 @@ const Diet = (() => {
      if(meal.x && r.options.includes(meal.x))a=add(a,sides[meal.x].slice(2,6),meal.g/100);
      for(const [index,code] of Object.entries(meal.changes||{})){
        const [q,u,,...v]=r.ingredients[index],food=foods.get(code);
-       if(food?.unit===u)a=add(a,add(food.values,v,-1),q/400);
+       if(food?.unit===u)a=add(a,add(food.values,v,-1),q/(4*nutrientBase(food)));
      }
    }
-   for(const [code,q] of meal.items||[])a=add(a,foods.get(code).values,q/(foods.get(code).unit==='ud'?1:100));
+   for(const [code,q] of meal.items||[])a=add(a,foods.get(code).values,q/nutrientBase(foods.get(code)));
    return a;
  }
  const sum=day=>day.reduce((a,m)=>add(a,values(m)),zero());
@@ -55,7 +55,7 @@ const Diet = (() => {
        return [code,q,Math.max(step,Math.ceil(q*(snack ? .5 : .7)/step)*step),Math.floor(q*(snack?1.8:1.4)/step)*step,step];
      })]);
    }
-   return {...entry,title:bases[i][0],id:i};
+   return {...entry,title:bases[i][0],id:i,storeReady:bases[i].slice(1).map(toItem).every(([c])=>storeReady(foods.get(c)))};
  });
  function breakfast(t){
    const b=bases[t];
@@ -188,7 +188,7 @@ const Diet = (() => {
    }));
    return {left,used};
  }
- const mains=()=>recipes.filter(r=>r.families.includes('Carne o pescado') && !r.families.includes('Cordero') && r.mode==='full' && r.fat<=16 && r.protein>=30 && r.lean);
+ const mains=()=>recipes.filter(r=>r.storeReady && r.families.includes('Carne o pescado') && !r.families.includes('Cordero') && r.mode==='full' && r.fat<=16 && r.protein>=30 && r.lean);
  function generate(indices){
    const w=state().week;
    for(const i of indices)w[i]=w[i].map(m=>m?.lock?m:null);
@@ -205,7 +205,7 @@ const Diet = (() => {
      const pairs={};
      for(const s of [1,3]){
        if(row[s])continue;
-       const available=state().frozen?Object.keys(left).map(Number).filter(id=>left[id]>0&&!fixed.has(id)):[];
+       const available=state().frozen?Object.keys(left).map(Number).filter(id=>left[id]>0&&by(id).storeReady&&!fixed.has(id)):[];
        if(available.length){
          pairs[s]=available[0];left[pairs[s]]--;
        }else if(indices.length>1){
@@ -228,7 +228,7 @@ const Diet = (() => {
          taken.add(id);out[s]=plate(id,trial%3===2);
        }
        for(const s of [0,2])if(!out[s]){
-         const options=snacks.filter(b=>b.id!==out[2-s]?.template);
+         const options=snacks.filter(b=>b.storeReady&&b.id!==out[2-s]?.template);
          const rotation=[[106,111,112],[107,108,114],[106,111],[108,113,115],[106,112],[107,114,116],[106,108,115]];
          const preferred=s===0?[105,109,110]:indices.length>1?rotation[d]:[106,107,108,113,114,115,116];
          const favourites=options.filter(b=>preferred.includes(b.id));

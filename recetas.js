@@ -1,4 +1,4 @@
-// Cantidad, unidad, ingrediente, kcal, proteínas, hidratos disponibles y grasas por 100 g, 100 ml o unidad.
+// Peso o cantidad, unidad y nombre. La ficha de productos resuelve los nutrientes.
 const recipes = [
   {
     "id": 1,
@@ -10,65 +10,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         300,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         200,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ]
     ],
     "steps": [
@@ -91,74 +63,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         180,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         150,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        7,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
@@ -181,65 +121,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         60,
         "g",
-        "almendra cruda pelada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra cruda pelada"
       ],
       [
         2,
         "ud",
-        "yema de huevo duro",
-        55,
-        2.7,
-        0.6,
-        4.5
+        "yema de huevo duro"
       ],
       [
         1,
         "ud",
-        "sobre de azafrán en hebras (0,1 g)",
-        0.3,
-        0,
-        0.1,
-        0
+        "sobre de azafrán en hebras (0,1 g)"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -262,74 +174,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         2,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         250,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         200,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -352,74 +232,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         350,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         35,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         8,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -442,56 +290,32 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         450,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         250,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -514,74 +338,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         250,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "chile chipotle en adobo",
-        80,
-        2,
-        10,
-        3
+        "chile chipotle en adobo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         150,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         10,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ]
     ],
     "steps": [
@@ -604,69 +396,41 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "ciruelas pasas sin hueso",
-        240,
-        2.2,
-        56.8,
-        0.4
+        "ciruelas pasas sin hueso"
       ],
       [
         36,
         "g",
-        "almendra laminada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra laminada"
       ],
       [
         100,
         "ml",
-        "vino rancio seco",
-        102,
-        0,
-        2,
-        0
+        "vino rancio seco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
-      "Corta la cebolla en tiras finas y pica un tercio de las ciruelas. Ponlas en una cazuela con el vino rancio y cuece destapado a fuego medio 6–8 minutos para concentrar el sabor.",
+      "Corta las almendras peladas en láminas finas. Corta la cebolla en tiras finas y pica un tercio de las ciruelas. Ponlas en una cazuela con el vino rancio y cuece destapado a fuego medio 6–8 minutos para concentrar el sabor.",
       "Vierte el caldo y añade el pollo en trozos de 4 cm. Cuando vuelva a hervir, tapa y cocina a fuego suave 20 minutos. Gira los trozos de pollo a mitad de cocción.",
       "Machaca en un mortero el ajo y la mitad de la almendra laminada. Deslíe la picada con un poco del caldo de la cazuela e incorpórala al guiso con las ciruelas enteras y la almendra restante.",
       "Guisa con la tapa entreabierta 8–10 minutos más. Comprueba que el centro del pollo alcance 75 °C. Mueve la cazuela en círculos para ligar los jugos sin romper las ciruelas y ajusta la sal."
@@ -685,56 +449,32 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         35,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         10,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         15,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -757,83 +497,47 @@ const recipes = [
       [
         700,
         "g",
-        "carne picada de pollo",
-        143,
-        17.4,
-        0,
-        8.1
+        "carne picada de pollo"
       ],
       [
         800,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         30,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         150,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -856,65 +560,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         350,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ]
     ],
     "steps": [
@@ -937,83 +613,47 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         40,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         70,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         10,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         350,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         200,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1036,56 +676,32 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         35,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -1108,65 +724,37 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         150,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         250,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         8,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ]
     ],
     "steps": [
@@ -1189,65 +777,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        7,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         450,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1270,74 +830,42 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         40,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         70,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         320,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         180,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         20,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1361,74 +889,42 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         280,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         650,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1451,92 +947,52 @@ const recipes = [
       [
         900,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         350,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         30,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         25,
         "g",
-        "miel",
-        304,
-        0.3,
-        82.4,
-        0
+        "miel"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        7,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1559,74 +1015,42 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         30,
         "g",
-        "pasta de curry verde",
-        115,
-        3,
-        12,
-        6
+        "pasta de curry verde"
       ],
       [
         400,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         200,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         15,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -1649,65 +1073,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "corazones de alcachofa congelados",
-        47,
-        3.3,
-        5.1,
-        0.2
+        "corazones de alcachofa congelados en cuartos"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         35,
         "g",
-        "almendras tostadas sin sal",
-        598,
-        21,
-        10.1,
-        52.5
+        "almendras tostadas sin sal"
       ],
       [
         12,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1730,74 +1126,42 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         160,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         650,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1820,74 +1184,42 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         220,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         180,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -1910,65 +1242,37 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         600,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         550,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -1991,65 +1295,37 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         450,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         500,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         15,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ]
     ],
     "steps": [
@@ -2072,92 +1348,52 @@ const recipes = [
       [
         320,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         2,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         250,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         850,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ],
       [
         200,
         "ml",
-        "leche de coco de lata",
-        180,
-        1.6,
-        2.5,
-        18.2
+        "leche de coco de lata"
       ],
       [
         12,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ]
     ],
     "steps": [
@@ -2180,83 +1416,47 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         700,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         30,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         180,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         100,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         150,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -2279,74 +1479,42 @@ const recipes = [
       [
         800,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         300,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         50,
         "g",
-        "almendra cruda pelada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra cruda pelada"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         500,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         15,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ]
     ],
     "steps": [
@@ -2369,74 +1537,42 @@ const recipes = [
       [
         640,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         25,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -2459,56 +1595,32 @@ const recipes = [
       [
         800,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         280,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -2531,101 +1643,57 @@ const recipes = [
       [
         500,
         "g",
-        "carne picada de pollo",
-        143,
-        17.4,
-        0,
-        8.1
+        "carne picada de pollo"
       ],
       [
         640,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         180,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         200,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         12,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ]
     ],
     "steps": [
@@ -2648,92 +1716,52 @@ const recipes = [
       [
         640,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         320,
         "g",
-        "tortillas de trigo",
-        310,
-        8.5,
-        50,
-        8
+        "tortillas de trigo"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         240,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         80,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -2757,83 +1785,47 @@ const recipes = [
       [
         660,
         "g",
-        "filetes de cadera de ternera",
-        139,
-        21.5,
-        0,
-        5.9
+        "filetes de ternera para plancha"
       ],
       [
         320,
         "g",
-        "tortillas de trigo",
-        310,
-        8.5,
-        50,
-        8
+        "tortillas de trigo"
       ],
       [
         260,
         "g",
-        "pimiento amarillo",
-        27,
-        1,
-        5.4,
-        0.2
+        "pimiento amarillo"
       ],
       [
         260,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         24,
         "g",
-        "chile chipotle en adobo",
-        80,
-        2,
-        10,
-        3
+        "chile chipotle en adobo"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         100,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ]
     ],
     "steps": [
@@ -2857,86 +1849,51 @@ const recipes = [
       [
         520,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         340,
         "g",
-        "tortillas de trigo",
-        310,
-        8.5,
-        50,
-        8
+        "tortillas de trigo"
       ],
       [
         240,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         120,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         100,
         "g",
-        "queso cheddar",
-        403,
-        24.9,
-        1.3,
-        33.1
+        "queso cheddar"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Pica la cebolla, ralla el queso y escurre bien el maíz y las alubias. Aplasta un tercio de las alubias con un tenedor.",
       "Pon la cebolla, el tomate, el comino y el pimentón en una cazuela antiadherente con un chorrito de agua. Tapa y cuece a fuego medio 6 minutos. Añade el pavo poco a poco y deshaz los grumos con una espátula.",
       "Sazona y cocina a fuego medio 7 minutos con la tapa entreabierta. Incorpora las alubias y el maíz y cocina 4 minutos más. Comprueba que el pavo alcance 75 °C en el centro.",
@@ -2957,101 +1914,57 @@ const recipes = [
       [
         720,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "tortillas de maíz",
-        218,
-        5.7,
-        38.3,
-        2.9
+        "tortillas de maíz"
       ],
       [
         300,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         240,
         "g",
-        "col lombarda",
-        31,
-        1.4,
-        5.3,
-        0.2
+        "col lombarda"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -3075,65 +1988,37 @@ const recipes = [
       [
         560,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         360,
         "g",
-        "tortillas de trigo",
-        310,
-        8.5,
-        50,
-        8
+        "tortillas de trigo"
       ],
       [
         400,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         160,
         "g",
-        "mozzarella rallada",
-        301,
-        24,
-        2.5,
-        21.5
+        "mozzarella rallada"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -3157,83 +2042,47 @@ const recipes = [
       [
         680,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         320,
         "g",
-        "tortillas de trigo",
-        310,
-        8.5,
-        50,
-        8
+        "tortillas de trigo"
       ],
       [
         240,
         "g",
-        "lechuga romana",
-        17,
-        1.2,
-        1.2,
-        0.3
+        "lechuga romana"
       ],
       [
         200,
         "g",
-        "yogur griego natural alto en proteína",
-        73,
-        9.5,
-        4,
-        2
+        "yogur griego natural ligero"
       ],
       [
         80,
         "g",
-        "parmesano",
-        392,
-        35.8,
-        3.2,
-        25.8
+        "parmesano"
       ],
       [
         20,
         "g",
-        "filetes de anchoa bien escurridos",
-        210,
-        29,
-        0,
-        10
+        "filetes de anchoa bien escurridos"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         12,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         4,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ]
     ],
     "steps": [
@@ -3257,65 +2106,37 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         320,
         "g",
-        "pan de hamburguesa integral",
-        260,
-        10,
-        42,
-        4.5
+        "pan de hamburguesa integral"
       ],
       [
         500,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         60,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         240,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         60,
         "g",
-        "rúcula",
-        25,
-        2.6,
-        2.1,
-        0.7
+        "rúcula"
       ]
     ],
     "steps": [
@@ -3339,65 +2160,37 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (10 % de grasa)",
-        176,
-        20,
-        0,
-        10
+        "carne picada de ternera magra"
       ],
       [
         320,
         "g",
-        "pan de hamburguesa",
-        279,
-        9,
-        49,
-        4.4
+        "pan de hamburguesa"
       ],
       [
         100,
         "g",
-        "queso cheddar",
-        403,
-        24.9,
-        1.3,
-        33.1
+        "queso cheddar"
       ],
       [
         120,
         "g",
-        "lechuga romana",
-        17,
-        1.2,
-        1.2,
-        0.3
+        "lechuga romana"
       ],
       [
         240,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         80,
         "g",
-        "pepinillos en vinagre escurridos",
-        12,
-        0.5,
-        1.4,
-        0.3
+        "pepinillos en vinagre escurridos"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ]
     ],
     "steps": [
@@ -3420,92 +2213,52 @@ const recipes = [
       [
         600,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         240,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         80,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         320,
         "g",
-        "pan de hamburguesa integral",
-        260,
-        10,
-        42,
-        4.5
+        "pan de hamburguesa integral"
       ],
       [
         320,
         "g",
-        "yogur griego natural alto en proteína",
-        73,
-        9.5,
-        4,
-        2
+        "yogur griego natural ligero"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ]
     ],
     "steps": [
@@ -3529,92 +2282,52 @@ const recipes = [
       [
         640,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         360,
         "g",
-        "baguette integral",
-        249,
-        9.5,
-        45,
-        2.8
+        "baguette integral"
       ],
       [
         240,
         "g",
-        "yogur griego natural alto en proteína",
-        73,
-        9.5,
-        4,
-        2
+        "yogur griego natural ligero"
       ],
       [
         40,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         240,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         100,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         140,
         "g",
-        "lechuga romana",
-        17,
-        1.2,
-        1.2,
-        0.3
+        "lechuga romana"
       ]
     ],
     "steps": [
@@ -3638,56 +2351,32 @@ const recipes = [
       [
         680,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         440,
         "g",
-        "baguette integral",
-        249,
-        9.5,
-        45,
-        2.8
+        "baguette integral"
       ],
       [
         520,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         80,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -3711,92 +2400,52 @@ const recipes = [
       [
         800,
         "g",
-        "carne picada de ternera (10 % de grasa)",
-        176,
-        20,
-        0,
-        10
+        "carne picada de ternera magra"
       ],
       [
         80,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         120,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         16,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         800,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         30,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         150,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -3819,65 +2468,37 @@ const recipes = [
       [
         800,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         320,
         "g",
-        "atún al natural escurrido",
-        116,
-        25.5,
-        0,
-        0.8
+        "atún al natural escurrido"
       ],
       [
         4,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         120,
         "g",
-        "mayonesa comercial con huevo pasteurizado",
-        680,
-        1,
-        1,
-        75
+        "mayonesa comercial con huevo pasteurizado"
       ],
       [
         100,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ]
     ],
     "steps": [
@@ -3900,74 +2521,42 @@ const recipes = [
       [
         800,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         600,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         300,
         "g",
-        "yogur griego natural sin azúcar",
-        97,
-        9,
-        3.8,
-        5
+        "yogur griego natural sin azúcar"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         12,
         "g",
-        "cebollino fresco",
-        30,
-        3.3,
-        1.9,
-        0.7
+        "cebollino fresco"
       ],
       [
         12,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ]
     ],
     "steps": [
@@ -3990,47 +2579,27 @@ const recipes = [
       [
         900,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         500,
         "g",
-        "langostinos cocidos y pelados",
-        99,
-        24,
-        0.2,
-        0.3
+        "langostinos cocidos y pelados"
       ],
       [
         4,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         120,
         "g",
-        "mayonesa comercial con huevo pasteurizado",
-        680,
-        1,
-        1,
-        75
+        "mayonesa comercial con huevo pasteurizado"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -4053,92 +2622,52 @@ const recipes = [
       [
         880,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         360,
         "g",
-        "atún al natural escurrido",
-        116,
-        25.5,
-        0,
-        0.8
+        "atún al natural escurrido"
       ],
       [
         4,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         400,
         "g",
-        "tomate de ensalada",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate de ensalada"
       ],
       [
         140,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         120,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         80,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         80,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         40,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         20,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ]
     ],
     "steps": [
@@ -4161,47 +2690,27 @@ const recipes = [
       [
         320,
         "g",
-        "fusilli en seco",
-        360,
-        12.5,
-        72,
-        1.5
+        "fusilli en seco"
       ],
       [
         520,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         360,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ],
       [
         100,
         "g",
-        "pesto de albahaca envasado",
-        465,
-        5.5,
-        6.5,
-        46
+        "pesto de albahaca envasado"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ]
     ],
     "steps": [
@@ -4224,83 +2733,47 @@ const recipes = [
       [
         800,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         240,
         "g",
-        "queso feta",
-        265,
-        14.2,
-        3.9,
-        21.5
+        "queso feta"
       ],
       [
         320,
         "g",
-        "pepino",
-        15,
-        0.7,
-        3.1,
-        0.1
+        "pepino"
       ],
       [
         400,
         "g",
-        "tomate de ensalada",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate de ensalada"
       ],
       [
         100,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         80,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         32,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         40,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -4323,29 +2796,17 @@ const recipes = [
       [
         900,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         12,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         280,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ]
     ],
     "steps": [
@@ -4369,38 +2830,22 @@ const recipes = [
       [
         800,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         12,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         500,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ]
     ],
     "steps": [
@@ -4424,38 +2869,22 @@ const recipes = [
       [
         760,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         8,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         440,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         260,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ]
     ],
     "steps": [
@@ -4479,56 +2908,32 @@ const recipes = [
       [
         12,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         400,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         240,
         "g",
-        "queso feta",
-        265,
-        14.2,
-        3.9,
-        21.5
+        "queso feta"
       ],
       [
         300,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -4552,74 +2957,42 @@ const recipes = [
       [
         8,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         280,
         "g",
-        "atún al natural escurrido",
-        116,
-        25.5,
-        0,
-        0.8
+        "atún al natural escurrido"
       ],
       [
         80,
         "g",
-        "mayonesa comercial con huevo pasteurizado",
-        680,
-        1,
-        1,
-        75
+        "mayonesa comercial con huevo pasteurizado"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         320,
         "g",
-        "tomate de ensalada",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate de ensalada"
       ],
       [
         20,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         200,
         "g",
-        "pan integral",
-        247,
-        12.5,
-        35,
-        3.5
+        "pan integral"
       ]
     ],
     "steps": [
@@ -4642,56 +3015,32 @@ const recipes = [
       [
         600,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         800,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         8,
         "ud",
-        "huevo M",
-        72,
-        6.3,
-        0.4,
-        4.8
+        "huevo M"
       ],
       [
         160,
         "g",
-        "mozzarella rallada",
-        300,
-        24,
-        2.5,
-        21.5
+        "mozzarella rallada"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -4715,47 +3064,27 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         360,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         180,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         120,
         "g",
-        "salsa barbacoa",
-        138,
-        0.9,
-        32,
-        0
+        "salsa barbacoa"
       ],
       [
         100,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ]
     ],
     "steps": [
@@ -4778,65 +3107,37 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         300,
         "g",
-        "atún al natural escurrido",
-        117,
-        28,
-        0,
-        0.6
+        "atún al natural escurrido"
       ],
       [
         320,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         100,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         64,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -4859,56 +3160,32 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         360,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         320,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         300,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -4932,38 +3209,22 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         400,
         "g",
-        "mozzarella fresca escurrida",
-        235,
-        17,
-        1.3,
-        18
+        "mozzarella fresca escurrida"
       ],
       [
         420,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ]
     ],
     "steps": [
@@ -4986,47 +3247,27 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         320,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         160,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         80,
         "g",
-        "pesto de albahaca",
-        482,
-        4.7,
-        9.8,
-        46
+        "pesto de albahaca"
       ],
       [
         240,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ]
     ],
     "steps": [
@@ -5049,74 +3290,42 @@ const recipes = [
       [
         520,
         "g",
-        "masa fresca fina para pizza",
-        270,
-        8.6,
-        49.5,
-        4.2
+        "masa fresca fina para pizza"
       ],
       [
         300,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         320,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         280,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         20,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5140,74 +3349,42 @@ const recipes = [
       [
         1200,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         600,
         "g",
-        "carne picada de ternera con un 10 % de grasa",
-        176,
-        20,
-        0,
-        10
+        "carne picada de ternera magra"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         160,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         12,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5231,83 +3408,47 @@ const recipes = [
       [
         1000,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         640,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         240,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         360,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         160,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         7,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
@@ -5331,74 +3472,42 @@ const recipes = [
       [
         1200,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         640,
         "g",
-        "carne picada de pollo",
-        143,
-        17.4,
-        0,
-        8.1
+        "carne picada de pollo"
       ],
       [
         640,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         200,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         14,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5422,74 +3531,42 @@ const recipes = [
       [
         1200,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         500,
         "g",
-        "ricota",
-        164,
-        8,
-        6.3,
-        12
+        "ricota"
       ],
       [
         320,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         120,
         "g",
-        "mozzarella rallada",
-        321,
-        22,
-        2,
-        25
+        "mozzarella rallada"
       ],
       [
         60,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         10,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ]
     ],
     "steps": [
@@ -5513,56 +3590,32 @@ const recipes = [
       [
         360,
         "g",
-        "macarrones finos secos de cocción rápida",
-        344,
-        12,
-        68,
-        2
+        "macarrones finos secos de cocción rápida"
       ],
       [
         400,
         "g",
-        "atún al natural escurrido",
-        117,
-        28,
-        0,
-        0.6
+        "atún al natural escurrido"
       ],
       [
         800,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5585,83 +3638,47 @@ const recipes = [
       [
         300,
         "g",
-        "espaguetis finos secos de cocción rápida",
-        344,
-        12,
-        68,
-        2
+        "espaguetis finos secos de cocción rápida"
       ],
       [
         600,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         40,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         60,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         800,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5685,65 +3702,37 @@ const recipes = [
       [
         680,
         "g",
-        "filetes de cadera de ternera",
-        139,
-        21.5,
-        0,
-        5.9
+        "filetes de ternera para plancha"
       ],
       [
         960,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         320,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         120,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         32,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         30,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         24,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ]
     ],
     "steps": [
@@ -5767,95 +3756,56 @@ const recipes = [
       [
         600,
         "g",
-        "carne picada de ternera (10 % de grasa)",
-        176,
-        20,
-        0,
-        10
+        "carne picada de ternera magra"
       ],
       [
         360,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         240,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         400,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         240,
         "g",
-        "aguacate sin piel ni hueso",
-        160,
-        2,
-        1.8,
-        14.7
+        "aguacate sin piel ni hueso"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         12,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         60,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Calienta una sartén antiadherente amplia a fuego medio. Añade la ternera por tandas, deja que coja color antes de remover y deshaz los grumos con una espátula. Dora unos 5 minutos por tanda.",
       "Junta toda la carne en la sartén, sazona y espolvorea el comino y el pimentón. Añade enseguida el agua y raspa el fondo. Cocina 2–3 minutos más hasta que la ternera alcance 75 °C y quede un poco de jugo.",
       "El día de servir, enjuaga las alubias y escúrrelas junto con el maíz. Lava el tomate y córtalo en dados. Mezcla las alubias, el maíz y el tomate en una fuente amplia.",
@@ -5876,74 +3826,42 @@ const recipes = [
       [
         600,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         260,
         "g",
-        "fusilli en seco",
-        360,
-        12.5,
-        72,
-        1.5
+        "fusilli en seco"
       ],
       [
         400,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ],
       [
         200,
         "g",
-        "bolitas de mozzarella fresca escurridas",
-        250,
-        18,
-        1,
-        19.5
+        "bolitas de mozzarella fresca escurridas"
       ],
       [
         80,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         24,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         24,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -5967,83 +3885,47 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         560,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         400,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         120,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         200,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         24,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         32,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         200,
         "ml",
-        "caldo de pollo",
-        6,
-        0.5,
-        0.5,
-        0.2
+        "caldo de pollo"
       ]
     ],
     "steps": [
@@ -6067,65 +3949,37 @@ const recipes = [
       [
         720,
         "g",
-        "filetes de cadera de ternera",
-        139,
-        21.5,
-        0,
-        5.9
+        "filetes de ternera para plancha"
       ],
       [
         480,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         360,
         "g",
-        "pepino",
-        15,
-        0.7,
-        3.1,
-        0.1
+        "pepino"
       ],
       [
         400,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ],
       [
         50,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         100,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
@@ -6148,83 +4002,47 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         320,
         "g",
-        "pepino",
-        15,
-        0.7,
-        3.1,
-        0.1
+        "pepino"
       ],
       [
         400,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         100,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         48,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         36,
         "g",
-        "aceite de oliva",
-        884,
-        0,
-        0,
-        100
+        "aceite de oliva"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -6248,65 +4066,37 @@ const recipes = [
       [
         720,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         360,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         360,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
@@ -6329,74 +4119,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "corazones de alcachofa congelados en cuartos",
-        47,
-        3.3,
-        5.1,
-        0.2
+        "corazones de alcachofa congelados en cuartos"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         180,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "sobre de azafrán en hebras (0,1 g)",
-        0.3,
-        0,
-        0.1,
-        0
+        "sobre de azafrán en hebras (0,1 g)"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ]
     ],
     "steps": [
@@ -6419,69 +4177,41 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         60,
         "g",
-        "almendra cruda pelada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra cruda pelada"
       ],
       [
         24,
         "g",
-        "almendra laminada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra laminada"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         15,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
-      "Abre el puerro a lo largo, lava bien entre las capas y corta la parte blanca en rodajas finas. Pela el ajo y corta el pollo en piezas de unos 4 cm.",
+      "Corta las almendras peladas en láminas finas. Abre el puerro a lo largo, lava bien entre las capas y corta la parte blanca en rodajas finas. Pela el ajo y corta el pollo en piezas de unos 4 cm.",
       "Pon el puerro y el ajo en la cazuela con las almendras peladas y el caldo. Al romper a hervir, tapa y cocina a fuego medio 15 minutos, hasta que el puerro se deshaga al presionarlo.",
       "Retira del fuego y tritura hasta obtener una crema lisa. Incorpora el pollo y devuelve la cazuela al fuego. Mantén un hervor suave con la tapa entreabierta 18 minutos y remueve desde el fondo varias veces.",
       "Añade la almendra laminada y cuece otros 4 minutos. Comprueba que el pollo alcance 75 °C en el centro. Aparta del fuego, añade el zumo de limón y ajusta la sal."
@@ -6500,65 +4230,37 @@ const recipes = [
       [
         840,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         250,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         300,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         1,
         "cdita",
-        "ralladura de naranja",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de naranja"
       ],
       [
         0.5,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -6581,83 +4283,47 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         500,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ]
     ],
     "steps": [
@@ -6680,65 +4346,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         380,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         16,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         1,
         "cdita",
-        "estragón seco",
-        2,
-        0.2,
-        0.3,
-        0.1
+        "estragón seco"
       ]
     ],
     "steps": [
@@ -6761,74 +4399,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         600,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         250,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         20,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ]
     ],
     "steps": [
@@ -6851,65 +4457,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         160,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -6932,83 +4510,47 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         350,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         60,
         "g",
-        "pulpa de pimiento choricero",
-        38,
-        1.6,
-        5.3,
-        0.6
+        "pulpa de pimiento choricero"
       ],
       [
         35,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ]
     ],
     "steps": [
@@ -7031,74 +4573,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         320,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         120,
         "g",
-        "ciruelas pasas sin hueso",
-        240,
-        2.2,
-        56.8,
-        0.4
+        "ciruelas pasas sin hueso"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         20,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7121,74 +4631,42 @@ const recipes = [
       [
         720,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "habas tiernas peladas congeladas",
-        91,
-        7.7,
-        13,
-        0.4
+        "habas tiernas peladas congeladas"
       ],
       [
         220,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "limón",
-        17,
-        0.6,
-        3.8,
-        0.2
+        "limón"
       ],
       [
         12,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7211,83 +4689,47 @@ const recipes = [
       [
         760,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         45,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         80,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         450,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         15,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7310,83 +4752,47 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         320,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         12,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7409,83 +4815,47 @@ const recipes = [
       [
         760,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         300,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         80,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         30,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         800,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -7509,83 +4879,47 @@ const recipes = [
       [
         780,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         500,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         360,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         5,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         0.5,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         700,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -7609,74 +4943,42 @@ const recipes = [
       [
         760,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         480,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         700,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -7700,83 +5002,47 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         28,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         900,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -7800,74 +5066,42 @@ const recipes = [
       [
         800,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         500,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         300,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         200,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7890,74 +5124,42 @@ const recipes = [
       [
         880,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         500,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         400,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -7980,74 +5182,42 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         360,
         "g",
-        "acelgas frescas",
-        19,
-        1.8,
-        2.1,
-        0.2
+        "acelgas frescas"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         680,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8070,74 +5240,42 @@ const recipes = [
       [
         800,
         "g",
-        "judías pintas cocidas y escurridas",
-        143,
-        9,
-        17.2,
-        0.7
+        "judías pintas cocidas y escurridas"
       ],
       [
         560,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         320,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         600,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8160,74 +5298,42 @@ const recipes = [
       [
         800,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         950,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -8250,78 +5356,46 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         560,
         "g",
-        "lomo de bacalao fresco sin piel ni espinas",
-        82,
-        17.8,
-        0,
-        0.7
+        "lomo de bacalao al punto de sal descongelado"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         700,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
-      "Usa bacalao fresco que no se haya descongelado. Comprueba que esté limpio de espinas, córtalo en trozos de 4 cm y resérvalo tapado en la nevera. Corta el pimiento en tiras finas y pica la cebolla y el ajo.",
+      "Usa bacalao descongelado que no se haya descongelado. Comprueba que esté limpio de espinas, córtalo en trozos de 4 cm y resérvalo tapado en la nevera. Corta el pimiento en tiras finas y pica la cebolla y el ajo.",
       "Machaca las hebras de azafrán y añádelas a la cazuela con el caldo, la cebolla, el ajo y el pimiento. Lleva a ebullición, tapa y cocina a fuego medio 12–15 minutos, hasta que las tiras estén tiernas.",
       "Aplasta una pequeña parte de los garbanzos con un poco del caldo dorado. Devuélvelos a la cazuela junto con los enteros y cuece a fuego suave 5 minutos. Prueba de sal.",
       "Coloca el bacalao sobre los garbanzos, báñalo con el caldo y tapa. Cocina a fuego suave 6–9 minutos, según el grosor, hasta que el centro alcance 75 °C. Apaga, separa con cuidado las lascas más grandes y reparte el perejil lavado y picado."
@@ -8340,86 +5414,51 @@ const recipes = [
       [
         720,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         200,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         320,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Pica la cebolla y el ajo y corta el tomate en dados. Lava el cilantro, separa las hojas y pica finos los tallos tiernos. Corta la pechuga a contrafibra en tiras de 1,5 cm de ancho.",
       "Pon la cebolla, el ajo, los tallos de cilantro y el comino en la cazuela con la mitad del caldo. Tapa y cuece a fuego medio 8 minutos. Añade el tomate y cocina otros 5 minutos con la tapa entreabierta.",
       "Machaca una cuarta parte de las alubias con el resto del caldo y vierte la mezcla en la cazuela. Cuando empiece a burbujear, incorpora las tiras de pollo separándolas para que se cuezan por igual. Tapa y cocina a fuego suave 7 minutos.",
@@ -8439,74 +5478,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         280,
         "g",
-        "castañas cocidas y peladas al natural",
-        172,
-        4.1,
-        33,
-        1.5
+        "castañas cocidas y peladas al natural"
       ],
       [
         320,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         160,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8529,65 +5536,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         520,
         "g",
-        "col lombarda",
-        31,
-        1.4,
-        5.3,
-        0.2
+        "col lombarda"
       ],
       [
         320,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         160,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         24,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         450,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8610,65 +5589,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         420,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         200,
         "ml",
-        "zumo de mandarina",
-        43,
-        0.5,
-        9.9,
-        0.2
+        "zumo de mandarina"
       ],
       [
         1,
         "cdita",
-        "ralladura de mandarina",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de mandarina"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8691,83 +5642,47 @@ const recipes = [
       [
         800,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         60,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         90,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         280,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         280,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8791,74 +5706,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         600,
         "g",
-        "coliflor limpia",
-        25,
-        1.9,
-        3,
-        0.3
+        "coliflor limpia"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8881,56 +5764,32 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         40,
         "g",
-        "avellanas tostadas sin sal",
-        646,
-        15,
-        8.2,
-        62.4
+        "avellanas tostadas sin sal"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -8953,74 +5812,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         500,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         650,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -9043,65 +5870,37 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         360,
         "g",
-        "pera pelada y sin corazón",
-        57,
-        0.4,
-        12.1,
-        0.1
+        "pera pelada y sin corazón"
       ],
       [
         160,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         0.5,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         420,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -9124,83 +5923,47 @@ const recipes = [
       [
         760,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         300,
         "g",
-        "castañas cocidas y peladas",
-        172,
-        2.8,
-        34,
-        1.5
+        "castañas cocidas y peladas"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         800,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -9217,108 +5980,64 @@ const recipes = [
   {
     "id": 106,
     "name": "Ternera a la bourguignon",
-    "desc": "El vino tinto se reduce con cebolla y tomillo. La aguja de ternera se guisa despacio en esa salsa con zanahoria, cebollitas y champiñones.",
+    "desc": "El vino tinto se reduce con cebolla y tomillo. La morcillo de ternera se guisa despacio en esa salsa con zanahoria, cebollitas y champiñones.",
     "time": 160,
     "active": 25,
     "ingredients": [
       [
         780,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         300,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         550,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         260,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         280,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         35,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -9342,74 +6061,42 @@ const recipes = [
       [
         840,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         360,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         45,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         0.5,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -9432,95 +6119,59 @@ const recipes = [
       [
         720,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         400,
         "g",
-        "corazones de alcachofa congelados en cuartos",
-        47,
-        3.3,
-        5.1,
-        0.2
+        "corazones de alcachofa congelados en cuartos"
       ],
       [
         220,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         260,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         700,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
       "Pica la cebolla, el ajo y los tallos tiernos del perejil. Reserva las hojas. Cuece la cebolla, el ajo y los tallos con el caldo y el tomate concentrado en una cazuela tapada 12 minutos desde que rompa a hervir. Tritura la base.",
-      "Corta la aguja en dados de 3 cm y añádelos al caldo con el laurel. Cuando vuelva a hervir, tapa y guisa a fuego bajo 90–105 minutos. Remueve de vez en cuando y añade agua caliente si el caldo se reduce demasiado.",
+      "Corta el morcillo en dados de 3 cm y añádelos al caldo con el laurel. Cuando vuelva a hervir, tapa y guisa a fuego bajo 90–105 minutos. Remueve de vez en cuando y añade agua caliente si el caldo se reduce demasiado.",
       "Comprueba que la carne supere los 75 °C en el centro y esté casi tierna. Si ofrece resistencia, prolonga la cocción antes de incorporar las verduras. Retira el laurel.",
       "Consulta los tiempos de cocción de las alcachofas y los guisantes. Añade primero la verdura que necesite más tiempo y, cuando le falte lo que tarda la otra, incorpora la segunda. Cuenta los minutos desde que el caldo vuelva a hervir tras cada adición.",
       "Cuando las verduras estén tiernas, pica las hojas del perejil y agrégalas a la cazuela. Cuece 1 minuto y prueba de sal. Mueve la cazuela por las asas para no romper los cuartos de alcachofa."
     ],
     "freeze": "Distribuye las alcachofas en la parte superior de cada recipiente y rellena los huecos con guisantes y caldo. Congela en recipientes rígidos para proteger las hojas.",
     "finish": "Calienta la ración descongelada en una cazuela pequeña con tapa 7–9 minutos a fuego medio. Baña las alcachofas con el caldo caliente en lugar de removerlas con fuerza. Comprueba que el centro de la carne alcance 75 °C.",
-    "side": "Una tostada integral frotada con ajo va bien con el caldo de ternera y alcachofas."
+    "side": "Una tostada integral frotada con ajo va bien con el caldo de carne y alcachofas."
   },
   {
     "id": 109,
@@ -9532,65 +6183,37 @@ const recipes = [
       [
         800,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         400,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         300,
         "ml",
-        "sidra natural seca",
-        42,
-        0,
-        1.9,
-        0
+        "sidra natural seca"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         80,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ]
     ],
     "steps": [
@@ -9606,90 +6229,54 @@ const recipes = [
   {
     "id": 110,
     "name": "Albóndigas de ternera en salsa de cebolla",
-    "desc": "La cebolla se cuece con laurel y caldo de ternera hasta quedar muy blanda. Triturada, forma una salsa espesa que se adhiere a las albóndigas.",
+    "desc": "La cebolla se cuece con laurel y caldo de carne hasta quedar muy blanda. Triturada, forma una salsa espesa que se adhiere a las albóndigas.",
     "time": 60,
     "active": 25,
     "ingredients": [
       [
         720,
         "g",
-        "carne picada de ternera (10 % de grasa)",
-        176,
-        20,
-        0,
-        10
+        "carne picada de ternera magra"
       ],
       [
         560,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         550,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         60,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         100,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         15,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ]
     ],
     "steps": [
@@ -9713,74 +6300,42 @@ const recipes = [
       [
         800,
         "g",
-        "pierna de cordero deshuesada sin grasa visible",
-        128,
-        20.6,
-        0,
-        4.5
+        "pierna de cordero deshuesada sin grasa visible"
       ],
       [
         600,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         180,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         1.5,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         600,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -9804,74 +6359,42 @@ const recipes = [
       [
         880,
         "g",
-        "carrilleras de cerdo sin hueso ni grasa exterior",
-        142,
-        20.1,
-        0,
-        6.3
+        "carrilleras de cerdo sin hueso ni grasa exterior"
       ],
       [
         400,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         260,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         700,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -9895,74 +6418,42 @@ const recipes = [
       [
         720,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         200,
         "g",
-        "castañas cocidas y peladas al natural",
-        172,
-        4.1,
-        33,
-        1.5
+        "castañas cocidas y peladas al natural"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         720,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -9985,65 +6476,37 @@ const recipes = [
       [
         720,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "hojas de berza sin nervios gruesos",
-        32,
-        3,
-        1.4,
-        0.6
+        "hojas de berza sin nervios gruesos"
       ],
       [
         160,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         850,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10066,83 +6529,47 @@ const recipes = [
       [
         680,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         480,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         40,
         "g",
-        "pulpa de pimiento choricero",
-        38,
-        1.6,
-        5.3,
-        0.6
+        "pulpa de pimiento choricero"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         950,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -10165,83 +6592,47 @@ const recipes = [
       [
         720,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         360,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         900,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10264,83 +6655,47 @@ const recipes = [
       [
         760,
         "g",
-        "judías pintas cocidas y escurridas",
-        143,
-        9,
-        17.2,
-        0.7
+        "judías pintas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         280,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         28,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         12,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         700,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10363,65 +6718,37 @@ const recipes = [
       [
         800,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         600,
         "g",
-        "coliflor limpia",
-        25,
-        1.9,
-        3,
-        0.3
+        "coliflor limpia"
       ],
       [
         64,
         "g",
-        "almendra cruda pelada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra cruda pelada"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         750,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10444,74 +6771,42 @@ const recipes = [
       [
         1200,
         "g",
-        "judiones de la Granja cocidos y escurridos",
-        74,
-        5.1,
-        9.9,
-        0.4
+        "judiones de la Granja cocidos y escurridos"
       ],
       [
         360,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         200,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         240,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         12,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         700,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10534,92 +6829,52 @@ const recipes = [
       [
         760,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         500,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         32,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         220,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         240,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         800,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10643,119 +6898,67 @@ const recipes = [
       [
         1000,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         480,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         2,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         1,
         "cdita",
-        "garam masala",
-        7,
-        0.3,
-        0.7,
-        0.3
+        "garam masala"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         350,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -10779,119 +6982,67 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         240,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         10,
         "g",
-        "chile verde fresco",
-        40,
-        2,
-        7.9,
-        0.2
+        "chile verde fresco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "garam masala",
-        7,
-        0.3,
-        0.7,
-        0.3
+        "garam masala"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         16,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ]
     ],
     "steps": [
@@ -10915,119 +7066,67 @@ const recipes = [
       [
         760,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         360,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         480,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         220,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         1,
         "cdita",
-        "garam masala",
-        7,
-        0.3,
-        0.7,
-        0.3
+        "garam masala"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         10,
         "g",
-        "chile verde fresco",
-        40,
-        2,
-        7.9,
-        0.2
+        "chile verde fresco"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ]
     ],
     "steps": [
@@ -11051,101 +7150,57 @@ const recipes = [
       [
         360,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         400,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         280,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         18,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1200,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11169,92 +7224,52 @@ const recipes = [
       [
         340,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         520,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1.5,
         "cdita",
-        "panch phoron molido",
-        8,
-        0.4,
-        0.6,
-        0.5
+        "panch phoron molido"
       ],
       [
         8,
         "g",
-        "chile verde fresco",
-        40,
-        2,
-        7.9,
-        0.2
+        "chile verde fresco"
       ],
       [
         12,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         1200,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
@@ -11278,101 +7293,57 @@ const recipes = [
       [
         1000,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1.5,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         1,
         "cdita",
-        "garam masala",
-        7,
-        0.3,
-        0.7,
-        0.3
+        "garam masala"
       ],
       [
         0.25,
         "cdita",
-        "cardamomo molido",
-        6,
-        0.2,
-        0.8,
-        0.1
+        "cardamomo molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         450,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11396,92 +7367,52 @@ const recipes = [
       [
         840,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         840,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         18,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         32,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         16,
         "g",
-        "chile verde fresco",
-        40,
-        2,
-        7.9,
-        0.2
+        "chile verde fresco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         2,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         140,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11505,92 +7436,52 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         96,
         "g",
-        "anacardos naturales sin sal",
-        553,
-        18.2,
-        26.9,
-        43.9
+        "anacardos naturales sin sal"
       ],
       [
         300,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         0.5,
         "cdita",
-        "cardamomo molido",
-        6,
-        0.2,
-        0.8,
-        0.1
+        "cardamomo molido"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         1,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         0.5,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11614,101 +7505,57 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         2,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         0.5,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         20,
         "g",
-        "pulpa de tamarindo sin azúcar",
-        239,
-        2.8,
-        57.4,
-        0.6
+        "pulpa de tamarindo sin azúcar"
       ],
       [
         200,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11732,101 +7579,57 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         440,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         36,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         0.25,
         "cdita",
-        "fenogreco molido",
-        8,
-        0.6,
-        0.9,
-        0.2
+        "fenogreco molido"
       ],
       [
         8,
         "g",
-        "chile verde fresco",
-        40,
-        2,
-        7.9,
-        0.2
+        "chile verde fresco"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -11850,83 +7653,47 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         400,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         400,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         250,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         44,
         "g",
-        "curry rojo tailandés concentrado",
-        105,
-        4,
-        16,
-        2
+        "curry rojo tailandés concentrado"
       ],
       [
         16,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ]
     ],
     "steps": [
@@ -11950,74 +7717,42 @@ const recipes = [
       [
         760,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         520,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         40,
         "g",
-        "cacahuetes tostados sin sal",
-        587,
-        24.4,
-        12.9,
-        49.7
+        "cacahuetes tostados sin sal"
       ],
       [
         48,
         "g",
-        "curry massaman concentrado sin grasas añadidas",
-        115,
-        4,
-        18,
-        2.5
+        "curry massaman concentrado sin grasas añadidas"
       ],
       [
         280,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         24,
         "g",
-        "pulpa de tamarindo sin azúcar",
-        239,
-        2.8,
-        57.4,
-        0.6
+        "pulpa de tamarindo sin azúcar"
       ],
       [
         600,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -12041,92 +7776,52 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         20,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         28,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         300,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         20,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ]
     ],
     "steps": [
@@ -12150,110 +7845,62 @@ const recipes = [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         520,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         32,
         "g",
-        "limoncillo fresco",
-        99,
-        1.8,
-        24,
-        0.5
+        "limoncillo fresco"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         60,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         0.5,
         "cdita",
-        "anís estrellado molido",
-        7,
-        0.4,
-        0.7,
-        0.3
+        "anís estrellado molido"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         20,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ],
       [
         850,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -12277,74 +7924,42 @@ const recipes = [
       [
         840,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         30,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         64,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         70,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         2,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         12,
         "g",
-        "azúcar moreno",
-        380,
-        0,
-        98,
-        0
+        "azúcar moreno"
       ]
     ],
     "steps": [
@@ -12368,92 +7983,52 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         240,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         480,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         15,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ],
       [
         280,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -12477,110 +8052,62 @@ const recipes = [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         260,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         28,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         28,
         "g",
-        "limoncillo fresco",
-        99,
-        1.8,
-        24,
-        0.5
+        "limoncillo fresco"
       ],
       [
         24,
         "g",
-        "chile rojo fresco",
-        40,
-        1.9,
-        7.3,
-        0.4
+        "chile rojo fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1,
         "cdita",
-        "semillas de cilantro molidas",
-        5,
-        0.2,
-        0.3,
-        0.3
+        "semillas de cilantro molidas"
       ],
       [
         320,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         20,
         "g",
-        "coco rallado sin azúcar",
-        660,
-        6.9,
-        7.4,
-        64.5
+        "coco rallado sin azúcar"
       ],
       [
         520,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -12604,101 +8131,57 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         28,
         "g",
-        "limoncillo fresco",
-        99,
-        1.8,
-        24,
-        0.5
+        "limoncillo fresco"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         12,
         "g",
-        "chile rojo fresco",
-        40,
-        1.9,
-        7.3,
-        0.4
+        "chile rojo fresco"
       ],
       [
         200,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         380,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         300,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -12722,74 +8205,42 @@ const recipes = [
       [
         800,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         160,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         28,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ],
       [
         40,
         "g",
-        "caramelo líquido de azúcar y agua",
-        300,
-        0,
-        75,
-        0
+        "caramelo líquido de azúcar y agua"
       ],
       [
         480,
         "ml",
-        "agua de coco sin azúcar",
-        19,
-        0.7,
-        3.7,
-        0.2
+        "agua de coco sin azúcar"
       ],
       [
         60,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ]
     ],
     "steps": [
@@ -12813,92 +8264,52 @@ const recipes = [
       [
         760,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         320,
         "g",
-        "brotes de bambú en conserva escurridos",
-        19,
-        1.7,
-        1.9,
-        0.4
+        "brotes de bambú en conserva escurridos"
       ],
       [
         300,
         "g",
-        "setas shiitake frescas",
-        34,
-        2.2,
-        4.3,
-        0.5
+        "setas shiitake frescas"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         16,
         "ml",
-        "salsa de pescado",
-        35,
-        5,
-        3.8,
-        0
+        "salsa de pescado"
       ],
       [
         24,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         700,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -12922,101 +8333,57 @@ const recipes = [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         560,
         "g",
-        "nabo blanco pelado",
-        28,
-        0.9,
-        4.6,
-        0.1
+        "nabo blanco pelado"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         64,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         18,
         "g",
-        "azúcar moreno",
-        380,
-        0,
-        98,
-        0
+        "azúcar moreno"
       ],
       [
         0.5,
         "cdita",
-        "anís estrellado molido",
-        7,
-        0.4,
-        0.7,
-        0.3
+        "anís estrellado molido"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         700,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -13040,83 +8407,47 @@ const recipes = [
       [
         800,
         "g",
-        "carne picada de pollo",
-        143,
-        17.4,
-        0,
-        8.1
+        "carne picada de pollo"
       ],
       [
         560,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         24,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         52,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         28,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         720,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ]
     ],
     "steps": [
@@ -13141,92 +8472,52 @@ const recipes = [
       [
         820,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         20,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         18,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         3,
         "cdita",
-        "gochugaru suave",
-        7,
-        0.3,
-        0.6,
-        0.4
+        "gochugaru suave"
       ],
       [
         52,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         20,
         "g",
-        "miel",
-        304,
-        0.3,
-        82.4,
-        0
+        "miel"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13250,83 +8541,47 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "setas shiitake frescas",
-        34,
-        2.2,
-        4.3,
-        0.5
+        "setas shiitake frescas"
       ],
       [
         120,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         24,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         60,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         16,
         "g",
-        "miel",
-        304,
-        0.3,
-        82.4,
-        0
+        "miel"
       ],
       [
         12,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13350,92 +8605,52 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         540,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         260,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         160,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         3,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         36,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13459,83 +8674,47 @@ const recipes = [
       [
         780,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         600,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         120,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         64,
         "g",
-        "miso blanco",
-        199,
-        11.7,
-        20.7,
-        6
+        "miso blanco"
       ],
       [
         20,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         16,
         "g",
-        "miel",
-        304,
-        0.3,
-        82.4,
-        0
+        "miel"
       ],
       [
         520,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13559,92 +8738,52 @@ const recipes = [
       [
         760,
         "g",
-        "filetes de cadera de ternera",
-        139,
-        21.5,
-        0,
-        5.9
+        "filetes de ternera para plancha"
       ],
       [
         260,
         "g",
-        "setas shiitake frescas",
-        34,
-        2.2,
-        4.3,
-        0.5
+        "setas shiitake frescas"
       ],
       [
         180,
         "g",
-        "pera pelada y sin corazón",
-        57,
-        0.4,
-        12.1,
-        0.1
+        "pera pelada y sin corazón"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         60,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         16,
         "g",
-        "sésamo tostado",
-        573,
-        17.7,
-        11.7,
-        49.7
+        "sésamo tostado"
       ],
       [
         360,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -13668,92 +8807,52 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         28,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         36,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         56,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         80,
         "ml",
-        "vino de Jerez seco",
-        115,
-        0,
-        1.5,
-        0
+        "vino de Jerez seco"
       ],
       [
         20,
         "g",
-        "sésamo tostado",
-        573,
-        17.7,
-        11.7,
-        49.7
+        "sésamo tostado"
       ],
       [
         28,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         16,
         "g",
-        "azúcar moreno",
-        380,
-        0,
-        98,
-        0
+        "azúcar moreno"
       ],
       [
         8,
         "g",
-        "chile rojo fresco",
-        40,
-        1.9,
-        7.3,
-        0.4
+        "chile rojo fresco"
       ],
       [
         320,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13777,92 +8876,52 @@ const recipes = [
       [
         760,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         680,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         120,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         18,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         40,
         "g",
-        "doubanjiang de habas fermentadas sin grasas añadidas",
-        95,
-        6,
-        13,
-        2
+        "doubanjiang de habas fermentadas sin grasas añadidas"
       ],
       [
         0.75,
         "cdita",
-        "pimienta de Sichuan molida",
-        6,
-        0.2,
-        0.5,
-        0.3
+        "pimienta de Sichuan molida"
       ],
       [
         16,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         12,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13886,74 +8945,42 @@ const recipes = [
       [
         780,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         520,
         "g",
-        "kimchi de col con su jugo",
-        23,
-        1.6,
-        2.6,
-        0.5
+        "kimchi de col con su jugo"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "gochugaru suave",
-        7,
-        0.3,
-        0.6,
-        0.4
+        "gochugaru suave"
       ],
       [
         650,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -13978,92 +9005,52 @@ const recipes = [
       [
         440,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         360,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         320,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         160,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         160,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         100,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         240,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         120,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1100,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -14087,56 +9074,32 @@ const recipes = [
       [
         360,
         "g",
-        "habas secas peladas y partidas",
-        341,
-        26.1,
-        33.3,
-        1.5
+        "habas secas peladas y partidas"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         1500,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
@@ -14160,92 +9123,52 @@ const recipes = [
       [
         840,
         "g",
-        "habas marrones cocidas y escurridas",
-        110,
-        7.6,
-        14.3,
-        0.4
+        "habas marrones cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         320,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "cdita",
-        "menta seca",
-        2,
-        0.1,
-        0.2,
-        0
+        "menta seca"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         640,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14269,83 +9192,47 @@ const recipes = [
       [
         960,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         240,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         16,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         680,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14369,92 +9256,52 @@ const recipes = [
       [
         720,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         280,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         200,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         120,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         160,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         400,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         16,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         880,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14478,92 +9325,52 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         320,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         100,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         32,
         "g",
-        "alcaparras escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras escurridas"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         140,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         1,
         "cdita",
-        "ralladura de naranja",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de naranja"
       ],
       [
         36,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         360,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14587,83 +9394,47 @@ const recipes = [
       [
         720,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         360,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         160,
         "g",
-        "ciruelas pasas sin hueso",
-        240,
-        2.2,
-        56.8,
-        0.4
+        "ciruelas pasas sin hueso"
       ],
       [
         400,
         "ml",
-        "cerveza tostada 0,0 %",
-        22,
-        0.4,
-        4.7,
-        0
+        "cerveza tostada 0,0 %"
       ],
       [
         36,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         16,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         420,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -14687,92 +9458,52 @@ const recipes = [
       [
         880,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         16,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         680,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14796,101 +9527,57 @@ const recipes = [
       [
         560,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         480,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         160,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         2,
         "cdita",
-        "garam masala en polvo",
-        7,
-        0.3,
-        0.8,
-        0.3
+        "garam masala en polvo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -14914,83 +9601,47 @@ const recipes = [
       [
         720,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         480,
         "g",
-        "okra fresca",
-        33,
-        1.9,
-        4.3,
-        0.2
+        "okra fresca"
       ],
       [
         600,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         28,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         620,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -15014,65 +9665,37 @@ const recipes = [
       [
         340,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         280,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         24,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "estragón seco",
-        2,
-        0.2,
-        0.3,
-        0.1
+        "estragón seco"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         1400,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -15096,92 +9719,52 @@ const recipes = [
       [
         720,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         460,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         160,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         160,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         48,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         900,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -15205,83 +9788,47 @@ const recipes = [
       [
         720,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         760,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         560,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         32,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         32,
         "g",
-        "alcaparras escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras escurridas"
       ],
       [
         600,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -15305,92 +9852,52 @@ const recipes = [
       [
         680,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         64,
         "g",
-        "nueces peladas",
-        654,
-        15.2,
-        7,
-        65.2
+        "nueces peladas"
       ],
       [
         16,
         "g",
-        "chocolate negro 85 %",
-        590,
-        11,
-        19,
-        51
+        "chocolate negro 85 %"
       ],
       [
         32,
         "g",
-        "tortillas de maíz",
-        218,
-        5.7,
-        38.3,
-        2.9
+        "tortillas de maíz"
       ],
       [
         24,
         "g",
-        "chile ancho seco",
-        281,
-        11.9,
-        29.8,
-        8.2
+        "chile ancho seco"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         240,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         0.5,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         680,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -15414,83 +9921,47 @@ const recipes = [
       [
         600,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         440,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         120,
         "g",
-        "orejones de albaricoque",
-        241,
-        3.4,
-        55.3,
-        0.5
+        "orejones de albaricoque"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         200,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         1,
         "cdita",
-        "ralladura de naranja",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de naranja"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         24,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         440,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -15514,83 +9985,47 @@ const recipes = [
       [
         720,
         "g",
-        "pierna de cordero deshuesada sin grasa visible",
-        128,
-        20.6,
-        0,
-        4.5
+        "pierna de cordero deshuesada sin grasa visible"
       ],
       [
         640,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         600,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         32,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         16,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         520,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -15614,74 +10049,42 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         40,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         40,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         720,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         320,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -15705,83 +10108,47 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         880,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         200,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         48,
         "g",
-        "ají amarillo fresco",
-        40,
-        2,
-        7.3,
-        0.4
+        "ají amarillo fresco"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         32,
         "ml",
-        "zumo de lima",
-        25,
-        0.4,
-        8,
-        0.1
+        "zumo de lima"
       ],
       [
         420,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -15805,92 +10172,52 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         280,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         240,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         3,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         16,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         580,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -15914,83 +10241,47 @@ const recipes = [
       [
         520,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         240,
         "g",
-        "guisantes amarillos partidos en seco",
-        341,
-        24.6,
-        34.9,
-        1.2
+        "guisantes amarillos partidos en seco"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         120,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         1500,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -16014,83 +10305,47 @@ const recipes = [
       [
         640,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         96,
         "g",
-        "crema de cacahuete 100 %",
-        588,
-        25,
-        14,
-        50
+        "crema de cacahuete 100 %"
       ],
       [
         280,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         48,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         800,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16114,65 +10369,37 @@ const recipes = [
       [
         360,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         320,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         2,
         "cdita",
-        "berbere en polvo",
-        7,
-        0.3,
-        0.9,
-        0.3
+        "berbere en polvo"
       ],
       [
         1200,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16196,83 +10423,47 @@ const recipes = [
       [
         960,
         "g",
-        "alubias carillas cocidas y escurridas",
-        116,
-        7.7,
-        14.3,
-        0.5
+        "alubias carillas cocidas y escurridas"
       ],
       [
         560,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         280,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         32,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         360,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16296,74 +10487,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         800,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         80,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         44,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         360,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16387,83 +10546,47 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         600,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         3,
         "cdita",
-        "berbere en polvo",
-        7,
-        0.3,
-        0.9,
-        0.3
+        "berbere en polvo"
       ],
       [
         0.5,
         "cdita",
-        "cardamomo molido",
-        6,
-        0.2,
-        0.8,
-        0.1
+        "cardamomo molido"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         36,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16487,110 +10610,62 @@ const recipes = [
       [
         720,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         280,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         320,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         1,
         "cdita",
-        "cilantro molido",
-        5,
-        0.2,
-        0.2,
-        0.3
+        "cilantro molido"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         40,
         "ml",
-        "zumo de lima",
-        25,
-        0.4,
-        8,
-        0.1
+        "zumo de lima"
       ],
       [
         16,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16614,101 +10689,57 @@ const recipes = [
       [
         760,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         560,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         480,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         500,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -16732,74 +10763,42 @@ const recipes = [
       [
         960,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         400,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         320,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         140,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         280,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16823,101 +10822,57 @@ const recipes = [
       [
         760,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         400,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         400,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         0.5,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         180,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -16941,92 +10896,52 @@ const recipes = [
       [
         720,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         800,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         320,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         0.25,
         "cdita",
-        "clavo molido",
-        6,
-        0.1,
-        0.6,
-        0.3
+        "clavo molido"
       ],
       [
         1,
         "cdita",
-        "cilantro molido",
-        5,
-        0.2,
-        0.2,
-        0.3
+        "cilantro molido"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         680,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -17049,83 +10964,47 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         650,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         380,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         30,
         "g",
-        "chile chipotle en adobo",
-        80,
-        2,
-        10,
-        3
+        "chile chipotle en adobo"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         15,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ]
     ],
     "steps": [
@@ -17149,83 +11028,47 @@ const recipes = [
       [
         760,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         640,
         "g",
-        "maíz pozolero cocido y escurrido",
-        72,
-        1.5,
-        11.8,
-        0.9
+        "maíz pozolero cocido y escurrido"
       ],
       [
         22,
         "g",
-        "chile guajillo seco",
-        282,
-        13.5,
-        25,
-        14
+        "chile guajillo seco"
       ],
       [
         14,
         "g",
-        "chile ancho seco",
-        281,
-        11.9,
-        30,
-        8.2
+        "chile ancho seco"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1200,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -17249,101 +11092,57 @@ const recipes = [
       [
         840,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         280,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         25,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         3,
         "cdita",
-        "achiote molido",
-        7,
-        0.3,
-        1,
-        0.1
+        "achiote molido"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.25,
         "cdita",
-        "clavo molido",
-        6,
-        0.1,
-        0.7,
-        0.3
+        "clavo molido"
       ],
       [
         250,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -17367,83 +11166,47 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         500,
         "g",
-        "tomatillo verde mexicano",
-        32,
-        1,
-        3.9,
-        1
+        "tomatillo verde mexicano"
       ],
       [
         90,
         "g",
-        "pipas de calabaza peladas y tostadas sin sal",
-        574,
-        29.8,
-        8.2,
-        49
+        "pipas de calabaza peladas para tostar"
       ],
       [
         16,
         "g",
-        "chile jalapeño fresco",
-        29,
-        0.9,
-        3.7,
-        0.4
+        "chile jalapeño fresco"
       ],
       [
         40,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         0.5,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ]
     ],
     "steps": [
@@ -17467,119 +11230,67 @@ const recipes = [
       [
         820,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         22,
         "g",
-        "chile guajillo seco",
-        282,
-        13.5,
-        25,
-        14
+        "chile guajillo seco"
       ],
       [
         20,
         "g",
-        "chile ancho seco",
-        281,
-        11.9,
-        30,
-        8.2
+        "chile ancho seco"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         320,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         35,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         0.25,
         "cdita",
-        "clavo molido",
-        6,
-        0.1,
-        0.7,
-        0.3
+        "clavo molido"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         850,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -17603,83 +11314,47 @@ const recipes = [
       [
         800,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         38,
         "g",
-        "chile guajillo seco",
-        282,
-        13.5,
-        25,
-        14
+        "chile guajillo seco"
       ],
       [
         14,
         "g",
-        "chile ancho seco",
-        281,
-        11.9,
-        30,
-        8.2
+        "chile ancho seco"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         680,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         15,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ]
     ],
     "steps": [
@@ -17703,110 +11378,62 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         480,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         180,
         "g",
-        "tomatillo verde mexicano",
-        32,
-        1,
-        3.9,
-        1
+        "tomatillo verde mexicano"
       ],
       [
         50,
         "g",
-        "pipas de calabaza peladas y tostadas sin sal",
-        574,
-        29.8,
-        8.2,
-        49
+        "pipas de calabaza peladas para tostar"
       ],
       [
         24,
         "g",
-        "sésamo tostado",
-        573,
-        17.7,
-        11.7,
-        49.7
+        "sésamo tostado"
       ],
       [
         14,
         "g",
-        "chile guajillo seco",
-        282,
-        13.5,
-        25,
-        14
+        "chile guajillo seco"
       ],
       [
         10,
         "g",
-        "chile ancho seco",
-        281,
-        11.9,
-        30,
-        8.2
+        "chile ancho seco"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         35,
         "g",
-        "tortillas de maíz",
-        218,
-        5.7,
-        38.3,
-        2.9
+        "tortillas de maíz"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -17830,74 +11457,42 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         520,
         "g",
-        "tomatillo verde mexicano",
-        32,
-        1,
-        3.9,
-        1
+        "tomatillo verde mexicano"
       ],
       [
         180,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         140,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         60,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         50,
         "g",
-        "tortillas de maíz",
-        218,
-        5.7,
-        38.3,
-        2.9
+        "tortillas de maíz"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -17921,77 +11516,46 @@ const recipes = [
       [
         960,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         160,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         35,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         0.5,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         850,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Pica la cebolla, el ajo y el pimiento sin semillas. Lava el cilantro y separa los tallos de las hojas. Cuece los tallos picados con la cebolla, el pimiento y el ajo en un tercio del caldo durante 10 minutos con tapa.",
       "Tritura la mitad de los frijoles con el resto del caldo hasta obtener una crema fluida. Viértela en la olla y remueve para incorporar las verduras.",
       "Añade los frijoles enteros y el orégano. Cocina con un hervor suave 10–12 minutos, removiendo desde el fondo. Si quieres una sopa más ligera, añade agua caliente.",
@@ -18012,83 +11576,47 @@ const recipes = [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         480,
         "g",
-        "chayote pelado y sin semilla",
-        19,
-        0.8,
-        2.8,
-        0.1
+        "chayote pelado y sin semilla"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         160,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         550,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -18112,114 +11640,66 @@ const recipes = [
       [
         820,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         650,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         240,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         160,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         450,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         80,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         15,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ]
     ],
     "steps": [
-      "Corta la aguja a favor de la fibra en trozos de unos 6 cm. Ponlos en una olla con el caldo, el laurel y la mitad de la cebolla. Tapa y deja hervir suavemente 110–130 minutos. Añade agua caliente si hace falta para cubrir la carne.",
+      "Corta el morcillo a favor de la fibra en trozos de unos 6 cm. Ponlos en una olla con el caldo, el laurel y la mitad de la cebolla. Tapa y deja hervir suavemente 110–130 minutos. Añade agua caliente si hace falta para cubrir la carne.",
       "Cuando la carne supere los 75 °C en el centro y se deshaga con facilidad, sácala y deshébrala con dos tenedores. Retira el laurel y tritura la cebolla con el caldo.",
       "Corta el resto de la cebolla y los pimientos en tiras finas. Cuécelos en el caldo con el ajo picado, el tomate, el comino y el orégano 15 minutos a fuego medio, sin tapar.",
       "Incorpora la carne, las aceitunas en rodajas y el vinagre. Mezcla y guisa 8 minutos más hasta que la salsa se adhiera a las hebras. Prueba antes de salar."
@@ -18239,110 +11719,62 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         420,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         120,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         35,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         72,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         20,
         "g",
-        "alcaparras escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras escurridas"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         220,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -18366,83 +11798,47 @@ const recipes = [
       [
         920,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         520,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         35,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         30,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         650,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -18466,101 +11862,57 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         240,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         200,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         30,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         350,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "achiote molido",
-        7,
-        0.3,
-        1,
-        0.1
+        "achiote molido"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         60,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -18584,74 +11936,42 @@ const recipes = [
       [
         820,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         300,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         24,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         350,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1.5,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         0.5,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         350,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -18675,101 +11995,57 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         4,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         1,
         "cdita",
-        "pimienta de Jamaica molida",
-        5,
-        0.1,
-        1,
-        0.2
+        "pimienta de Jamaica molida"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         550,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ]
     ],
     "steps": [
@@ -18793,101 +12069,57 @@ const recipes = [
       [
         780,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         180,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         280,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         35,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1.5,
         "cdita",
-        "pimienta de Jamaica molida",
-        5,
-        0.1,
-        1,
-        0.2
+        "pimienta de Jamaica molida"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         15,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         120,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         600,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -18911,110 +12143,62 @@ const recipes = [
       [
         800,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         260,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         140,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         30,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         0.25,
         "cdita",
-        "clavo molido",
-        6,
-        0.1,
-        0.7,
-        0.3
+        "clavo molido"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         55,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         300,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         320,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19038,83 +12222,47 @@ const recipes = [
       [
         960,
         "g",
-        "gandules verdes cocidos y escurridos",
-        111,
-        6,
-        16.3,
-        1.4
+        "gandules verdes cocidos y escurridos"
       ],
       [
         400,
         "ml",
-        "leche de coco ligera",
-        75,
-        0.7,
-        2,
-        7.1
+        "preparado de coco (mitad coco, mitad agua)"
       ],
       [
         150,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         25,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         30,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         350,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19138,92 +12286,52 @@ const recipes = [
       [
         880,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         560,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         3,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         600,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19247,77 +12355,46 @@ const recipes = [
       [
         600,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         800,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         100,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         700,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Pica la cebolla y el ajo. Ponlos en la cazuela con el caldo, el pimentón ahumado, el laurel y el zumo de naranja. Lleva a ebullición.",
       "Incorpora la paleta en dados de 3 cm. Recupera el hervor y cocina con tapa a fuego suave 60–70 minutos. Gira los dados a media cocción y añade agua caliente si la salsa se reduce demasiado.",
       "Cuando el cerdo empiece a ceder al pincharlo, saca parte del caldo y tritúralo con un cuarto de los frijoles negros. Devuelve la crema a la cazuela con el resto de los frijoles enteros.",
@@ -19338,92 +12415,52 @@ const recipes = [
       [
         550,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         700,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         350,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         650,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -19447,92 +12484,52 @@ const recipes = [
       [
         760,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         90,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         220,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         40,
         "g",
-        "ají amarillo en puré al natural",
-        48,
-        1.9,
-        8,
-        0.4
+        "ají amarillo en puré al natural"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         260,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         200,
         "ml",
-        "cerveza rubia",
-        43,
-        0.5,
-        3.6,
-        0
+        "cerveza rubia"
       ],
       [
         500,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -19556,74 +12553,42 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         85,
         "g",
-        "ají amarillo en puré al natural",
-        48,
-        1.9,
-        8,
-        0.4
+        "ají amarillo en puré al natural"
       ],
       [
         200,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         60,
         "g",
-        "nueces peladas",
-        654,
-        15.2,
-        7,
-        65.2
+        "nueces peladas"
       ],
       [
         95,
         "g",
-        "miga de pan sin lácteos",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan sin lácteos"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         850,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19647,83 +12612,47 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         96,
         "g",
-        "cacahuetes tostados sin sal",
-        587,
-        24.4,
-        12.9,
-        49.7
+        "cacahuetes tostados sin sal"
       ],
       [
         220,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         30,
         "g",
-        "ají panca en puré al natural",
-        64,
-        2,
-        11,
-        0.8
+        "ají panca en puré al natural"
       ],
       [
         240,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         600,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19747,83 +12676,47 @@ const recipes = [
       [
         880,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         340,
         "g",
-        "plátano macho verde pelado",
-        122,
-        1.3,
-        29.6,
-        0.4
+        "plátano macho verde pelado"
       ],
       [
         360,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         160,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         160,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         20,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         700,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -19847,99 +12740,59 @@ const recipes = [
       [
         800,
         "g",
-        "redondo de ternera sin grasa visible",
-        121,
-        22.5,
-        0,
-        3.4
+        "ternera magra sin grasa visible"
       ],
       [
         45,
         "g",
-        "panela rallada",
-        380,
-        0,
-        95,
-        0
+        "panela rallada"
       ],
       [
         260,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         300,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         220,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         14,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         500,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
       "Tritura la cebolla, el pimiento, el ajo, el tomate y el vinagre con el caldo. Vierte el vino y la panela en una cazuela estrecha. Hierve sin tapar 8–10 minutos a fuego medio, removiendo hasta que la mezcla esté oscura y algo almibarada.",
-      "Incorpora las verduras trituradas y el laurel y remueve bien. Introduce el redondo entero. Añade agua caliente si hace falta para que la salsa cubra al menos dos tercios de la pieza.",
+      "Incorpora las verduras trituradas y el laurel y remueve bien. Introduce el filete de ternera entero. Añade agua caliente si hace falta para que la salsa cubra al menos dos tercios de la pieza.",
       "Tapa y guisa a fuego muy bajo 110–135 minutos. Gira la carne cada media hora y comprueba que el centro alcance 75 °C. Cuando el cuchillo entre sin resistencia, retira la carne y déjala reposar 8 minutos.",
-      "Retira el laurel y tritura la salsa hasta que quede lisa. Si está líquida, deja hervir sin tapa mientras reposa la carne. Corta el redondo en lonchas finas a contrapelo y devuélvelas a la salsa 2 minutos. Ajusta la sal."
+      "Retira el laurel y tritura la salsa hasta que quede lisa. Si está líquida, deja hervir sin tapa mientras reposa la carne. Corta el filete de ternera en lonchas finas a contrapelo y devuélvelas a la salsa 2 minutos. Ajusta la sal."
     ],
     "freeze": "Intercala salsa de panela entre las lonchas y cúbrelas por completo. Así podrás separarlas al calentar sin que se rompan.",
     "finish": "Calienta la ración descongelada en un cazo tapado 6–8 minutos a fuego medio-bajo. Separa las lonchas cuando la salsa se afloje. Vigila el fondo y añade unas gotas de agua para que la panela no se pegue. Comprueba que el centro alcance 75 °C.",
@@ -19956,74 +12809,42 @@ const recipes = [
       [
         800,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         460,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         500,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         25,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         550,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20047,92 +12868,52 @@ const recipes = [
       [
         580,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         500,
         "g",
-        "maíz pozolero cocido y escurrido",
-        72,
-        1.5,
-        11.8,
-        0.9
+        "maíz pozolero cocido y escurrido"
       ],
       [
         360,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         600,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.25,
         "cdita",
-        "cayena molida",
-        6,
-        0.2,
-        0.6,
-        0.3
+        "cayena molida"
       ],
       [
         850,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -20156,101 +12937,57 @@ const recipes = [
       [
         840,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         300,
         "ml",
-        "cerveza rubia",
-        43,
-        0.5,
-        3.6,
-        0
+        "cerveza rubia"
       ],
       [
         120,
         "g",
-        "pulpa de naranjilla sin azúcar",
-        25,
-        0.4,
-        4.7,
-        0.2
+        "pulpa de naranjilla sin azúcar"
       ],
       [
         450,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         200,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         140,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         40,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "achiote molido",
-        7,
-        0.3,
-        1,
-        0.1
+        "achiote molido"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         0.5,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ]
     ],
     "steps": [
@@ -20274,92 +13011,52 @@ const recipes = [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         480,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         36,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         200,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         16,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         400,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -20383,65 +13080,37 @@ const recipes = [
       [
         840,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         900,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         360,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         20,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         28,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         16,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         120,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20465,83 +13134,47 @@ const recipes = [
       [
         1000,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         80,
         "g",
-        "nueces peladas",
-        654,
-        15.2,
-        7,
-        65.2
+        "nueces peladas"
       ],
       [
         220,
         "g",
-        "cebolla morada",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla morada"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         12,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         24,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         560,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20565,74 +13198,42 @@ const recipes = [
       [
         760,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         480,
         "g",
-        "chucrut al natural escurrido",
-        19,
-        0.9,
-        1.4,
-        0.1
+        "chucrut al natural escurrido"
       ],
       [
         400,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         360,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         32,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         600,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20656,92 +13257,52 @@ const recipes = [
       [
         600,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         560,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         280,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         280,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         12,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20765,74 +13326,42 @@ const recipes = [
       [
         680,
         "g",
-        "contramuslo de pollo sin piel ni hueso",
-        144,
-        19,
-        0,
-        7.5
+        "contramuslo de pollo sin piel ni hueso"
       ],
       [
         640,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         500,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         20,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -20849,81 +13378,49 @@ const recipes = [
   {
     "id": 217,
     "name": "Ternera a la cerveza negra",
-    "desc": "La cerveza negra da un fondo tostado al caldo de ternera. El puerro se deshace en la salsa marrón y la zanahoria conserva su forma.",
+    "desc": "La cerveza negra da un fondo tostado al caldo de carne. El puerro se deshace en la salsa marrón y la zanahoria conserva su forma.",
     "time": 125,
     "active": 18,
     "ingredients": [
       [
         800,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         360,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         400,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         300,
         "ml",
-        "cerveza negra tipo stout",
-        43,
-        0.4,
-        3.4,
-        0
+        "cerveza negra tipo stout"
       ],
       [
         36,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         550,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -20947,101 +13444,57 @@ const recipes = [
       [
         760,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         680,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         480,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         100,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         36,
         "g",
-        "alcaparras en vinagre escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras en vinagre escurridas"
       ],
       [
         36,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         20,
         "g",
-        "miel",
-        304,
-        0.3,
-        82.4,
-        0
+        "miel"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         240,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -21065,83 +13518,47 @@ const recipes = [
       [
         760,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         520,
         "g",
-        "salchicha fresca de pollo",
-        164,
-        16,
-        2.5,
-        10
+        "salchicha fresca de pollo"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         650,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -21165,101 +13582,57 @@ const recipes = [
       [
         760,
         "g",
-        "filetes de redondo de ternera sin grasa visible",
-        121,
-        22.4,
-        0,
-        3.5
+        "filetes de ternera para plancha"
       ],
       [
         100,
         "g",
-        "ciruelas pasas sin hueso",
-        240,
-        2.2,
-        56.8,
-        0.4
+        "ciruelas pasas sin hueso"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         200,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         24,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         32,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         450,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -21283,83 +13656,47 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         760,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         180,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         35,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         220,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         12,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -21384,74 +13721,42 @@ const recipes = [
       [
         640,
         "g",
-        "carne picada de pavo",
-        150,
-        18.7,
-        0,
-        8.3
+        "carne picada de pavo"
       ],
       [
         900,
         "g",
-        "coliflor limpia",
-        25,
-        1.9,
-        3,
-        0.3
+        "coliflor limpia"
       ],
       [
         240,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         160,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         160,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         16,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         28,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         0.25,
         "cdita",
-        "nuez moscada molida",
-        12,
-        0.1,
-        0.7,
-        0.8
+        "nuez moscada molida"
       ]
     ],
     "steps": [
@@ -21476,74 +13781,42 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         950,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         320,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         380,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         24,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         0.5,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         40,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         16,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -21568,92 +13841,52 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         840,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         320,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         48,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         12,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         200,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         80,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
@@ -21678,83 +13911,47 @@ const recipes = [
       [
         540,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         480,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         640,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         250,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         150,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         15,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         0.5,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
@@ -21779,83 +13976,47 @@ const recipes = [
       [
         680,
         "g",
-        "pierna de cordero magra picada",
-        153,
-        20.5,
-        0,
-        7.9
+        "pierna de cordero magra picada"
       ],
       [
         1000,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         480,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         0.25,
         "cdita",
-        "canela molida",
-        6,
-        0.1,
-        0.7,
-        0
+        "canela molida"
       ],
       [
         44,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         70,
         "ml",
-        "agua",
-        0,
-        0,
-        0,
-        0
+        "agua"
       ]
     ],
     "steps": [
@@ -21880,101 +14041,57 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         1000,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         160,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         48,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         0.25,
         "cdita",
-        "nuez moscada molida",
-        12,
-        0.1,
-        0.7,
-        0.8
+        "nuez moscada molida"
       ],
       [
         100,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -22000,92 +14117,52 @@ const recipes = [
       [
         680,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         960,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         140,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         200,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         140,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         320,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         100,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ]
     ],
     "steps": [
@@ -22111,92 +14188,52 @@ const recipes = [
       [
         640,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         960,
         "g",
-        "patata pelada",
-        77,
-        2,
-        15.4,
-        0.1
+        "patata pelada"
       ],
       [
         160,
         "ml",
-        "leche semidesnatada",
-        46,
-        3.2,
-        4.8,
-        1.6
+        "leche semidesnatada"
       ],
       [
         40,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         420,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         14,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         200,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         0.25,
         "cdita",
-        "nuez moscada molida",
-        12,
-        0.1,
-        0.7,
-        0.8
+        "nuez moscada molida"
       ]
     ],
     "steps": [
@@ -22222,74 +14259,42 @@ const recipes = [
       [
         680,
         "g",
-        "lomo de cerdo magro picado",
-        143,
-        21.4,
-        0,
-        6
+        "lomo de cerdo magro picado"
       ],
       [
         280,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         800,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         24,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         160,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         18,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -22313,87 +14318,51 @@ const recipes = [
       [
         680,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         960,
         "g",
-        "apionabo pelado",
-        42,
-        1.5,
-        7.4,
-        0.3
+        "apionabo pelado"
       ],
       [
         180,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         160,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         520,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         40,
         "g",
-        "parmesano rallado",
-        402,
-        32,
-        0,
-        30
+        "parmesano rallado"
       ],
       [
         220,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
-      "Corta el morcillo en trozos de 4 cm y la zanahoria y la cebolla en cubitos. Ponlos con el tomillo y el vino en una cazuela. Hierve 5 minutos y añade el caldo de ternera.",
+      "Corta el morcillo en trozos de 4 cm y la zanahoria y la cebolla en cubitos. Ponlos con el tomillo y el vino en una cazuela. Hierve 5 minutos y añade el caldo de carne.",
       "Tapa y cuece a fuego bajo 90–110 minutos, hasta que la carne se deshaga con un tenedor. Si hace falta añade agua caliente. Saca la carne, deshiláchala y reduce el jugo hasta que cubra el dorso de la cuchara. Mezcla de nuevo.",
       "Durante la última media hora de cocción, corta el apionabo en dados. Cuécelo con el caldo vegetal en una olla tapada 20–25 minutos. Escurre, tritura y seca el puré unos minutos a fuego suave.",
       "Precalienta el horno a 210 °C. Pon una base fina de puré, la ternera con su salsa y el resto de puré. Surca la superficie con un tenedor y cubre con el parmesano.",
@@ -22414,95 +14383,56 @@ const recipes = [
       [
         520,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         320,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         800,
         "g",
-        "maíz dulce escurrido",
-        86,
-        3.2,
-        15,
-        1.5
+        "maíz dulce escurrido"
       ],
       [
         180,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         280,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "chile chipotle en adobo",
-        80,
-        2,
-        10,
-        3
+        "chile chipotle en adobo"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "comino molido",
-        8,
-        0.4,
-        0.7,
-        0.5
+        "comino molido"
       ],
       [
         140,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         12,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Corta la cebolla y el pimiento en dados pequeños. Cuécelos con la mitad del caldo 8 minutos con tapa. Pica el chipotle y añádelo con el comino y el tomate.",
       "Agrega el pavo y remueve para que quede desmenuzado. Cocina destapado 10–12 minutos, hasta que alcance 75 °C. Incorpora los frijoles lavados y escurridos. Aplasta unos pocos y deja reducir 4 minutos.",
       "Calienta el horno a 210 °C. Tritura el maíz escurrido con el resto del caldo y el limón. Espésalo en un cazo a fuego medio 6–8 minutos, sin dejar de remover.",
@@ -22523,56 +14453,32 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         360,
         "g",
-        "pimientos del piquillo al natural escurridos",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimientos del piquillo al natural escurridos"
       ],
       [
         320,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         350,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         16,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ]
     ],
     "steps": [
@@ -22595,65 +14501,37 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         320,
         "g",
-        "uvas negras sin semillas",
-        69,
-        0.7,
-        17.2,
-        0.2
+        "uvas negras sin semillas"
       ],
       [
         140,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         0.5,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         360,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         16,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ]
     ],
     "steps": [
@@ -22676,65 +14554,37 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         400,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         72,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         1,
         "ud",
-        "limón",
-        17,
-        0.6,
-        3.8,
-        0.2
+        "limón"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         620,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -22758,56 +14608,32 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         720,
         "g",
-        "tomates cherry",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomates cherry"
       ],
       [
         120,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         16,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         240,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -22830,65 +14656,37 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         440,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         240,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ]
     ],
     "steps": [
@@ -22911,65 +14709,37 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         400,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         280,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         360,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         450,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -22992,56 +14762,32 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         360,
         "g",
-        "mango pelado y sin hueso",
-        60,
-        0.8,
-        13.4,
-        0.4
+        "mango pelado y sin hueso"
       ],
       [
         1,
         "ud",
-        "lima",
-        12,
-        0.2,
-        3,
-        0
+        "lima"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         100,
         "g",
-        "cebolleta",
-        32,
-        1.8,
-        4.7,
-        0.2
+        "cebolleta"
       ],
       [
         320,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23064,65 +14810,37 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         72,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         720,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         320,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23146,65 +14864,37 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         480,
         "g",
-        "brócoli limpio",
-        34,
-        2.8,
-        4,
-        0.4
+        "brócoli limpio"
       ],
       [
         32,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         24,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         16,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23227,56 +14917,32 @@ const recipes = [
       [
         720,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         520,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         280,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23299,65 +14965,37 @@ const recipes = [
       [
         680,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         320,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         280,
         "g",
-        "pimiento amarillo",
-        27,
-        1,
-        5.4,
-        0.2
+        "pimiento amarillo"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "sobre de azafrán en hebras (0,1 g)",
-        0.3,
-        0,
-        0.1,
-        0
+        "sobre de azafrán en hebras (0,1 g)"
       ],
       [
         440,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23380,65 +15018,37 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         400,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         280,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         250,
         "ml",
-        "sidra natural seca",
-        42,
-        0,
-        1.9,
-        0
+        "sidra natural seca"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         400,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23461,65 +15071,37 @@ const recipes = [
       [
         720,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         400,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         400,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         680,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23542,65 +15124,37 @@ const recipes = [
       [
         320,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         340,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         20,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         32,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1280,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23623,74 +15177,42 @@ const recipes = [
       [
         720,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         400,
         "g",
-        "corazones de alcachofa congelados en cuartos",
-        47,
-        3.3,
-        5.1,
-        0.2
+        "corazones de alcachofa congelados en cuartos"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         800,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23713,65 +15235,37 @@ const recipes = [
       [
         400,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         400,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         360,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         440,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         240,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         560,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23794,65 +15288,37 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         360,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         360,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         320,
         "g",
-        "pimiento amarillo",
-        27,
-        1,
-        5.4,
-        0.2
+        "pimiento amarillo"
       ],
       [
         120,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         640,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23875,65 +15341,37 @@ const recipes = [
       [
         400,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         400,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         96,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         360,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         760,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -23956,65 +15394,37 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         400,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         440,
         "g",
-        "col lombarda",
-        31,
-        1.4,
-        5.3,
-        0.2
+        "col lombarda"
       ],
       [
         240,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         24,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         720,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24037,74 +15447,42 @@ const recipes = [
       [
         680,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         360,
         "g",
-        "brócoli limpio",
-        34,
-        2.8,
-        4,
-        0.4
+        "brócoli limpio"
       ],
       [
         360,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         720,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24127,65 +15505,37 @@ const recipes = [
       [
         800,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         480,
         "g",
-        "merluza fresca sin piel ni espinas",
-        89,
-        15.9,
-        0,
-        2.8
+        "merluza fresca sin piel ni espinas"
       ],
       [
         480,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         120,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         680,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24209,65 +15559,37 @@ const recipes = [
       [
         720,
         "g",
-        "judías pintas cocidas y escurridas",
-        143,
-        9,
-        17.2,
-        0.7
+        "judías pintas cocidas y escurridas"
       ],
       [
         400,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         200,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         320,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         100,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24290,68 +15612,41 @@ const recipes = [
       [
         800,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         360,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         400,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         480,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         440,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Disuelve el pimentón en el caldo frío en una cazuela. Agrega el ajo rallado y el tomate con su jugo. Tapa y cocina a fuego medio 7 minutos desde que empiece a hervir.",
       "Mientras tanto, lava el calabacín y retira tiras alternas de piel. Córtalo en dados de 1,5 cm. Machaca unas pocas alubias negras con un tenedor.",
       "Incorpora el pollo picado en pequeñas porciones separándolas con una espátula. Agrega el calabacín y las alubias machacadas y deja hervir suavemente 7 minutos con la tapa entreabierta.",
@@ -24371,65 +15666,37 @@ const recipes = [
       [
         1000,
         "g",
-        "judiones de la Granja cocidos y escurridos",
-        74,
-        5.1,
-        9.9,
-        0.4
+        "judiones de la Granja cocidos y escurridos"
       ],
       [
         480,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         320,
         "g",
-        "bulbo de hinojo",
-        31,
-        1.2,
-        4.2,
-        0.2
+        "bulbo de hinojo"
       ],
       [
         240,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         940,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -24452,56 +15719,32 @@ const recipes = [
       [
         850,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         420,
         "g",
-        "pimiento rojo asado y escurrido",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimiento rojo asado y escurrido"
       ],
       [
         200,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         180,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ]
     ],
     "steps": [
@@ -24525,65 +15768,37 @@ const recipes = [
       [
         800,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         320,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         160,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         60,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         30,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         550,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24608,65 +15823,37 @@ const recipes = [
       [
         560,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         640,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         240,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         600,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24690,56 +15877,32 @@ const recipes = [
       [
         800,
         "g",
-        "filetes de abadejo de Alaska congelados al natural",
-        71,
-        17,
-        0,
-        0.4
+        "filetes de abadejo de Alaska congelados al natural"
       ],
       [
         720,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         100,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         100,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24763,65 +15926,37 @@ const recipes = [
       [
         840,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         440,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         60,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         12,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         20,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         520,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24846,56 +15981,32 @@ const recipes = [
       [
         800,
         "g",
-        "filetes de pescadilla congelados al natural",
-        69,
-        16,
-        0,
-        0.6
+        "filetes limpios de pescadilla descongelada"
       ],
       [
         320,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         140,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         12,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         500,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24919,56 +16030,32 @@ const recipes = [
       [
         840,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         400,
         "g",
-        "champiñones",
-        22,
-        3.1,
-        2.3,
-        0.3
+        "champiñones"
       ],
       [
         260,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         360,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -24992,56 +16079,32 @@ const recipes = [
       [
         840,
         "g",
-        "filetes de abadejo de Alaska congelados al natural",
-        71,
-        17,
-        0,
-        0.4
+        "filetes de abadejo de Alaska congelados al natural"
       ],
       [
         320,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         260,
         "g",
-        "pimiento verde",
-        20,
-        0.9,
-        2.9,
-        0.2
+        "pimiento verde"
       ],
       [
         500,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         150,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25065,74 +16128,42 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         240,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "ml",
-        "vino de Jerez seco",
-        115,
-        0,
-        1.5,
-        0
+        "vino de Jerez seco"
       ],
       [
         25,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25155,74 +16186,42 @@ const recipes = [
       [
         740,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         40,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         560,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         24,
         "g",
-        "pipas de calabaza peladas y tostadas sin sal",
-        574,
-        29.8,
-        8.2,
-        49
+        "pipas de calabaza peladas para tostar"
       ],
       [
         580,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25246,65 +16245,37 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         400,
         "g",
-        "apionabo pelado",
-        42,
-        1.5,
-        7.4,
-        0.3
+        "apionabo pelado"
       ],
       [
         180,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         32,
         "g",
-        "nueces peladas",
-        654,
-        15.2,
-        7,
-        65.2
+        "nueces peladas"
       ],
       [
         10,
         "g",
-        "cebollino fresco",
-        30,
-        3.3,
-        1.9,
-        0.7
+        "cebollino fresco"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         620,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25327,74 +16298,42 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         300,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         280,
         "g",
-        "col lombarda",
-        31,
-        1.4,
-        5.3,
-        0.2
+        "col lombarda"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         240,
         "ml",
-        "cerveza negra tipo stout",
-        43,
-        0.4,
-        3.4,
-        0
+        "cerveza negra tipo stout"
       ],
       [
         20,
         "g",
-        "mostaza de Dijon",
-        150,
-        7,
-        6,
-        10
+        "mostaza de Dijon"
       ],
       [
         15,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         360,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25417,74 +16356,42 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         480,
         "g",
-        "bulbo de hinojo",
-        31,
-        1.2,
-        4.2,
-        0.2
+        "bulbo de hinojo"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         36,
         "g",
-        "alcaparras escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras escurridas"
       ],
       [
         40,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         14,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         12,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         520,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25507,74 +16414,42 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         650,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         100,
         "g",
-        "aceitunas negras sin hueso escurridas",
-        116,
-        0.8,
-        4.4,
-        10.9
+        "aceitunas negras sin hueso escurridas"
       ],
       [
         30,
         "g",
-        "alcaparras escurridas",
-        23,
-        2.4,
-        1.7,
-        0.9
+        "alcaparras escurridas"
       ],
       [
         100,
         "ml",
-        "vino de Jerez seco",
-        115,
-        0,
-        1.5,
-        0
+        "vino de Jerez seco"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25597,65 +16472,37 @@ const recipes = [
       [
         640,
         "g",
-        "contramuslo de pavo sin piel ni hueso",
-        135,
-        20,
-        0,
-        6.1
+        "contramuslo de pavo sin piel ni hueso"
       ],
       [
         280,
         "g",
-        "castañas cocidas y peladas",
-        172,
-        2.8,
-        34,
-        1.5
+        "castañas cocidas y peladas"
       ],
       [
         300,
         "g",
-        "hojas de berza sin nervios gruesos",
-        32,
-        3,
-        1.4,
-        0.6
+        "hojas de berza sin nervios gruesos"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         760,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25678,65 +16525,37 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         320,
         "g",
-        "pimientos del piquillo al natural escurridos",
-        30,
-        1,
-        4.5,
-        0.4
+        "pimientos del piquillo al natural escurridos"
       ],
       [
         90,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         400,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         280,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25759,74 +16578,42 @@ const recipes = [
       [
         740,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         44,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         220,
         "ml",
-        "vino tinto seco",
-        76,
-        0,
-        1,
-        0
+        "vino tinto seco"
       ],
       [
         240,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         120,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         16,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         440,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -25849,60 +16636,36 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         420,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         56,
         "g",
-        "almendra laminada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra laminada"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         580,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
-      "Tuesta la almendra laminada en seco a fuego bajo 2–3 minutos, removiendo a menudo. Pásala a un plato en cuanto se dore.",
+      "Corta las almendras peladas en láminas finas. Tuesta la almendra laminada en seco a fuego bajo 2–3 minutos, removiendo a menudo. Pásala a un plato en cuanto se dore.",
       "Lava el puerro y córtalo en aros finos. Cuécelo con el ajo y el caldo en una cazuela tapada 10–12 minutos. Aparta del fuego. Reserva parte de la almendra y tritura el resto con el puerro, el ajo y el caldo.",
       "Pon la crema al fuego e incorpora el pavo en dados de 2 cm. Tapa y deja cocer a fuego bajo 4 minutos.",
       "Despunta las judías y córtalas en tramos de 3 cm. Añádelas al guiso y cuece 9–10 minutos, removiendo el fondo. Cuando las judías estén tiernas y el centro del pavo alcance 75 °C, reparte la almendra reservada."
@@ -25921,83 +16684,47 @@ const recipes = [
       [
         760,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         380,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         260,
         "ml",
-        "zumo de mandarina",
-        43,
-        0.5,
-        9.9,
-        0.2
+        "zumo de mandarina"
       ],
       [
         1,
         "cdita",
-        "ralladura de mandarina",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de mandarina"
       ],
       [
         18,
         "g",
-        "sésamo tostado",
-        573,
-        17.7,
-        11.7,
-        49.7
+        "sésamo tostado"
       ],
       [
         14,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         24,
         "ml",
-        "salsa de soja reducida en sal",
-        57,
-        6.6,
-        7.4,
-        0
+        "salsa de soja reducida en sal"
       ],
       [
         12,
         "g",
-        "almidón de maíz",
-        381,
-        0.3,
-        91.3,
-        0.1
+        "almidón de maíz"
       ],
       [
         300,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26020,65 +16747,37 @@ const recipes = [
       [
         700,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         420,
         "g",
-        "acelgas frescas",
-        19,
-        1.8,
-        2.1,
-        0.2
+        "acelgas frescas"
       ],
       [
         420,
         "g",
-        "maíz dulce cocido y escurrido",
-        86,
-        3.2,
-        16.3,
-        1.2
+        "maíz dulce cocido y escurrido"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         500,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26101,56 +16800,32 @@ const recipes = [
       [
         680,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         420,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         250,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         220,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         1,
         "ud",
-        "sobre de azafrán en hebras (0,1 g)",
-        0.3,
-        0,
-        0.1,
-        0
+        "sobre de azafrán en hebras (0,1 g)"
       ],
       [
         780,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26173,65 +16848,37 @@ const recipes = [
       [
         700,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         420,
         "g",
-        "pechuga de pavo picada",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo picada"
       ],
       [
         450,
         "g",
-        "berenjena",
-        25,
-        1,
-        2.9,
-        0.2
+        "berenjena"
       ],
       [
         400,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "g",
-        "albahaca fresca",
-        23,
-        3.2,
-        1,
-        0.6
+        "albahaca fresca"
       ],
       [
         440,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26254,65 +16901,37 @@ const recipes = [
       [
         300,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         440,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         350,
         "g",
-        "bulbo de hinojo",
-        31,
-        1.2,
-        4.2,
-        0.2
+        "bulbo de hinojo"
       ],
       [
         220,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         0.5,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         24,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         1200,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26335,74 +16954,42 @@ const recipes = [
       [
         680,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         28,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         300,
         "g",
-        "setas de ostra",
-        33,
-        3.3,
-        3.8,
-        0.4
+        "setas de ostra"
       ],
       [
         220,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         80,
         "ml",
-        "vino de Jerez seco",
-        115,
-        0,
-        1.5,
-        0
+        "vino de Jerez seco"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         660,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26426,74 +17013,42 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         440,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         360,
         "g",
-        "corazones de alcachofa congelados en cuartos",
-        47,
-        3.3,
-        5.1,
-        0.2
+        "corazones de alcachofa congelados en cuartos"
       ],
       [
         140,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         1,
         "cdita",
-        "ralladura de naranja",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de naranja"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         540,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26516,56 +17071,32 @@ const recipes = [
       [
         700,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         440,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         200,
         "g",
-        "castañas cocidas y peladas",
-        172,
-        2.8,
-        34,
-        1.5
+        "castañas cocidas y peladas"
       ],
       [
         280,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         720,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26588,65 +17119,37 @@ const recipes = [
       [
         640,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         440,
         "g",
-        "pechuga de pollo picada",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo picada"
       ],
       [
         28,
         "g",
-        "copos de avena finos",
-        370,
-        13,
-        59,
-        7
+        "copos de avena finos"
       ],
       [
         340,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         24,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         680,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26669,74 +17172,42 @@ const recipes = [
       [
         720,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         440,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         350,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         65,
         "g",
-        "pulpa de pimiento choricero",
-        38,
-        1.6,
-        5.3,
-        0.6
+        "pulpa de pimiento choricero"
       ],
       [
         40,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         680,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26759,65 +17230,37 @@ const recipes = [
       [
         680,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         420,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         400,
         "g",
-        "calabacín",
-        17,
-        1.2,
-        2.1,
-        0.3
+        "calabacín"
       ],
       [
         14,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ],
       [
         36,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         620,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26840,56 +17283,32 @@ const recipes = [
       [
         680,
         "g",
-        "judiones de la Granja cocidos y escurridos",
-        74,
-        5.1,
-        9.9,
-        0.4
+        "judiones de la Granja cocidos y escurridos"
       ],
       [
         440,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         380,
         "g",
-        "boniato pelado",
-        86,
-        1.6,
-        17.1,
-        0.1
+        "boniato pelado"
       ],
       [
         1,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         740,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26912,56 +17331,32 @@ const recipes = [
       [
         720,
         "g",
-        "judías pintas cocidas y escurridas",
-        143,
-        9,
-        17.2,
-        0.7
+        "judías pintas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "pechuga de pollo sin piel",
-        120,
-        22.5,
-        0,
-        2.6
+        "pechuga de pollo sin piel"
       ],
       [
         240,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         280,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         180,
         "ml",
-        "sidra natural seca",
-        42,
-        0,
-        1.9,
-        0
+        "sidra natural seca"
       ],
       [
         540,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -26984,65 +17379,37 @@ const recipes = [
       [
         720,
         "g",
-        "alubias carillas cocidas y escurridas",
-        116,
-        7.7,
-        14.3,
-        0.5
+        "alubias carillas cocidas y escurridas"
       ],
       [
         440,
         "g",
-        "pechuga de pavo fresca",
-        114,
-        23.7,
-        0,
-        1.5
+        "pechuga de pavo fresca"
       ],
       [
         320,
         "g",
-        "pimiento amarillo",
-        27,
-        1,
-        5.4,
-        0.2
+        "pimiento amarillo"
       ],
       [
         460,
         "g",
-        "tomate troceado en conserva con su jugo",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate troceado en conserva con su jugo"
       ],
       [
         1,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         410,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27065,65 +17432,37 @@ const recipes = [
       [
         920,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         420,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         6,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         480,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         30,
         "ml",
-        "zumo de limón",
-        22,
-        0.4,
-        6.6,
-        0.2
+        "zumo de limón"
       ],
       [
         10,
         "g",
-        "eneldo fresco",
-        43,
-        3.5,
-        4.9,
-        1.1
+        "eneldo fresco"
       ]
     ],
     "steps": [
@@ -27147,65 +17486,37 @@ const recipes = [
       [
         680,
         "g",
-        "lomo de bacalao fresco sin piel ni espinas",
-        82,
-        17.8,
-        0,
-        0.7
+        "lomo de bacalao al punto de sal descongelado"
       ],
       [
         520,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         340,
         "g",
-        "acelgas frescas",
-        19,
-        1.8,
-        2.1,
-        0.2
+        "acelgas frescas"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         680,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27229,65 +17540,37 @@ const recipes = [
       [
         880,
         "g",
-        "filetes de abadejo de Alaska congelados al natural",
-        71,
-        17,
-        0,
-        0.4
+        "filetes de abadejo de Alaska congelados al natural"
       ],
       [
         340,
         "g",
-        "bulbo de hinojo",
-        31,
-        1.2,
-        4.2,
-        0.2
+        "bulbo de hinojo"
       ],
       [
         480,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         120,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         1,
         "cdita",
-        "ralladura de naranja",
-        2,
-        0,
-        0.3,
-        0
+        "ralladura de naranja"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         180,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27311,65 +17594,37 @@ const recipes = [
       [
         720,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         200,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         280,
         "g",
-        "brócoli limpio",
-        34,
-        2.8,
-        4,
-        0.4
+        "brócoli limpio"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         16,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         900,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27393,56 +17648,32 @@ const recipes = [
       [
         840,
         "g",
-        "lomo de bacalao fresco sin piel ni espinas",
-        82,
-        17.8,
-        0,
-        0.7
+        "lomo de bacalao al punto de sal descongelado"
       ],
       [
         640,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         340,
         "g",
-        "coliflor limpia",
-        25,
-        1.9,
-        3,
-        0.3
+        "coliflor limpia"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         420,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27466,74 +17697,42 @@ const recipes = [
       [
         880,
         "g",
-        "filetes de pescadilla congelados al natural",
-        69,
-        16,
-        0,
-        0.6
+        "filetes limpios de pescadilla descongelada"
       ],
       [
         380,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         48,
         "g",
-        "almendra cruda pelada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra cruda pelada"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         520,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ],
       [
         10,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ]
     ],
     "steps": [
@@ -27557,65 +17756,37 @@ const recipes = [
       [
         680,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         640,
         "g",
-        "lentejas pardinas cocidas y escurridas",
-        116,
-        9,
-        12.2,
-        0.4
+        "lentejas cocidas y escurridas"
       ],
       [
         260,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         380,
         "g",
-        "tomate",
-        18,
-        0.9,
-        2.7,
-        0.2
+        "tomate"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         520,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27639,74 +17810,42 @@ const recipes = [
       [
         920,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         640,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         60,
         "g",
-        "pasas moscatel sin semillas",
-        321,
-        2.9,
-        73,
-        1
+        "pasas moscatel sin semillas"
       ],
       [
         80,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         25,
         "ml",
-        "vinagre de Jerez",
-        19,
-        0,
-        0.3,
-        0
+        "vinagre de Jerez"
       ],
       [
         1,
         "cdita",
-        "orégano seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "orégano seco"
       ],
       [
         160,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27730,65 +17869,37 @@ const recipes = [
       [
         800,
         "g",
-        "filetes de abadejo de Alaska congelados al natural",
-        71,
-        17,
-        0,
-        0.4
+        "filetes de abadejo de Alaska congelados al natural"
       ],
       [
         340,
         "g",
-        "espinacas frescas",
-        23,
-        2.9,
-        1.4,
-        0.4
+        "espinacas frescas"
       ],
       [
         400,
         "g",
-        "guisantes congelados",
-        77,
-        5.2,
-        9.1,
-        0.4
+        "guisantes congelados"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         12,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         2,
         "cdita",
-        "curry en polvo",
-        7,
-        0.3,
-        0.6,
-        0.3
+        "curry en polvo"
       ],
       [
         450,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27812,77 +17923,46 @@ const recipes = [
       [
         720,
         "g",
-        "filetes de pescadilla congelados al natural",
-        69,
-        16,
-        0,
-        0.6
+        "filetes limpios de pescadilla descongelada"
       ],
       [
         520,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         280,
         "g",
-        "pimiento rojo",
-        31,
-        1,
-        3.9,
-        0.3
+        "pimiento rojo"
       ],
       [
         360,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         25,
         "ml",
-        "zumo de lima",
-        25,
-        0.4,
-        8,
-        0.1
+        "zumo de lima"
       ],
       [
         12,
         "g",
-        "cilantro fresco",
-        23,
-        2.1,
-        0.9,
-        0.5
+        "cilantro fresco"
       ],
       [
         360,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
       "Lava el pimiento y quita las semillas. Córtalo en dados pequeños, pica el ajo y cuece ambos con el caldo durante 9 minutos con tapa.",
       "Tritura una cuarta parte de las alubias escurridas con el tomate. Añade a la cazuela junto con las alubias restantes y guisa 7 minutos a fuego medio, removiendo desde el fondo.",
@@ -27903,56 +17983,32 @@ const recipes = [
       [
         880,
         "g",
-        "filetes de merluza congelados al natural",
-        95,
-        16,
-        0.5,
-        3.1
+        "filetes de merluza congelados al natural"
       ],
       [
         360,
         "g",
-        "judías verdes redondas frescas",
-        31,
-        1.8,
-        4.3,
-        0.2
+        "judías verdes redondas frescas"
       ],
       [
         380,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         6,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         16,
         "ud",
-        "hebras de azafrán",
-        0,
-        0,
-        0,
-        0
+        "hebras de azafrán"
       ],
       [
         560,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -27976,56 +18032,32 @@ const recipes = [
       [
         660,
         "g",
-        "lomo de bacalao fresco sin piel ni espinas",
-        82,
-        17.8,
-        0,
-        0.7
+        "lomo de bacalao al punto de sal descongelado"
       ],
       [
         600,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         300,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         580,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -28042,85 +18074,53 @@ const recipes = [
   {
     "id": 301,
     "name": "Ternera al chocolate negro con cebollitas y portobello",
-    "desc": "Una pequeña cantidad de chocolate negro acaba de ligar los jugos de la aguja. Las cebollitas se mantienen enteras junto a los cuartos de portobello.",
+    "desc": "Una pequeña cantidad de chocolate negro acaba de ligar los jugos de el morcillo. Las cebollitas se mantienen enteras junto a los cuartos de portobello.",
     "time": 130,
     "active": 21,
     "ingredients": [
       [
         780,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         300,
         "g",
-        "champiñones portobello",
-        22,
-        2.1,
-        2.6,
-        0.4
+        "champiñones portobello"
       ],
       [
         260,
         "g",
-        "cebollitas perla peladas",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebollitas perla peladas"
       ],
       [
         16,
         "g",
-        "chocolate negro 85 %",
-        590,
-        11,
-        19,
-        51
+        "chocolate negro 85 %"
       ],
       [
         38,
         "g",
-        "tomate concentrado",
-        82,
-        4.3,
-        14.8,
-        0.5
+        "tomate concentrado"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "cdita",
-        "tomillo seco",
-        3,
-        0.1,
-        0.3,
-        0.1
+        "tomillo seco"
       ],
       [
         720,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
-      "Retira la grasa visible de la aguja y córtala en dados de unos 3 cm. Disuelve el concentrado en el caldo, añade el ajo machacado y el tomillo y pon a hervir.",
+      "Retira la grasa visible de el morcillo y córtala en dados de unos 3 cm. Disuelve el concentrado en el caldo, añade el ajo machacado y el tomillo y pon a hervir.",
       "Incorpora la carne. Cuando recupere el hervor, quita la espuma superficial, baja el fuego y tapa. Guisa 75–90 minutos, comprobando cada media hora que los dados sigan casi cubiertos.",
       "Limpia los portobello y córtalos en cuartos. Añade las cebollitas enteras y los hongos. Deja cocer con la tapa entreabierta 20–25 minutos. La aguja debe ceder al tenedor y superar los 75 °C en el centro. Si sigue dura, añade agua caliente y prolonga la cocción.",
       "Aparta del fuego y disuelve el chocolate picado en un cucharón del jugo caliente. Vierte la mezcla poco a poco sobre la carne, mueve la cazuela hasta que la salsa brille y ajusta la sal."
@@ -28139,65 +18139,37 @@ const recipes = [
       [
         620,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         600,
         "g",
-        "alubias rojas cocidas y escurridas",
-        127,
-        8.7,
-        16.4,
-        0.5
+        "alubias rojas cocidas y escurridas"
       ],
       [
         360,
         "g",
-        "repollo limpio",
-        25,
-        1.3,
-        3.3,
-        0.1
+        "repollo limpio"
       ],
       [
         200,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         2,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         880,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -28220,56 +18192,32 @@ const recipes = [
       [
         700,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         340,
         "g",
-        "pera pelada y sin corazón",
-        57,
-        0.4,
-        12.1,
-        0.1
+        "pera pelada y sin corazón"
       ],
       [
         400,
         "g",
-        "apionabo pelado",
-        42,
-        1.5,
-        7.4,
-        0.3
+        "apionabo pelado"
       ],
       [
         120,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         0.5,
         "cdita",
-        "romero seco",
-        3,
-        0.1,
-        0.2,
-        0.2
+        "romero seco"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -28292,68 +18240,41 @@ const recipes = [
       [
         590,
         "g",
-        "magro de paleta de cerdo sin hueso",
-        148,
-        19.6,
-        0,
-        7.1
+        "magro de cerdo a tacos"
       ],
       [
         540,
         "g",
-        "alubias negras cocidas y escurridas",
-        132,
-        8.9,
-        15,
-        0.5
+        "alubias negras cocidas y escurridas"
       ],
       [
         580,
         "g",
-        "calabaza pelada",
-        26,
-        1,
-        6,
-        0.1
+        "calabaza pelada"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1.5,
         "cdita",
-        "pimentón dulce ahumado",
-        6,
-        0.3,
-        0.5,
-        0.3
+        "pimentón dulce ahumado"
       ],
       [
         700,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
+      "Si partes de alubias negras secas, remójalas 12–16 horas y cuécelas en agua nueva siguiendo el envase hasta que estén tiernas. Pesa la cantidad de la receta ya cocida y escurrida. El tiempo indicado no incluye esta preparación.",
       "Retira la grasa visible de la paleta y corta la carne en trozos de 4 cm. Ponlos con la cebolla en gajos, los ajos, el pimentón y el caldo. Al hervir, retira la espuma y tapa.",
       "Mantén un hervor muy suave 65–75 minutos. Vigila que siempre haya líquido en el fondo. Incorpora la calabaza en trozos de 2 cm y cuece 25–30 minutos más.",
       "La paleta debe llegar a 75 °C y deshilacharse sin esfuerzo. Si sigue firme, prolonga la cocción. Retírala y desmígala con dos tenedores. Bate la calabaza con el caldo y la cebolla.",
@@ -28373,74 +18294,42 @@ const recipes = [
       [
         680,
         "g",
-        "carne picada de ternera (5 % de grasa)",
-        137,
-        21.4,
-        0,
-        5
+        "carne picada de ternera magra"
       ],
       [
         300,
         "g",
-        "alubias blancas cocidas y escurridas",
-        139,
-        9.7,
-        18.8,
-        0.4
+        "alubias blancas cocidas y escurridas"
       ],
       [
         420,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         140,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         55,
         "g",
-        "miga de pan",
-        265,
-        8.5,
-        46.7,
-        3.2
+        "miga de pan"
       ],
       [
         12,
         "g",
-        "perejil fresco",
-        36,
-        3,
-        3,
-        0.8
+        "perejil fresco"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         660,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -28463,65 +18352,37 @@ const recipes = [
       [
         600,
         "g",
-        "morcillo de ternera sin hueso",
-        126,
-        21.7,
-        0,
-        4.4
+        "morcillo de ternera sin hueso"
       ],
       [
         520,
         "g",
-        "garbanzos cocidos y escurridos",
-        164,
-        8.9,
-        19.8,
-        2.6
+        "garbanzos cocidos y escurridos"
       ],
       [
         320,
         "g",
-        "hojas de berza sin nervios gruesos",
-        32,
-        3,
-        1.4,
-        0.6
+        "hojas de berza sin nervios gruesos"
       ],
       [
         420,
         "g",
-        "tomate triturado",
-        24,
-        1.1,
-        3.9,
-        0.2
+        "tomate triturado"
       ],
       [
         10,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1,
         "ud",
-        "hoja de laurel",
-        1,
-        0,
-        0.1,
-        0
+        "hoja de laurel"
       ],
       [
         800,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -28544,65 +18405,37 @@ const recipes = [
       [
         640,
         "g",
-        "carrilleras de cerdo sin hueso ni grasa exterior",
-        142,
-        20.1,
-        0,
-        6.3
+        "carrilleras de cerdo sin hueso ni grasa exterior"
       ],
       [
         520,
         "g",
-        "col lombarda",
-        31,
-        1.4,
-        5.3,
-        0.2
+        "col lombarda"
       ],
       [
         260,
         "g",
-        "manzana Golden pelada y sin corazón",
-        52,
-        0.3,
-        11.5,
-        0.2
+        "manzana Golden pelada y sin corazón"
       ],
       [
         250,
         "ml",
-        "sidra natural seca",
-        42,
-        0,
-        1.9,
-        0
+        "sidra natural seca"
       ],
       [
         160,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         540,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
@@ -28625,72 +18458,44 @@ const recipes = [
       [
         760,
         "g",
-        "redondo de ternera sin grasa visible",
-        121,
-        22.5,
-        0,
-        3.4
+        "ternera magra sin grasa visible"
       ],
       [
         240,
         "ml",
-        "zumo de naranja",
-        45,
-        0.7,
-        10.2,
-        0.2
+        "zumo de naranja"
       ],
       [
         100,
         "g",
-        "aceitunas verdes sin hueso escurridas",
-        145,
-        1,
-        0.5,
-        15.3
+        "aceitunas verdes sin hueso escurridas"
       ],
       [
         280,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         220,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         640,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
-      "Pica la cebolla y el ajo. Con un pelador saca cintas de la mitad de la zanahoria y resérvalas. Corta el resto en rodajas. Coloca el redondo limpio en una cazuela estrecha con las rodajas, la cebolla, el ajo y el caldo.",
+      "Pica la cebolla y el ajo. Con un pelador saca cintas de la mitad de la zanahoria y resérvalas. Corta el resto en rodajas. Coloca el filete de ternera limpio en una cazuela estrecha con las rodajas, la cebolla, el ajo y el caldo.",
       "Cuando empiece a hervir, tapa y cocina a fuego muy bajo 60–80 minutos, girando la pieza cada 20 minutos. Añade agua caliente si es necesario. Comprueba con una sonda que la parte central alcance 75 °C y que la carne esté tierna.",
       "Deja reposar la carne tapada 10 minutos. Bate las verduras con el jugo, incorpora el zumo y reduce destapado 6 minutos. Agrega las cintas y las aceitunas en rodajas y guisa 3 minutos más.",
-      "Corta el redondo en lonchas finas en sentido contrario a las fibras. Devuelve las lonchas y sus jugos a la cazuela y baña con la salsa caliente durante 2 minutos."
+      "Corta el filete de ternera en lonchas finas en sentido contrario a las fibras. Devuelve las lonchas y sus jugos a la cazuela y baña con la salsa caliente durante 2 minutos."
     ],
     "freeze": "Intercala la salsa entre las lonchas para que no se peguen. Reparte las cintas y las aceitunas antes de cubrir con el resto de jugo. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
     "finish": "Descongela una porción en la nevera. Coloca las lonchas y la salsa en una sartén tapada a fuego bajo 6–9 minutos. Separa las lonchas con pinzas a mitad del calentamiento. Comprueba que toda la ración llegue a 75 °C.",
@@ -28699,77 +18504,49 @@ const recipes = [
   {
     "id": 309,
     "name": "Ternera en crema de apio con castañas y salvia",
-    "desc": "El puerro y el apio se trituran con los jugos de la aguja. Las castañas enteras o en mitades se bañan en esta crema con un toque de salvia.",
+    "desc": "El puerro y el apio se trituran con los jugos de el morcillo. Las castañas enteras o en mitades se bañan en esta crema con un toque de salvia.",
     "time": 125,
     "active": 20,
     "ingredients": [
       [
         740,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         300,
         "g",
-        "castañas cocidas y peladas al natural",
-        172,
-        4.1,
-        33,
-        1.5
+        "castañas cocidas y peladas al natural"
       ],
       [
         240,
         "g",
-        "apio",
-        14,
-        0.7,
-        1.4,
-        0.2
+        "apio"
       ],
       [
         200,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         0.5,
         "cdita",
-        "salvia seca",
-        2,
-        0.1,
-        0.1,
-        0.1
+        "salvia seca"
       ],
       [
         760,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
       "Limpia el puerro entre las capas y pícalo con el ajo. Retira las hebras gruesas del apio, corta los tallos en medias lunas y reserva la mitad para el final.",
-      "Pon la aguja limpia en dados de 3 cm con el caldo, el puerro, la salvia, el ajo y la mitad del apio. Lleva a ebullición, retira la espuma y cocina a fuego muy suave 75–90 minutos con tapa.",
+      "Pon el morcillo limpia en dados de 3 cm con el caldo, el puerro, la salvia, el ajo y la mitad del apio. Lleva a ebullición, retira la espuma y cocina a fuego muy suave 75–90 minutos con tapa.",
       "Añade el apio reservado y deja cocer 12–15 minutos. La aguja debe superar los 75 °C y deshacerse al presionarla con un tenedor. Si hace falta, prolonga la cocción.",
       "Retira los dados de carne y unas rodajas de apio. Tritura las verduras restantes con la mitad del caldo y añade el resto poco a poco. Incorpora las castañas cocidas en mitades, la carne y las rodajas reservadas. Cuece otros 5–7 minutos a fuego bajo, removiendo desde el fondo."
     ],
@@ -28787,69 +18564,41 @@ const recipes = [
       [
         640,
         "g",
-        "lomo de cerdo fresco sin grasa visible",
-        143,
-        21.4,
-        0,
-        6.1
+        "lomo de cerdo fresco sin grasa visible"
       ],
       [
         100,
         "g",
-        "ciruelas pasas sin hueso",
-        240,
-        2.2,
-        56.8,
-        0.4
+        "ciruelas pasas sin hueso"
       ],
       [
         12,
         "g",
-        "almendra laminada",
-        579,
-        21.2,
-        9.1,
-        50
+        "almendra laminada"
       ],
       [
         340,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         20,
         "ml",
-        "vinagre de manzana",
-        21,
-        0,
-        0.9,
-        0
+        "vinagre de manzana"
       ],
       [
         0.5,
         "cdita",
-        "pimienta negra molida",
-        6,
-        0.2,
-        0.9,
-        0.1
+        "pimienta negra molida"
       ],
       [
         480,
         "ml",
-        "caldo de pollo desgrasado y bajo en sal",
-        5,
-        0.5,
-        0.5,
-        0.1
+        "caldo de pollo (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
-      "Tuesta las almendras 1–2 minutos en una sartén seca, moviéndolas a menudo. Retíralas. Corta la cebolla en juliana fina y parte las ciruelas por la mitad.",
+      "Corta las almendras peladas en láminas finas. Tuesta las almendras 1–2 minutos en una sartén seca, moviéndolas a menudo. Retíralas. Corta la cebolla en juliana fina y parte las ciruelas por la mitad.",
       "Cuece la cebolla con el caldo, el vinagre y la pimienta 14 minutos con tapa. Incorpora las ciruelas y cocina otros 6 minutos. Tritura un tercio de la salsa con algo de cebolla y ciruela y devuelve al fuego.",
       "Retira la grasa del lomo y córtalo a través de la fibra en tiras de unos 2 cm de ancho. Introdúcelas en la salsa burbujeante separando unas de otras.",
       "Tapa y guisa a fuego bajo 6–9 minutos, removiendo a mitad de cocción. Comprueba que la tira más gruesa llegue a 75 °C en el centro. Añade las almendras laminadas y retira del fuego."
@@ -28868,60 +18617,36 @@ const recipes = [
       [
         760,
         "g",
-        "aguja de ternera sin grasa visible",
-        122,
-        21.1,
-        0,
-        4.2
+        "morcillo de ternera sin hueso"
       ],
       [
         300,
         "g",
-        "puerro limpio",
-        61,
-        1.5,
-        12.4,
-        0.3
+        "puerro limpio"
       ],
       [
         480,
         "g",
-        "coliflor limpia",
-        25,
-        1.9,
-        3,
-        0.3
+        "coliflor limpia"
       ],
       [
         44,
         "g",
-        "mostaza a la antigua",
-        150,
-        7,
-        6,
-        10
+        "mostaza a la antigua"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         760,
         "ml",
-        "caldo de ternera desgrasado y bajo en sal",
-        6,
-        1,
-        0.5,
-        0
+        "caldo de carne diluido (1 pastilla por litro de agua)"
       ]
     ],
     "steps": [
-      "Lava el puerro y corta en aros, reservando un tercio de la parte blanca. Trocea la aguja limpia en dados de 3 cm y ponla con el resto del puerro, el ajo y el caldo en una cazuela.",
+      "Lava el puerro y corta en aros, reservando un tercio de la parte blanca. Trocea el morcillo limpia en dados de 3 cm y ponla con el resto del puerro, el ajo y el caldo en una cazuela.",
       "Lleva a ebullición, retira la espuma y tapa. Guisa a fuego lento 80–95 minutos, reponiendo agua caliente si es necesario. Espera a que la carne llegue a 75 °C en el centro y ceda al tenedor.",
       "Separa la coliflor en ramitos, añade a la olla junto con el puerro reservado y cuece 9–12 minutos. Saca la mitad de la coliflor con un cucharón del caldo y bátela hasta dejarla lisa.",
       "Mezcla la mostaza con la crema de coliflor y viértela sobre el guiso. Cocina 3 minutos a fuego lento, moviendo la cazuela por las asas para no deshacer los ramitos."
@@ -28940,74 +18665,42 @@ const recipes = [
       [
         600,
         "g",
-        "pierna de cordero deshuesada sin grasa visible",
-        128,
-        20.6,
-        0,
-        4.5
+        "pierna de cordero deshuesada sin grasa visible"
       ],
       [
         200,
         "g",
-        "lentejas rojas peladas en seco",
-        352,
-        24.6,
-        52.7,
-        1.1
+        "lentejas rojas peladas en seco"
       ],
       [
         320,
         "g",
-        "zanahoria",
-        41,
-        0.9,
-        6.8,
-        0.2
+        "zanahoria"
       ],
       [
         18,
         "g",
-        "jengibre fresco",
-        80,
-        1.8,
-        15.8,
-        0.8
+        "jengibre fresco"
       ],
       [
         180,
         "g",
-        "cebolla",
-        40,
-        1.1,
-        7.6,
-        0.1
+        "cebolla"
       ],
       [
         1,
         "cdita",
-        "cúrcuma molida",
-        9,
-        0.3,
-        1.3,
-        0.1
+        "cúrcuma molida"
       ],
       [
         8,
         "g",
-        "ajo",
-        149,
-        6.4,
-        31,
-        0.5
+        "ajo"
       ],
       [
         1080,
         "ml",
-        "caldo de verduras desgrasado y bajo en sal",
-        5,
-        0.2,
-        0.8,
-        0.1
+        "caldo de verduras (mitad caldo, mitad agua)"
       ]
     ],
     "steps": [
@@ -29021,3 +18714,11 @@ const recipes = [
     "side": "Se puede tomar tal cual. Si necesitas más hidratos, acompaña con arroz basmati cocido aparte."
   }
 ];
+for(const r of recipes){
+ r.storeReady=r.ingredients.every(([,u,key])=>storeReady(referenceFor(key)));
+ for(const row of r.ingredients){
+   const ref=referenceFor(row[2]);
+   if(!ref||ref.unit!==row[1])throw new Error('Revisar unidad de '+row[2]);
+   row.push(...ref.values);
+ }
+}

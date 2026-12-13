@@ -12,11 +12,12 @@
 <link rel="preload" href="img/266.webp" as="image">
 <link rel="stylesheet" href="estilo.css">
 <script defer src="actualizar.js"></script>
-<script defer src="recetas.js"></script>
 <link rel="stylesheet" href="dieta.css">
 <script defer src="productos.js"></script>
+<script defer src="recetas.js"></script>
 <script defer src="bocados.js"></script>
 <script defer src="motor.js"></script>
+<script defer src="fichas.js"></script>
 <script defer src="dieta.js"></script>
 <script defer src="cocina.js"></script>
 <script defer src="app.js"></script>
@@ -46,6 +47,7 @@
 <div class="fastBar">
  <div class="shortcuts" role="group" aria-label="Filtros rápidos">
   <button data-ui="gallery" data-ico="grain" class="pSnackHome">Desayunos y meriendas · 117</button>
+  <button data-fast="market" data-ico="basket">Con ficha de Mercadona</button>
   <button data-fast="fat" data-v="10">Hasta 10 g de grasa</button>
   <button data-fast="protein" data-v="40">40 g o más de proteína</button>
   <button data-fast="time" data-v="30" data-ico="clock">En 30 min o menos</button>
@@ -145,6 +147,7 @@
 </dialog>
 <dialog id="detail" aria-labelledby="rtitle"><div id="sheet"></div></dialog>
 <dialog id="editMeal" class="dietDialog" aria-labelledby="editTitle"></dialog>
+<dialog id="productPeek" class="dietDialog productPeek" aria-labelledby="peekTitle"></dialog>
 <dialog id="foodBox" class="dietDialog" aria-labelledby="foodTitle"></dialog>
 <div id="toast" role="status"></div>
 </body></html>

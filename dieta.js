@@ -5,8 +5,8 @@ const Planner=(()=>{
  const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:'always'});
  const euro=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
  const qtyText=(n,p)=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' '+p.unit;
- const mrk=p=>p.type==='fitia'?'Fitia · HSN':p.type==='base'?'Estimación':p.type==='label'?'Etiqueta transcrita':'Open Food Facts';
- const products=foodsMarket;
+ const mrk=ProductCard.source;
+ const products=foodsMarket.filter(p=>!p.onlyRecipe).sort((a,b)=>Number(storeReady(b))-Number(storeReady(a)));
  const today=(new Date().getDay()+6)%7,weekDays=dayNames.map((_,i)=>i);
  let active=today,which=1,draft=null,undo=null,range='week',mode=null,filterCat='',phrase='',orderBy='',limit=36;
  const current=()=>state().week[active];
@@ -30,17 +30,27 @@ const Planner=(()=>{
  }
  const {snacks,breakfast,replaceMeal,adjust}=Diet;
  const categoryImages=['Carne','Pescado','Legumbres','Quesos','Yogures','Pan y tortillas','Cereales','Frutos secos','Fruta','Verduras','Leches y bebidas','Huevos','Pasta y arroz','Salsas y caldos'];
- const catPicture=cat=>418+categoryImages.indexOf(cat);
+ const catPicture=cat=>categoryImages.includes(cat)?418+categoryImages.indexOf(cat):433;
  const snackTags={H:'Al momento',N:'La víspera',P:'Por partes',F:'100 % congelable'};
  const snackIcons={H:'clock',N:'fridge',P:'split',F:'ice'};
  const tpl=m=>m?.template??m?.photo;
  const picture=(m,s)=>m.id||(tpl(m)!=null?(snacks[tpl(m)].image??313+tpl(m)):m.items.length===1?catPicture(foods.get(m.items[0][0]).cat):s%2?432:433);
  const baseCount=m=>m.template!=null?breakfast(m.template).items.length:m.extraStart??Infinity;
- function itemList(m){
-   const count=baseCount(m);
-   return '<ul class="pPortions">'+(m.id?'<li>'+(Object.keys(m.changes||{}).length?'Receta adaptada':'Receta base')+'<b>1 ración</b></li>':'')+
-    (m.x?`<li>${sides[m.x][0]}<b>${m.g} g</b></li>`:'')+
-    m.items.map(([code,q],i)=>`<li><span>${i>=count?'<small>Aparte · </small>':''}${escape(foods.get(code).name)}</span><b>${qtyText(q,foods.get(code))}</b></li>`).join('')+'</ul>';
+ function portionRow(p,q,label,extra=false){
+   return `<li>${ProductCard.button(p,q)}<span>${extra?'<small>Aparte · </small>':''}${escape(label||p.name)}</span><b>${qtyText(q,p)}</b></li>`;
+ }
+ function ingredients(m){
+   return by(m.id).ingredients.map(([q,u,n],i)=>{
+     const p=foods.get(m.changes?.[i]);
+     return portionRow(p||referenceFor(n),q/4,p?.name||n);
+   }).join('');
+ }
+ function itemList(m,preview=false){
+   const count=baseCount(m),r=m.id&&by(m.id);
+   const main=r?`<li class="peekBase"><details><summary>${Object.keys(m.changes||{}).length?'Receta adaptada':'Receta base'} · 1 ración</summary><ul class="pPortions">${ingredients(m)}</ul></details></li>`:'';
+   return '<ul class="pPortions">'+(preview&&r?'<li>Receta base<b>1 ración</b></li>':main)+
+    (m.x?portionRow(referenceFor(shortSides[m.x]),m.g,sides[m.x][0]):'')+
+    m.items.map(([code,q],i)=>portionRow(foods.get(code),q,null,i>=count)).join('')+'</ul>';
  }
  function mealCard(m,s,used){
    const label=slots[s],r=m?.id&&by(m.id);
@@ -65,7 +75,7 @@ const Planner=(()=>{
    if(!back)browseState={search:'',filter:'all',sort:0,top:0,extras:true};
    const st=browseState;
    const filters=short?[['all','Todas'],['basic','Mis básicos'],['D','Dulces'],['S','Saladas'],['quick','Hasta 10 min'],['N','La víspera'],['F','100 % congelables'],['P','Por partes'],['H','Al momento']]:
-     [['all','Todas'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
+     [['all','Todas'],['market','Con ficha de Mercadona'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
    const inSlot=short?[0,2]:[1,3];
    const el=open(bar(short?'Desayunos y meriendas':'Comidas y cenas')+`<div class="chooseWhen"><b>${dayNames[active]}</b>${inSlot.map(i=>`<button data-ui="switchSlot" data-v="${i}" aria-pressed="${i===s}">${slots[i]}</button>`).join('')}</div>
     <div class="pickerFind"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar receta o ingrediente" placeholder="Buscar receta…" value="${escape(st.search)}"></label>
@@ -78,7 +88,7 @@ const Planner=(()=>{
      const list=items.filter(r=>{
        const f=st.filter;
        return (f==='all'||(short?(f==='basic'?r.basic:f==='quick'?r.time<=10:r.kind.includes(f)):
-        f==='fav'?isFav(r.id):f==='ice'?!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
+        f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
      el.querySelector('.pHits').textContent=list.length?(list.length===1?'1 receta':list.length+' recetas')+' · '+(short?'Por toma':'Por ración sin extras')+' · Elige para ver el ajuste':'Prueba con otro ingrediente o filtro.';
@@ -98,14 +108,14 @@ const Planner=(()=>{
  }
  function howTo(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
-   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${r.ingredients.map(([q,u,n])=>`<li>${escape(n)}<b>${qty(q/4,u)}</b></li>`).join('')}</ul><b>Preparación para 4 raciones</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p></details>`;
+   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${ingredients(m)}</ul><b>Preparación para 4 raciones</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p></details>`;
    if(!b)return '';
    return `<section class="prepSnack"><h3>Preparación</h3><p>${escape(b.prep)}</p>
     <small>${{F:'Congela la preparación completa en porciones individuales.',P:'Congela solo la parte indicada. Monta el resto al servir.',N:'Guarda la preparación tapada en la nevera a 4 °C o menos hasta mañana.',H:'Prepárala justo antes de comer para conservar la textura.'}[b.kind[1]]}${m.items.length>baseCount(m)?' Toma los extras marcados «Aparte» como acompañamiento.':''}</small></section>`;
  }
  function recipeHead(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
-   return `<div class="pLink showRecipe"><img src="img/${picture(m,which)}.webp" alt=""><div><h3>${escape(title(m))}</h3><span>${ico('clock')}${(b||r).time} min · ${b?snackTags[b.kind[1]]:storageName[r.mode]}</span></div></div>`;
+   return `<div class="pLink showRecipe"><img src="img/${picture(m,which)}.webp" alt=""><div><h3>${escape(title(m))}</h3><span>${ico('clock')}${(b||r).time} min · ${b?snackTags[b.kind[1]]:storageName[r.mode]}</span>${r&&!r.storeReady?'<small>Algún ingrediente sin referencia de tienda confirmada.</small>':''}</div></div>`;
  }
  function methodSnack(s){
    which=s;
@@ -145,7 +155,7 @@ const Planner=(()=>{
    const el=open(bar('Cambiar '+slots[which].toLowerCase())+
     btn('backBrowse','‹ Volver a las recetas','','','pText')+recipeHead(m)+adjustments(proposal)+
     `<label class="pCheck swapExtra"><input type="checkbox" ${st.extras?'checked':''}>Permitir fruta, nueces o queso batido aparte</label>
-    <h3>Tu ración</h3>${itemList(m)}${macros(values(m))}${howTo(m)}
+    <h3>Tu ración</h3>${itemList(m,true)}${macros(values(m))}${howTo(m)}
     <div class="applyBar">${btn('confirmSwap','Usar y ajustar el día','check','','btn dark')}</div>`);
    el.querySelector('input').onchange=e=>{const y=el.scrollTop;st.extras=e.target.checked;preview(id);el.scrollTop=y};
  }
@@ -154,35 +164,37 @@ const Planner=(()=>{
    const st=state(),filled=allDays().length,used=reserved().used;
    const frozen=Object.values(stock()).reduce((a,b)=>a+b,0);
    personal.innerHTML=heading('Mi dieta',btn('goals','Objetivos','sort'))+`
-    <p class="pLead">Fija lo que quieras mantener. Con «Sustituir» puedes cambiar una comida y ajustar el resto del día.</p>
+    <p class="pLead">Toca la cámara junto a cada ingrediente para ver el producto y los macros de tu ración. Con «Sustituir» puedes cambiar una comida y ajustar el resto del día.</p>
     <button class="snackShelf" data-ui="gallery"><span class="shelfPics"><img src="img/${434}.webp" alt=""><img src="img/${436}.webp" alt=""><img src="img/${435}.webp" alt=""></span><span><b>Desayunos y meriendas</b><small>${snacks.length} recetas · Básicos de 2 a 5 min</small></span>${ico('next')}</button>
     <div class="pControls">${btn('new','Generar día','dice','','btn dark')}${btn('week','Generar semana','day')}
     <label class="pCheck"><input id="pSimple" type="checkbox" ${st.simple!==false?'checked':''}>Priorizar mis básicos</label>
     <label class="pCheck"><input id="pIce" type="checkbox" ${st.frozen?'checked':''}>Usar mi congelador · ${frozen}</label></div>
-    ${st.frozen?`<p class="pNote">${frozen?'Se priorizan los táperes al generar. La compra incluye la parte que falta por preparar. Al usar un táper, descuéntalo en Mi congelador.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
+    ${st.frozen?`<p class="pNote">${frozen?'Al generar, se priorizan los táperes con referencias de Mercadona. La compra incluye la parte que falta por preparar. Al usar un táper, descuéntalo en Mi congelador.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
     ${weekNav()}<div class="pWeekLabel"><h3>${dayNames[active]}</h3>${undo?btn('undo','Deshacer último cambio','','','pText'):''}</div>
     ${balance()}
     <div class="pCards">${current().map((m,s)=>mealCard(m,s,used)).join('')}</div>
     <div class="pControls pBottom">${btn('use','Pasar a Mi día','check','','btn dark')}<a class="btn" href="#cesta">${ico('basket')} Compra del menú</a>${filled?btn('clear','Vaciar día','','','pText'):''}</div>
-    <p class="pNote">Es una semana tipo. Los básicos usan un cacito de 30 g cuando llevan Evowhey. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. Las recetas usan los valores del recetario salvo que cambies un ingrediente. El menú y el registro de Mi día se guardan por separado en este navegador. La energía declarada puede diferir del cálculo por macros. Las imágenes son ilustraciones generadas con IA. Las cantidades corresponden a la lista, y el tiempo indicado no incluye el reposo ni la congelación.</p>`;
+    <p class="pNote">Es una semana tipo. Los básicos usan un cacito de 30 g cuando llevan Evowhey. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. El menú automático usa referencias de Mercadona y tu Evowhey de HSN. Algunas cifras son estimaciones o datos colaborativos. Las comidas fijadas se respetan. El menú y el registro de Mi día se guardan por separado en este navegador. La energía declarada puede diferir del cálculo por macros. Las imágenes de los platos son ilustraciones generadas con IA. Las fotos de productos se cargan al abrir su ficha y requieren conexión. Las cantidades corresponden a la lista, y el tiempo indicado no incluye el reposo ni la congelación.</p>`;
    $('#pSimple').onchange=e=>{st.simple=e.target.checked;save();notify(st.simple?'Básicos al generar el menú':'Toda la variedad al generar')};
    $('#pIce').onchange=e=>{st.frozen=e.target.checked;save();menu()};
  }
  const credits=()=>`<p class="pNote">Datos de <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts y sus colaboradores</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Las fichas incluyen la fuente disponible. El surtido y la composición pueden cambiar. Comprueba el envase. Precios orientativos de Mercadona del 13/12/2026, sin código postal.</p>`;
  const cats=[...new Set(products.map(p=>p.cat))].sort((a,b)=>a.localeCompare(b,'es'));
  const catalogControls=()=>`<div class="pFilters"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar producto o código de barras" placeholder="Producto o código de barras" value="${escape(phrase)}"></label><label class="pSelect"><select aria-label="Categoría de producto"><option value="">Todas las categorías</option>${cats.map(c=>`<option ${filterCat===c?'selected':''}>${escape(c)}</option>`).join('')}</select>${ico('down')}</label>
- <label class="pSelect"><select aria-label="Ordenar productos">${['Recomendados','Más proteína','Más hidratos','Menos hidratos','Menos grasa','Menos calorías','Nombre A-Z'].map((t,i)=>`<option value="${i}" ${+orderBy===i?'selected':''}>${t}</option>`).join('')}</select>${ico('down')}</label></div><div class="pHits" aria-live="polite"></div><div class="pResults"></div>`;
+ <label class="pSelect"><select aria-label="Ordenar productos">${['Recomendados','Más proteína','Más hidratos','Menos hidratos','Menos grasa','Menos calorías','Nombre A-Z'].map((t,i)=>`<option value="${i}" ${+orderBy===i?'selected':''}>${t}</option>`).join('')}</select>${ico('down')}</label></div><label class="pCheck unconfirmed"><input type="checkbox" data-expand-market>Incluir referencias sin ficha de Mercadona</label><div class="pHits" aria-live="polite"></div><div class="pResults"></div>`;
  function catalog(root,onChoose){
    const [q,c,o]=root.querySelectorAll('.pFilters input,.pFilters select');
+   const more=root.querySelector('[data-expand-market]');
+   more.onchange=()=>{limit=36;redraw()};
    function redraw(){
      const parts=word(phrase).split(' ').map(t=>t.length>4?t.replace(/s$/,''):t);
-     const list=products.filter(p=>(!filterCat||p.cat===filterCat)&&parts.every(v=>norm(p.name+' '+p.cat+' '+p.code+' '+(p.type==='fitia'?'proteina en polvo whey':p.type==='base'?'':'Hacendado')+' '+(p.name.includes('Nuez')?'nueces':'')).includes(v))&&(!onChoose.unit||p.unit===onChoose.unit));
+     const list=products.filter(p=>(more.checked||storeReady(p))&&(!filterCat||p.cat===filterCat)&&parts.every(v=>norm(p.name+' '+p.cat+' '+p.code+' '+(p.shopName||'')+' '+(p.type==='fitia'?'proteina en polvo whey':p.link?'Mercadona':'')+' '+(p.name.includes('Nuez')?'nueces':'')).includes(v))&&(!onChoose.unit||p.unit===onChoose.unit));
      const sort=[null,[1,-1],[2,-1],[2,1],[3,1],[0,1]][+orderBy];
      if(sort)list.sort((a,b)=>sort[1]*(a.values[sort[0]]-b.values[sort[0]]));
      if(+orderBy===6)list.sort((a,b)=>a.name.localeCompare(b.name,'es'));
      root.querySelector('.pHits').textContent=list.length?(list.length===1?'1 producto':list.length+' productos')+' · por 100 g, 100 ml o unidad':'Sin coincidencias. Prueba otro término o categoría.';
      const res=root.querySelector('.pResults');
-     res.innerHTML=list.slice(0,limit).map(p=>`<button class="pFood" data-code="${p.code}"><div><span class="pMeta">${escape(p.cat)} · ${mrk(p)}</span><strong>${escape(p.name)}</strong><small>${p.size?fmt(p.size)+' '+p.unit:'Formato sin confirmar'}${p.price?' · '+euro(p.price):''}</small></div>${macros(p.values)}<span class="pOpen">${ico('plus')}</span></button>`).join('')+(limit<list.length?'<button class="btn" data-more>Mostrar más</button>':'');
+     res.innerHTML=list.slice(0,limit).map(p=>`<button class="pFood" data-code="${p.code}"><div><span class="pMeta">${escape(p.cat)} · ${p.link?'Mercadona':p.type==='fitia'?'HSN':'Tienda sin confirmar'} · ${mrk(p)}</span><strong>${escape(p.name)}</strong><small>${p.size?fmt(p.size)+' '+p.unit:'Formato sin confirmar'}${p.price?' · '+euro(p.price):''}</small></div>${macros(p.values)}<span class="pOpen">${ico('plus')}</span></button>`).join('')+(limit<list.length?'<button class="btn" data-more>Mostrar más</button>':'');
      res.onclick=e=>{
        const b=e.target.closest('button');
        if(b?.dataset.code)onChoose(foods.get(b.dataset.code));
@@ -197,7 +209,7 @@ const Planner=(()=>{
    redraw();
  }
  function shop(){
-   personal.innerHTML=heading('Productos')+`<p class="pLead">Consulta alimentos de Mercadona y Evowhey de HSN. Calcula los macros por cantidad y añade un alimento a tu menú o a Mi día. Las fotos representan las categorías.</p><div class="pCategories">${categoryImages.map((cat,i)=>`<button data-cat="${i}" aria-pressed="${filterCat===cat}"><img loading="lazy" src="img/${418+i}.webp" alt="">${cat}</button>`).join('')}</div>${catalogControls()}${credits()}`;
+   personal.innerHTML=heading('Productos')+`<p class="pLead">El catálogo muestra los productos con ficha de Mercadona y tu Evowhey de HSN. Abre un producto para ver su envase y calcular tu ración.</p><div class="pCategories">${categoryImages.map((cat,i)=>`<button data-cat="${i}" aria-pressed="${filterCat===cat}"><img loading="lazy" src="img/${418+i}.webp" alt="">${cat}</button>`).join('')}</div>${catalogControls()}${credits()}`;
    catalog(personal,p=>portionBox(p));
  }
  const ref=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
@@ -205,7 +217,7 @@ const Planner=(()=>{
    return `<div class="pNote"><strong>${mrk(p)}</strong> · ${p.unit==='ud'?'por unidad':'por 100 '+p.unit}${/^\d{13}$/.test(p.code)?' · '+p.code:''}
    ${p.note?'<p>'+escape(p.note)+'</p>':''}${p.type==='base'?'<p>Macros orientativos del alimento. El peso comestible puede ser menor que el peso de compra.</p>':''}
    ${p.type==='off'?'<p>Datos colaborativos. Revisa la variedad y la base de peso en el envase antes de usarlos.</p>':''}
-   <div class="pRefs">${ref(p.source,'Ver fuente')}${ref(p.photo,'Ver etiqueta')}${ref(p.link,'Ver en Mercadona')}</div></div>`;
+   <div class="pRefs">${p.link!==p.source?ref(p.source,'Ver fuente'):''}${ref(p.photo,'Ver etiqueta')}${ref(p.link,'Ver en Mercadona')}${p.frontCredit?ref(p.frontCredit,'Fuente de la foto')+(p.type==='off'?ref('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'):''):''}</div></div>`;
  }
  function portionBox(p){
 
@@ -214,16 +226,17 @@ const Planner=(()=>{
    const q=before?(before[0]===p.code?before[1]:Math.max(1,Math.min(p.unit==='ud'?12:2500,Math.round(before[1]*foods.get(before[0]).values[0]*base/((foods.get(before[0]).unit==='ud'?1:100)*p.values[0]))))):p.type==='fitia'?30:base;
    const initial=mode?.kind==='ingredient'?by(draft.id).ingredients[mode.index][0]/4:q;
    box.innerHTML=`<div class="pTop"><div class="label">${escape(p.cat)}</div>${xBtn('foodClose','Cerrar producto')}</div>
-   <h2 id="foodTitle">${escape(p.name)}</h2>
+   <div class="peekHero">${ProductCard.front(p)}<div><h2 id="foodTitle">${escape(p.name)}</h2><small>${ProductCard.status(p)}${ProductCard.variant(p)?' · '+escape(p.shopName):''}</small></div></div>
    <p class="pLead">${p.size?'Formato de '+fmt(p.size)+' '+p.unit:''}${p.price?' · '+euro(p.price):''}</p>
    <form id="pAmount"><label class="pField">Cantidad (${p.unit})<input type="number" step="any" min="0.01" max="${p.unit==='ud'?24:5000}" required inputmode="decimal" value="${initial}" ${mode?.kind==='ingredient'?'readonly':''}></label>
    ${before&&before[0]!==p.code?'<p class="pNote">Cantidad orientada a conservar las calorías. Revisa los gramos y los demás macros.</p>':''}
    <div id="pMeasure" aria-live="polite">${macros(p.values.map(v=>v*initial/base))}</div>
+   <div class="pInline pPeekCompare">${ProductCard.button(p,initial)}Comparar con ${base} ${p.unit}</div>
    ${productInfo(p)}
    ${!mode?`<label class="pField">Añadir a<select name="where"><option value="day">Mi día · registro</option>${slots.map((t,i)=>`<option value="${i}">${dayNames[active]} · ${t}</option>`).join('')}</select></label>`:''}
    <button class="btn dark" type="submit">${ico('check')}${mode?'Usar en esta comida':'Añadir'}</button></form>`;
    const form=$('#pAmount'),input=form.querySelector('input');
-   input.oninput=()=>{$('#pMeasure').innerHTML=input.validity.valid?macros(p.values.map(v=>v*+input.value/base)):''};
+   input.oninput=()=>{const compare=form.querySelector('[data-info]');compare.disabled=!input.validity.valid;compare.dataset.amount=input.value;$('#pMeasure').innerHTML=input.validity.valid?macros(p.values.map(v=>v*+input.value/base)):''};
    form.onsubmit=e=>{
      e.preventDefault();const n=+input.value;
      box.close();
@@ -263,14 +276,14 @@ const Planner=(()=>{
    <div class="pControls">${which%2?btn('chooseRecipe',r?'Cambiar receta':'Elegir receta','book'):btn('browse','Ver desayunos y meriendas','book',which)}${r?btn('noRecipe','Quitar receta','','','pText'):''}</div>
    ${r?`<div class="pBase"><div class="pTop"><strong>${escape(r.name)}</strong><small>1 ración</small></div>
      ${r.options.length?`<label class="pField">Guarnición<select id="pSide">${[0,...r.options].map(x=>`<option value="${x}" ${draft.x===x?'selected':''}>${sides[x][0]}</option>`).join('')}</select></label>
-     ${draft.x?`<label class="pField">Gramos de guarnición<input type="number" step="1" inputmode="numeric" min="1" max="500" required id="pSideQ" value="${draft.g}"></label>`:''}`:'<p class="pNote">Plato completo, sin guarnición adicional.</p>'}
-     <details id="pIngredients"><summary>Ingredientes de la receta · adaptar productos</summary><p class="pNote">Para usar la etiqueta de un producto, elige la misma variedad, unidad y preparación. Se mantiene la cantidad de la receta. Los demás ingredientes conservan su valor original.</p>
+     ${draft.x?`<label class="pField">Gramos de guarnición<input type="number" step="1" inputmode="numeric" min="1" max="500" required id="pSideQ" value="${draft.g}"></label><div class="pInline pPeekCompare">${ProductCard.button(referenceFor(shortSides[draft.x]),draft.g)}Ver guarnición</div>`:''}`:'<p class="pNote">Plato completo, sin guarnición adicional.</p>'}
+     <details id="pIngredients"><summary>Ingredientes de la receta · adaptar productos</summary><p class="pNote">Para usar la etiqueta de un producto, elige la misma variedad, unidad y preparación. La cantidad se mantiene. El resto de los ingredientes conserva su valor original.</p>
      ${r.ingredients.map(([q,u,k],i)=>{
-       const code=draft.changes?.[i],match=foods.get(shoppingPairs[k]);
-       return `<div class="pIng"><div>${escape(k)} · ${qty(q/4,u)}
-       ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>Para la compra · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
+       const code=draft.changes?.[i],match=referenceFor(k);
+       return `<div class="pIng">${ProductCard.button(foods.get(code)||match,q/4)}<div>${escape(k)} · ${qty(q/4,u)}
+       ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>${match.link?'Mercadona':mrk(match)} · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
      }).join('')}</details></div>`:''}
-   ${draft.items.map(([code,n],i)=>{const p=foods.get(code);return `<div class="pIng"><div><strong>${escape(p.name)}</strong><small>${qtyText(n,p)} · ${Math.round(p.values[0]*n/(p.unit==='ud'?1:100))} kcal</small><div class="pInline">${btn('quantity','Cantidad y ficha','',i,'pText')}${btn('swap','Sustituir','',i,'pText')}</div></div>${xBtn('removeItem','Quitar '+p.name,i)}</div>`}).join('')}
+   ${draft.items.map(([code,n],i)=>{const p=foods.get(code);return `<div class="pIng">${ProductCard.button(p,n)}<div><strong>${escape(p.name)}</strong><small>${qtyText(n,p)} · ${Math.round(p.values[0]*n/(p.unit==='ud'?1:100))} kcal</small><div class="pInline">${btn('quantity','Cantidad y ficha','',i,'pText')}${btn('swap','Sustituir','',i,'pText')}</div></div>${xBtn('removeItem','Quitar '+p.name,i)}</div>`}).join('')}
    ${btn('addItem','Añadir producto','plus')}
    <p class="pNote">Al guardar se fija esta comida. Si el día está completo, se ajustan las cantidades de las demás tomas libres.</p>
    <div class="pControls">${btn('applyMeal','Guardar comida','check','','btn dark')}${current()[which]?btn('dropMeal','Vaciar comida','','','pText'):''}</div>`);
@@ -278,6 +291,7 @@ const Planner=(()=>{
    if(side)side.onchange=()=>{draft.x=+side.value;draft.g=sides[draft.x][1];edit()};
    const amount=el.querySelector('#pSideQ');
    if(amount)amount.oninput=()=>{
+     const cmp=el.querySelector('.pPeekCompare [data-info]');cmp.disabled=!amount.validity.valid;cmp.dataset.amount=amount.value;
      if(amount.validity.valid){draft.g=+amount.value;$('#pMealTotal').innerHTML=macros(values(draft))}
      el.querySelector('[data-ui="applyMeal"]').disabled=!amount.validity.valid;
    };
@@ -322,7 +336,7 @@ const Planner=(()=>{
     <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, sin descontar lo que tengas en casa. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz cocido se indica la cantidad que se sirve.</p>
     ${batches.size?`<details class="pBase"><summary>Qué cocinar · ${batches.size} recetas</summary>${[...batches.entries()].map(([id,n])=>`<div class="pIng"><a href="#receta-${id}" data-batch="${n}">${escape(by(id).name)}</a><b>× ${n}</b></div>`).join('')}</details>`:''}
     <div class="pTop"><h3>Ingredientes</h3>${btn('copyShop','Copiar pendientes','copy')}</div><textarea hidden readonly id="pCopy"></textarea>
-    <div class="pBuy">${rows.map((r,i)=>`<label><input type="checkbox" data-shop="${i}" ${state().ticked.includes(tick(r))?'checked':''}><span>${escape(r.name)}<small>${qty(r.q,r.unit)}${info(r)}</small></span></label>`).join('')}</div>
+    <div class="pBuy">${rows.map((r,i)=>`<div class="pBuyRow">${ProductCard.button(foods.get(r.code)||referenceFor(r.name),r.q)}<label><input type="checkbox" data-shop="${i}" ${state().ticked.includes(tick(r))?'checked':''}><span>${escape(r.name)}<small>${qty(r.q,r.unit)}${info(r)}</small></span></label></div>`).join('')}</div>
     ${btn('resetShop','Desmarcar todo','','','pText')}<p class="pNote">La lista se actualiza al cambiar el menú. ${state().frozen?'Se omiten los ingredientes ya congelados. Se incluyen las guarniciones y lo que se prepara al servir.':''} Se mantiene separada de la compra manual.</p>`:`<div class="pBase">${planned?'Ya tienes los platos en el congelador.':'Todavía no hay comidas para este periodo.'} <a class="pText" href="#dieta">Volver a Mi dieta</a></div>`}`;
    $$('[data-shop]').forEach(x=>x.onchange=()=>{const k=tick(rows[+x.dataset.shop]);state().ticked=state().ticked.filter(s=>s!==k);if(x.checked)state().ticked.push(k);save()});
    const reset=personal.querySelector('[data-ui="resetShop"]');
@@ -353,11 +367,13 @@ const Planner=(()=>{
    let changed=false;
    for(const row of state().week)for(const m of row){
      if(!m)continue;
+     for(const a of m.items)if(legacyProducts[a[0]]){a[0]=legacyProducts[a[0]];changed=true}
+     for(const [i,c] of Object.entries(m.changes||{}))if(legacyProducts[c]){m.changes[i]=legacyProducts[c];changed=true}
      const valid=m.items.filter(([code])=>foods.has(code));
      if(valid.length!==m.items.length){changed=true;m.items=valid;delete m.template}
      for(const [i,c] of Object.entries(m.changes||{}))if(!foods.has(c)){delete m.changes[i];changed=true}
    }
-   if(changed){save();notify('Productos retirados del catálogo. Revisa las comidas.')}
+   if(changed){save();notify('Catálogo actualizado. Revisa tus productos y cantidades.')}
  }
  function view(){
    reconcile();
@@ -366,7 +382,7 @@ const Planner=(()=>{
    if(!state().started){state().started=true;if(!allDays().length)generate([active]);save()}
    menu();
  }
- function dismiss(){for(const el of [modal(),$('#foodBox')])if(el?.open)el.close();mode=draft=null}
+ function dismiss(){for(const el of [$('#productPeek'),$('#foodBox'),modal()])if(el?.open)el.close();mode=draft=null}
  document.addEventListener('click',e=>{
    const button=e.target.closest('[data-ui]');if(!button)return;
    const {ui,v}=button.dataset,i=+v;

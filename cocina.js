@@ -220,7 +220,7 @@ function updateBar(list){
   btn.querySelector('b').textContent=n;btn.disabled=n===0&&key!==kind.value&&key!=='';
  }
  const info=$('#methodinfo'),help=conservation.find(row=>row[0]===kind.value)?.[3];
- const extra=filter==='Nuevas'?'Guisos completos para congelar · Al menos 35 g de proteína y hasta 12 g de grasa por ración sin guarnición':filter==='Invierno'?'Guisos de invierno sin aceite añadido. Se congelan completos.':filter==='Guisos'?(showNew?'Selección de 24 guisos sin aceite añadido.':'Guisos sin aceite añadido.'):'';
+ const extra=filter==='Nuevas'?'Guisos completos para congelar · Valores por ración sin guarnición':filter==='Invierno'?'Guisos de invierno sin aceite añadido. Se congelan completos.':filter==='Guisos'?(showNew?'Selección de 24 guisos sin aceite añadido.':'Guisos sin aceite añadido.'):'';
  const link=page!=='inicio'?'':filter==='Invierno'?'<a href="#plan-invierno" class="mini">Plan de 3 días</a>':filter==='Guisos'?(showNew?'<a class="mini" href="#guisos">Ver todos los guisos</a>':'<a class="mini" href="#invierno">Ver los '+winterCount+' de invierno</a>'):'';
  info.hidden=(!help&&!extra)||isEdition();
  info.innerHTML='<span>'+(extra?'<strong>'+extra+'</strong> ':'')+(['Invierno','Nuevas'].includes(filter)?'':help||'')+'</span>'+link;
@@ -313,7 +313,7 @@ const proteinFamilies={
  'Alubias':s=>/\balubias|judiones|gandules|frijoles|judias (blancas|pintas|rojas)|habichuelas/.test(s),
  'Huevo':s=>/\bhuevo m\b|\byema de huevo/.test(s)
 };
-const extras={lean:'Sin aceite añadido',veg:'Sin carne ni pescado',noHot:'Sin chile',fav:'Solo favoritas',ice:'En mi congelador'};
+const extras={market:'Con ficha de Mercadona',lean:'Sin aceite añadido',veg:'Sin carne ni pescado',noHot:'Sin chile',fav:'Solo favoritas',ice:'En mi congelador'};
 const limits={time:['Tiempo total',[20,30,45,60,90,120],' min'],active:['Trabajo activo',[10,15,20,25,30],' min'],amount:['Ingredientes',[5,6,7,8,10,12,15],''],fat:['Grasa',[5,8,10,12,15,20,25],' g'],protein:['Proteína',[20,25,30,35,40,45,50],' g'],kcal:['Calorías',[250,300,350,400,450,500,550,600,700],' kcal'],carbs:['Hidratos'],oven:['Horno'],plate:['Tipo de plato']};
 const suggested=['Pollo','Pavo','Ternera','Cerdo','Cordero','Pescado','Merluza','Pescadilla','Abadejo','Atún','Bacalao','Lentejas','Garbanzos','Alubias','Judiones','Legumbres','Setas','Champiñones','Guisantes','Brócoli','Tomate','Cebolla','Pimiento','Ajo','Zanahoria','Calabaza','Boniato','Patata','Calabacín','Berenjena','Maíz','Puerro','Espinacas','Alcachofas','Coliflor','Huevo','Queso','Cilantro','Limón','Curry','Coco','Almendra','Castañas','Mostaza','Vino','Pimentón','Jengibre'];
 function enrich(r){
@@ -379,7 +379,7 @@ function satisfies(r,f,b){
   if(f.carbs==='20-40'?(c<20||c>40):f.carbs.endsWith('+')?c<parseInt(f.carbs,10):c>+f.carbs)return false;
  }
  if(f.fav&&!isFav(r.id)||f.ice&&!db.ice.some(x=>x.n>0&&x.id===r.id))return false;
- return (!f.lean||r.lean)&&(!f.veg||r.veg)&&(!f.noHot||r.noHot);
+ return (!f.market||r.storeReady)&&(!f.lean||r.lean)&&(!f.veg||r.veg)&&(!f.noHot||r.noHot);
 }
 function matching(f){
  const b=balanceLeft();
@@ -623,7 +623,7 @@ function qty(q,u){let a=Math.floor(q),b=['','⅛','¼','⅜','½','⅝','¾','�
 function stepper(n,key,max=12,min=1){return `<div class="stepper"><button aria-label="Quitar una ración" data-${key}="-1" ${n<=min?'disabled':''}>${ico('minus')}</button><strong>${n}</strong><button aria-label="Añadir una ración" data-${key}="1" ${n>=max?'disabled':''}>${ico('plus')}</button></div>`}
 function ing(){
  $('#portions').innerHTML=stepper(count,'count');
- $('#foods').innerHTML=cur.ingredients.map(([n,u,k])=>`<li><span>${k}</span><b>${qty(n*count/4,u)}</b></li>`).join('');
+ $('#foods').innerHTML=cur.ingredients.map(([n,u,k])=>`<li>${ProductCard.button(referenceFor(k),n*count/4)}<span>${k}</span><b>${qty(n*count/4,u)}</b></li>`).join('');
  $('#addcart').innerHTML=ico('basket')+(db.cart[cur.id]?(db.cart[cur.id]===count&&garnish===(db.sides[cur.id]?.x||0)&&(!garnish||grams===db.sides[cur.id]?.grams)?'Ver lista de la compra':'Actualizar la compra'):'Añadir a la compra');
  const btn=$('#addice');
  btn.innerHTML=ico('ice')+'Anotar '+count+(count===1?' ración':' raciones');
@@ -659,7 +659,7 @@ function recipe(r){
  <div id="portion-extra" ${garnish?'':'hidden'}><label for="grams">Gramos por persona</label><div class="stepper"><button data-grams="-5" aria-label="Restar cinco gramos">${ico('minus')}</button><input id="grams" type="number" step="1" min="1" max="500" inputmode="numeric" value="${grams||50}"><button data-grams="5" aria-label="Sumar cinco gramos">${ico('plus')}</button></div></div></div>
  <div id="macros" aria-live="polite"></div><p class="tiny" id="extra"></p>
  <div id="targetBand"></div><div class="dayactions"><button class="btn fit" data-fit></button><button class="btn dark" data-plan>${ico('day')} Añadir a mi día</button></div></div>
- <div class="cols"><aside><h3>Ingredientes</h3><div class="line"><strong>Raciones</strong><div id="portions"></div></div><ul id="foods"></ul><p class="tiny">Prueba antes de añadir sal. Pesos en crudo salvo indicación. Ajusta el tamaño del recipiente y cocina por tandas si hace falta.</p><button class="btn dark" id="addcart" data-addcart></button></aside>
+ <div class="cols"><aside><h3>Ingredientes</h3><div class="line"><strong>Raciones</strong><div id="portions"></div></div><ul id="foods"></ul><p class="tiny">${r.storeReady?'Toca la cámara para ver el producto de Mercadona y su aporte para las raciones elegidas.':'Algunos ingredientes no tienen una referencia de Mercadona confirmada. Pulsa su icono para consultar la estimación.'}</p><p class="tiny">Prueba antes de añadir sal. Pesos en crudo salvo indicación. Ajusta el tamaño del recipiente y cocina por tandas si hace falta.</p><button class="btn dark" id="addcart" data-addcart></button></aside>
  <section><h3>Preparación</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol><h3>Idea para servir</h3><p>${r.side}</p><p class="tiny">${r.baseCarb?'Los acompañamientos sugeridos fuera de la receta no se suman al cálculo.':'La idea para servir es opcional. Solo se suma la guarnición elegida en Tu plato.'}</p></section></div>
  <div class="chill"><h3>${ico(r.cold?'fridge':r.parts?'split':'ice')} ${r.cold?'De la nevera al plato':r.parts?'Qué congelar y qué dejar aparte':'Del congelador al plato'}</h3>
  <h4>${r.cold?'Guarda en frío':'Al congelar'}</h4><p>${r.freeze}</p>
@@ -686,13 +686,13 @@ dialog.oncancel=e=>{e.preventDefault();closeR()};dialog.onclick=e=>{if(e.target=
 // Nombre, gramos de ejemplo, kcal, proteínas, hidratos disponibles, grasa y forma de servir.
 const sides=[
  ['Sin guarnición extra',0,0,0,0,0,''],
- ['Arroz integral cocido',125,123,2.7,24,.97,'Pésalo ya cocido. Puedes usar un vasito y calentarlo según el envase.'],
- ['Arroz blanco cocido',125,130,2.7,27.8,.3,'Pésalo después de cocinarlo y sírvelo al lado de la salsa.'],
- ['Pasta en seco',60,360,12.5,72,1.5,'Pésala en seco. Cuécela al dente y añade la salsa caliente al servir.'],
- ['Patata cruda',200,77,2,15.4,.1,'Pésala en crudo. Lávala, pínchala y cocínala en el microondas hasta que esté tierna.'],
+ ['Arroz integral cocido',125,...referenceFor('arroz integral cocido').values,'Pésalo ya cocido. El vasito de arroz integral lleva aceite de girasol y sal.'],
+ ['Arroz blanco cocido',125,...referenceFor('arroz blanco cocido').values,'Pesa el arroz precocido y caliéntalo según el envase.'],
+ ['Pasta en seco',60,...referenceFor('pasta seca').values,'Pésala en seco. Cuécela al dente y añade la salsa caliente al servir.'],
+ ['Patata cruda',200,...referenceFor('patata cruda').values,'Pésala en crudo. Lávala, pínchala y cocínala en el microondas hasta que esté tierna.'],
  , // Posición retirada. Conserva los índices de las guarniciones guardadas.
- ['Pan integral',50,247,12.5,35,3.5,'Tuéstalo justo antes de comer.'],
- ['Tortillas de maíz',50,218,5.7,38.3,2.9,'Calienta las tortillas en una sartén seca.']
+ ['Pan integral',50,...referenceFor('pan integral').values,'Tuéstalo justo antes de comer.'],
+ ['Tortillas de maíz',50,...referenceFor('tortillas de maíz').values,'Calienta las tortillas en una sartén seca.']
 ];
 let garnish=0,grams=0;
 function total(){
@@ -710,6 +710,7 @@ function total(){
  button.innerHTML=(button.disabled?ico('check'):'')+(button.disabled?'Ya incluido ·':'Usar')+' '+target.g+' g de '+shortSides[target.x]+(button.disabled?'':'');
  button.hidden=!target.g;
  $('#extra').textContent=(garnish?'La guarnición suma unas '+a+' kcal y '+c+' g de hidratos. '+sides[garnish][6]+' Para la compra se añadirán '+qty(grams*count,'g')+' de '+name.toLowerCase()+'.':cur.baseCarb?fixedText(cur)+'. Los valores corresponden a una ración del plato completo.':'Valores de la receta sin extras. Elige una guarnición para ver el total.');
+ if(garnish)$('#extra').insertAdjacentHTML('afterbegin',ProductCard.button(referenceFor(shortSides[garnish]),grams));
 }
 function act(d,b){
  if('fromprep'in d){for(const i of (page==='plan-invierno'?winterPlan:[21,31,49]))db.cart[i]=Math.max(2,db.cart[i]||0);save();location.hash='compra'}
@@ -787,7 +788,7 @@ function dashboard(){
  if(frozen)personal.innerHTML+='<a href="#tandas" class="btn plain">Organizar tres días</a>'+guideBox();
  if(!frozen&&items.length){
  const foods=getFoods();
- personal.innerHTML+='<div class="line subhead"><h3>Ingredientes</h3><button data-copy class="btn">'+ico('copy')+'Copiar pendientes</button></div><textarea hidden readonly id="cliptext" aria-label="Lista para copiar"></textarea><ul class="pantry">'+foods.map(([k,{q,u}],i)=>'<li><label><input type="checkbox" data-food="'+i+'" '+(db.checked.includes(k+q)?'checked':'')+'><span>'+k+'</span><b>'+qty(q,u)+'</b></label></li>').join('')+'</ul><div class="line"><button class="mini" data-uncheck>Desmarcar todo</button><a class="btn" href="#inicio">'+ico('plus')+'Añadir receta</a></div>';
+ personal.innerHTML+='<div class="line subhead"><h3>Ingredientes</h3><button data-copy class="btn">'+ico('copy')+'Copiar pendientes</button></div><textarea hidden readonly id="cliptext" aria-label="Lista para copiar"></textarea><ul class="pantry">'+foods.map(([k,{q,u}],i)=> '<li>'+ProductCard.button(referenceFor(k==='pasta en seco'?'pasta seca':k),q)+'<label><input type="checkbox" data-food="'+i+'" '+(db.checked.includes(k+q)?'checked':'')+'><span>'+k+'</span><b>'+qty(q,u)+'</b></label></li>').join('')+'</ul><div class="line"><button class="mini" data-uncheck>Desmarcar todo</button><a class="btn" href="#inicio">'+ico('plus')+'Añadir receta</a></div>';
  $$('[data-food]').forEach(x=>x.onchange=()=>{let [k,{q}]=foods[+x.dataset.food];db.checked=db.checked.filter(v=>v!==k+q);if(x.checked)db.checked.push(k+q);save()});
  }
  personal.innerHTML+='<p class="saving">Tus datos se guardan en este navegador y dispositivo.</p>';

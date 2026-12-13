@@ -1,34 +1,148 @@
-const fs=require('node:fs'),assert=require('node:assert/strict')
-const read=name=>fs.readFileSync(name+'.js','utf8');
-const src=read('cocina');
-const api=new Function('document',read('recetas')+'\n'+read('productos')+'\n'+read('bocados')+'\n'+read('motor')+'\n'+src.slice(0,src.indexOf('try{Object.assign(db'))+'\n'+src.slice(src.indexOf('const proteinFamilies='),src.indexOf('const word='))+'\n'+src.slice(src.indexOf('const sides='),src.indexOf('let garnish='))+'\n'+src.slice(src.indexOf('const shortSides='),src.indexOf('function plannedFat'))+'\nreturn {db,Diet,menuFoods,foodsMarket,recipes,sides,shoppingPairs} ')({querySelector:()=>({}),querySelectorAll:()=>[]})
-const {db,Diet:D,menuFoods,foodsMarket:foods,recipes,sides,shoppingPairs:pairs}=api;
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {loadKitchen,checkEntrypoint,assertNutrients}=require('./validar.cjs');
+const api=loadKitchen();
+const {db,Diet:D,ProductCard,document,menuFoods,foodsMarket:foods,recipes,sides,shortSides,shoppingPairs:pairs,referenceFor,storeReady,
+       nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook}=api;
 const week=[0,1,2,3,4,5,6];
-assert.equal(D.foods.size,foods.length);
-assert(foods.length===760);
 const linked=recipes.filter(r=>r.ingredients.some(([,u,k])=>D.foods.get(pairs[k])?.unit===u));
-console.log('Productos',foods.length,'Precios',foods.filter(p=>p.price).length,'Recetas con alguna equivalencia',linked.length);
+const ready=recipes.filter(r=>r.storeReady);
+const frontCount=foods.filter(p=>p.front).length;
+console.log('Productos',foods.length,'Precios',foods.filter(p=>p.price).length,'Fotos',frontCount,'Recetas con alguna referencia',linked.length,'· completas',ready.length);
 assert.equal(linked.length,recipes.length);
+assert(ready.length>0&&ready.length<recipes.length);
+assert.equal(D.foods.size,foods.length);
+assert.equal(foodIndex.size,foods.length);
+assert(foods.length>=760&&frontCount>=760);
+function checkImage(src,name){
+ if(!src.startsWith('https://')){
+   assert(!src.startsWith('/')&&!src.includes('..')&&fs.statSync(src).size>500,'Foto local inválida en '+name);
+   return;
+ }
+ const url=new URL(src);
+ assert(/\.(jpe?g|png|webp)$/i.test(url.pathname),'Enlace a foto inválido en '+name);
+ assert(['prod-mercadona.imgix.net','images.openfoodfacts.org','cdn.idealo.com'].includes(url.hostname),'Origen no identificado en '+name);
+}
+function proportions(p,q){
+ const base=['g','ml'].includes(p.unit)?100:1;
+ return p.values.map(n=>q*n/base);
+}
+function add(a,b){return a.map((n,i)=>n+b[i])}
+const itemTotals=items=>items.reduce((tot,[c,q])=>add(tot,proportions(foodIndex.get(c),q)),[0,0,0,0]);
+const measuredTypes=new Set(),measuredUnits=new Set();
 for(const p of foods){
- assert(['ud','ml','g'].includes(p.unit));
+ assert.equal(foodIndex.get(p.code),p);
+ assert.equal(D.foods.get(p.code),p);
+ assert(['ud','ml','g','cdita','cda'].includes(p.unit),p.name);
+ assert(['label','off','base','secondary','fitia','mix'].includes(p.type),p.name);
+ measuredTypes.add(p.type);measuredUnits.add(p.unit);
  assert(!/cusc[uú]s|couscous|hummus/i.test(p.name));
  assert.equal(p.values.length,4);assert(p.values.every(v=>Number.isFinite(v)&&v>=0));
- assert.deepEqual(D.values({items:[[p.code,p.unit==='ud'?1:100]]}),p.values);
- if(p.price) assert(p.size>0&&p.price>0);
- if(!['base','fitia'].includes(p.type))assert(/^https:/.test(p.source));
+ const base=['g','ml'].includes(p.unit)?100:1;
+ assert.equal(nutrientBase(p),base);
+ assertNutrients(D.values({items:[[p.code,base]]}),p.values,p.name);
+ const sample=base===100?35:p.unit==='ud'?2:0.5;
+ assertNutrients(D.values({items:[[p.code,sample]]}),proportions(p,sample),p.name);
+ if(p.price!=null)assert(p.size>0&&p.price>0&&p.link&&!p.noPack,p.name);
+ if(!['base','fitia'].includes(p.type))assert(/^https:\/\//.test(p.source),p.name);
+ if(p.type==='off')assert(/openfoodfacts\.org\//.test(p.source),p.name);
+ if(p.type==='mix')assert(p.note&&p.unit==='ml'&&p.size>0&&p.photo&&p.link,p.name);
+ if(p.link){
+   assert(/^https:\/\/tienda\.mercadona\.es\/product\/\d+(?:\.\d+)?\//.test(p.link),p.name);
+   assert(p.front&&storeReady(p),p.name);
+ }
+ if(p.photo)checkImage(p.photo,p.name);
+ if(p.front)checkImage(p.front,p.name);
+ if(p.front?.includes('openfoodfacts.org')||p.type==='fitia')assert(/^https:\/\//.test(p.frontCredit),p.name);
+ if(!p.front)assert(p.type==='off'&&!p.link&&!storeReady(p),p.name);
 }
+for(const type of ['label','off','base','secondary','fitia','mix'])assert(measuredTypes.has(type));
+for(const u of ['g','ml','ud','cdita'])assert(measuredUnits.has(u));
+for(const [old,c] of Object.entries(legacyProducts)){
+ assert(!foodIndex.has(old)&&foodIndex.has(c),'Migración inválida de '+old);
+}
+for(const c of Object.values(menuFoods))assert(foodIndex.has(c),'Producto obsoleto del menú '+c);
+for(const [code,ref] of Object.entries(ingredientEstimates)){
+ assert(!foodIndex.has(code)&&code===ref.code);
+ assert(['water','pending'].includes(ref.type)&&storeReady(ref)===(ref.type==='water'),ref.name);
+ if(ref.type==='water')assert.deepEqual(ref.values,[0,0,0,0]);
+}
+const peanut=referenceFor('crema de cacahuete 100 %');
+assert.equal(peanut,foodIndex.get(menuFoods.peanut));
+assert.equal(peanut.code,'8480000168832');
+assert.equal(peanut.type,'label');
+assert.equal(peanut.unit,'g');
+assert.equal(peanut.size,500);
+assert(peanut.link.includes('/16883/')&&peanut.front&&peanut.photo&&peanut.front!==peanut.photo);
+assert.deepEqual(peanut.values,[608,30,12,47]);
+const portion35=D.values({items:[[peanut.code,35]]});
+assertNutrients(portion35,[212.8,10.5,4.2,16.45],peanut.name);
+assert.deepEqual(D.round(portion35),[213,10.5,4.2,16.5]);
+// La ficha muestra dos columnas, la dosis elegida y la base de la etiqueta.
+const escAttr=s=>s.replaceAll('&','&amp;');
+const info=document.getElementById('productPeek');
+for(const p of [...foods,...Object.values(ingredientEstimates)]){
+ const base=nutrientBase(p),sample=base===100?35:p.unit==='ud'?2:0.5;
+ const button=ProductCard.button(p,sample);
+ assert(button.includes('data-info="'+p.code+'"')&&button.includes('data-amount="'+sample+'"'),p.name);
+ ProductCard.open(p,sample);
+ assert(info.open,p.name);
+ const html=info.innerHTML;
+ if(p.front&&p.front!==p.photo)assert(html.includes('src="'+escAttr(p.front)+'"'),p.name);
+ else assert(!html.includes('<img'),p.name);
+ if(p.photo){
+   assert(html.includes('href="'+escAttr(p.photo)+'"'),p.name);
+   assert(!html.includes('src="'+escAttr(p.photo)+'"'),p.name);
+ }
+ assert(html.includes('Por '+base+' '+p.unit),p.name);
+ const cells=[...html.matchAll(/<td>([^<]+)<\/td>/g)].map(m=>m[1]);
+ const display=(n,i)=>n.toLocaleString('es-ES',{maximumFractionDigits:i?2:1,useGrouping:'always'})+(i?' g':' kcal');
+ const scaled=proportions(p,sample);
+ assert.deepEqual(cells,p.values.flatMap((v,i)=>[display(v,i),display(scaled[i],i)]),p.name);
+}
+ProductCard.open(peanut,35);
+for(const t of ['Por 100 g','35 g','212,8 kcal','10,5 g','4,2 g','16,45 g','href="'+escAttr(peanut.link)+'"'])assert(info.innerHTML.includes(t),t);
+info.close();
+console.log('Crema de cacahuete 35 g',D.round(portion35),'· formato, foto frontal, etiqueta y valores verificados.');
 for(const r of recipes){
  const p=D.plate(r.id);
  assert(!p.x||r.options.includes(p.x));
  if(r.pie)assert.equal(p.x,0);
- assert.deepEqual(D.values({id:r.id}),r.macro);
+ const total=r.ingredients.reduce((v,[q,u,n])=>add(v,proportions(referenceFor(n),q/4)),[0,0,0,0]);
+ assertNutrients(D.values({id:r.id}),total,r.name);
+ for(const x of r.options){
+   const ref=referenceFor(shortSides[x]);
+   assert.deepEqual(ref.values,sides[x].slice(2,6));
+   assertNutrients(D.values({id:r.id,x,g:125}),add(total,proportions(ref,125)),r.name+' con '+shortSides[x]);
+ }
 }
-const st=D.state();let stats=[],bad=0;const start=Date.now();
+const st=D.state();
+const blankWeek=()=>week.map(()=>[null,null,null,null]);
+st.week=blankWeek();
+st.week[0][0]={items:[[peanut.code,35],[peanut.code,475]]};
+const peanutBasket=D.shopping([0]);
+assert.equal(peanutBasket.rows.length,1);
+assert.equal(peanutBasket.rows[0].q,510);
+assert.equal(peanutBasket.rows[0].packs,2);
+assert.equal(peanutBasket.price,2*peanut.price);
+for(const side of [1,2,3,4,6,7]){
+ const r=recipes.find(r=>r.options.includes(side)&&!r.ingredients.some(([,u,k])=>pairs[k]===pairs[shortSides[side]]));
+ st.week[0]=[null,{id:r.id,x:side,g:125,items:[]},null,null];
+ const row=D.shopping([0]).rows.find(row=>row.code===pairs[shortSides[side]]);
+ assert(row&&row.unit==='g'&&row.q===125,shortSides[side]);
+}
+st.week=blankWeek();
+let stats=[],bad=0;const start=Date.now();
 for(let j=0;j<20;j++){
  D.generate(week);
  assert(new Set(st.week.flat().filter(m=>m.id).map(m=>m.id)).size<=4);
  for(const row of st.week){
    assert(row.length===4 && row.every(m=>m&&(!m.x||recipes[m.id-1].options.includes(m.x))));
+   assert(D.sum(row).every(n=>Number.isFinite(n)&&n>0));
+   for(const m of row.filter(m=>m.id)){
+     const r=recipes[m.id-1];
+     assert(r.storeReady&&r.fat<=16&&r.protein>=30&&r.lean&&r.mode==='full'&&r.families.includes('Carne o pescado')&&!r.families.includes('Cordero'));
+   }
+   for(const m of row.filter(m=>m.template!=null))assert(D.snacks[m.template].storeReady);
    const v=D.round(D.sum(row));stats.push(v.map((x,i)=>Math.abs(x-db.goal[i])));
    if(stats.at(-1).some((n,i)=>n>[100,12,20,7][i]))bad++;
  }
@@ -37,8 +151,10 @@ console.log('20 semanas en',Date.now()-start,'ms. Desviación media',db.goal.map
 console.log(st.week.map(row=>D.round(D.sum(row))));
 const pie={...D.plate(227),lock:true};st.week[3][3]=pie;D.generate(week);
 assert.deepEqual(st.week[3][3],pie);
-db.ice=[{id:10,n:2},{id:11,n:1}];st.frozen=true;
+const unavailable=recipes.find(r=>!r.storeReady&&r.mode==='full');
+db.ice=[{id:10,n:2},{id:11,n:1},{id:unavailable.id,n:6}];st.frozen=true;
 D.generate(week);assert.equal(D.reserved().used.size,3);assert.equal(db.ice[0].n,2);
+assert(!st.week.flat().some(m=>m?.id===unavailable.id));
 assert([...D.shopping(week).batches.values()].reduce((s,n)=>s+n,0)===11);
 st.week=week.map(()=>[null,null,null,null]);
 st.week[0]=[null,{id:10,x:3,g:100,items:[[menuFoods.oats,80]]},null,null];
@@ -85,10 +201,21 @@ for(let id=0;id<446;id++){
 for(const {id,prep,kind,image} of D.snacks){
  const m=D.breakfast(id);
  assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
- assert((image??313+id)<446);
+ const imageId=image??313+id;
+ assert(Number.isInteger(imageId)&&imageId>=313&&imageId<446);
+ assert(fs.statSync('img/'+imageId+'.webp').size>10000);
+ if(snackBook[id].parts)assert.deepEqual(m.items,snackBook[id].parts);
+ assert(m.items.length>=2);
+ for(const [code,q] of m.items){
+   const p=foodIndex.get(code);
+   assert(p&&storeReady(p)&&p.front&&!p.onlyRecipe,id+' · '+code);
+   if(p.unit==='ud')assert(Number.isInteger(q),p.name);
+ }
+ assertNutrients(D.values(m),itemTotals(m.items),'Desayuno '+id);
  assert(m.items.every(([c,n])=>D.foods.has(c)&&n>0));
  assert(D.values(m).every(v=>v>=0&&Number.isFinite(v)));
 }
+assert.equal(new Set(D.snacks.map(s=>s.image??313+s.id)).size,D.snacks.length);
 let swaps=0;
 for(const slot of [0,1,2,3]){
  const day=st.week[slot];
@@ -132,3 +259,4 @@ assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
 console.log(swaps,'sustituciones probadas. 117 desayunos y meriendas, 312 platos, 446 imágenes.');
+checkEntrypoint();
