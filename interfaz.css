@@ -107,8 +107,11 @@ nav .selected:after {content:"";position:absolute;bottom:-1px;height:3px;width:1
 .layouts button[aria-pressed=true] svg {stroke-width:2.3}
 .compareControls {width:100%;gap:12px;flex-wrap:wrap}
 .compareControls:not(:has(>:not([hidden]))) {display:none}
-#sandwichBar {display:flex;gap:5px;margin:22px 0 0}
+#sandwichBar {display:flex;flex-wrap:wrap;gap:5px;margin:22px 0 0}
 #sandwichBar .chip {background:var(--soft);font-size:.9rem;font-weight:600;border-color:transparent;min-height:40px}
+/* Mantener las esquinas de la chapata y los extremos de la barra en el encuadre. */
+#sandwichBar:not([hidden]) ~ #grid:not(.listView) .picture{aspect-ratio:4/3}
+#detail .dishCover[data-loaf] .cover{height:auto;max-height:none;aspect-ratio:4/3}
 #sandwichBar .active {background:var(--tint);color:var(--red);border-color:#f7b799}
 .filterStrip {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-6px 0 19px}
 .filterStrip button {border-radius:18px;padding:7px 12px;font-size:.86rem;font-weight:590;background:var(--tint);color:var(--red);gap:6px;max-width:100%;overflow-wrap:anywhere;min-height:34px}
@@ -263,6 +266,7 @@ nav .selected:after {content:"";position:absolute;bottom:-1px;height:3px;width:1
  .layouts svg{width:20px;height:20px}
  .layouts button[aria-pressed=true]{display:none}
  #sandwichBar{margin-top:14px;display:grid;grid-template-columns:auto auto auto auto;gap:4px}
+ #sandwichBar .breadChip{grid-column:span 2}
  #sandwichBar .chip{padding:0 3px;font-size:clamp(.76rem,3.32vw,.86rem);min-width:0}
  .filterStrip{margin:0 0 14px}
  .filterStrip button{font-size:.8rem}

@@ -48,10 +48,17 @@ const Planner=(()=>{
  }
  function itemList(m,preview=false){
    const count=baseCount(m),r=m.id&&by(m.id);
+   const sandwich=snacks[tpl(m)]?.family==='bocadillo';
    const main=r?`<li class="peekBase"><details><summary>${Object.keys(m.changes||{}).length?'Receta adaptada':'Receta base'} · 1 ración</summary><ul class="pPortions">${ingredients(m)}</ul></details></li>`:'';
    return '<ul class="pPortions">'+(preview&&r?'<li>Receta base<b>1 ración</b></li>':main)+
     (m.x?portionRow(referenceFor(shortSides[m.x]),m.g,sideLabel(m.x,m.g)):'')+
-    m.items.map(([code,q],i)=>portionRow(foods.get(code),q,null,i>=count)).join('')+'</ul>';
+    m.items.map(([code,q],i)=>{
+      const food=foods.get(code);
+      // En la lista de montaje mostramos el ingrediente listo para usar.
+      // El botón conserva el código de la ficha original con el formato de venta.
+      const display=sandwich&&i<count&&code==='8480000244772'?{...food,name:'Langostino cocido y pelado'}:food;
+      return portionRow(display,q,null,i>=count);
+    }).join('')+'</ul>';
  }
  function mealStorage(r,b,frozen=false){
    if(isSandwich(r)||b&&snackType(b)==='bocadillo')return '';
@@ -80,12 +87,14 @@ const Planner=(()=>{
    if(b.kind[0]==='S'&&/^(bocadillo|sandwich|bagel|panecillo|pan integral con pavo)/.test(name))return 'bocadillo';
    return '';
  }
+ const sandwichBreads={chapata:'Chapata de cristal',integral:'Barra integral'};
  const galleryData=()=>[...snacks.filter(b=>b.basic),...snacks.filter(b=>b.family),...snacks.filter(b=>!b.basic&&!b.family)].map(b=>{
    const m=breakfast(b.id),macro=values(m),category=snackType(b);
    const ingredients=m.items.map(([c,q])=>[q,foods.get(c).unit,foods.get(c).name]);
    const group=snackFamilies[category]||'Desayunos y meriendas';
-   return {...b,category,group,ingredients,image:picture(m,0),kcal:Math.round(macro[0]),macro,
-     key:word([b.title,group,'desayunos y meriendas',b.kind[0]==='D'?'dulces':'saladas',b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...ingredients.map(a=>a[2])].join(' '))};
+   const breadType=category==='bocadillo'?({M6459:'chapata','8402001058868':'integral'})[m.items[0]?.[0]]:undefined;
+   return {...b,category,group,breadType,ingredients,image:picture(m,0),kcal:Math.round(macro[0]),macro,
+     key:word([b.title,group,breadType==='chapata'?'chapata cuadrada de cristal':breadType==='integral'?'barra integral':'','desayunos y meriendas',b.kind[0]==='D'?'dulces':'saladas',b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...ingredients.map(a=>a[2])].join(' '))};
  });
  const initialPicker=()=>({search:'',filter:'all',sort:0,top:0,extras:true});
  let browseState,proposal;
@@ -94,7 +103,7 @@ const Planner=(()=>{
    const short=!(s%2),items=short?galleryData():order;
    if(!back)browseState=initialPicker();
    const st=browseState;
-   const filters=short?[['all','Todas'],['basic','Mis básicos'],['nuevas','Nuevas'],...Object.entries(snackFamilies),['D','Dulces'],['S','Saladas'],['quick','Hasta 10 min'],['N','La víspera'],['F','100 % congelables'],['P','Por partes'],['H','Al momento']]:
+   const filters=short?[['all','Todas'],['basic','Mis básicos'],['nuevas','Nuevas'],...Object.entries(snackFamilies),...Object.entries(sandwichBreads),['D','Dulces'],['S','Saladas'],['quick','Hasta 10 min'],['N','La víspera'],['F','100 % congelables'],['P','Por partes'],['H','Al momento']]:
      [['all','Todas'],['rapidas','Rápidas · 5–15 min'],['market','Con ficha de Mercadona'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
    const inSlot=short?[0,2]:[1,3];
    const el=open(bar(short?'Desayunos y meriendas':'Comidas y cenas')+`<div class="chooseWhen"><b>${dayNames[active]}</b>${inSlot.map(i=>`<button data-ui="switchSlot" data-v="${i}" aria-pressed="${i===s}">${slots[i]}</button>`).join('')}</div>
@@ -105,16 +114,19 @@ const Planner=(()=>{
    const input=el.querySelector('input'),sort=el.querySelector('select');
    function paint(){
      if(short)for(const button of el.querySelectorAll('[data-type]')){
-       button.hidden=st.filter==='bocadillo'&&['N','F','P','H'].includes(button.dataset.type);
+       button.hidden=(st.filter==='bocadillo'||!!sandwichBreads[st.filter])&&['N','F','P','H'].includes(button.dataset.type);
      }
      const q=word(st.search).split(' ');
      const list=items.filter(r=>{
        const f=st.filter;
-       return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.category===f||r.kind.includes(f)):
+       return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.breadType===f||r.category===f||r.kind.includes(f)):
         f==='rapidas'?!!r.quick:f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
      if(st.filter==='rapidas'&&!st.sort)list.sort((a,b)=>a.time-b.time||a.id-b.id);
-     if(st.filter==='bocadillo'&&!st.sort)list.sort((a,b)=>Number(b.image>=494)-Number(a.image>=494));
+     if((st.filter==='bocadillo'||sandwichBreads[st.filter])&&!st.sort){
+       const priority=r=>r.image>=530?2:r.image>=494?1:0;
+       list.sort((a,b)=>priority(b)-priority(a));
+     }
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
      el.querySelector('.pHits').textContent=list.length?(list.length===1?'1 receta':list.length+' recetas')+' · '+(short?'Por toma':'Por ración sin extras')+' · Elige para ver el ajuste':'Prueba con otro ingrediente o filtro.';
      el.querySelector('.swapGrid').innerHTML=list.map(r=>{
@@ -127,7 +139,7 @@ const Planner=(()=>{
    sort.onchange=()=>{st.sort=+sort.value;paint()};
    el.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{
      st.filter=b.dataset.type;
-     if(snackFamilies[st.filter])st.search=input.value='';
+     if(snackFamilies[st.filter]||sandwichBreads[st.filter])st.search=input.value='';
      el.querySelectorAll('[data-type]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
      paint();
    });

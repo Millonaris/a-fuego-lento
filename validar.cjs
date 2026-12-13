@@ -341,14 +341,14 @@ for(const r of quickMains){
 // El catálogo comparte las recetas del menú, pero el generador de platos conserva su orden propio.
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
 const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack);
-const photoIds=Array.from({length:189},(_,i)=>i<105?313+i:434+(i-105));
-assert.equal(allRecipes.length,513);
-assert.equal(new Set(ids(allRecipes)).size,513);
-assert.equal(Diet.snacks.length,189);
+const photoIds=Array.from({length:201},(_,i)=>i<105?313+i:i<189?434+(i-105):530+(i-189));
+assert.equal(allRecipes.length,525);
+assert.equal(new Set(ids(allRecipes)).size,525);
+assert.equal(Diet.snacks.length,201);
 assert.deepEqual(ids(snacks),photoIds);
 assert.deepEqual(ids(engine.find({},'Desayunos y meriendas')),photoIds);
 assert.deepEqual(ids(engine.find({},'Comidas y cenas')),ids(recipes));
-assert.deepEqual(counts(snacks),{fresh:122,cold:20,parts:17,full:30});
+assert.deepEqual(counts(snacks),{fresh:134,cold:20,parts:17,full:30});
 for(const mode of ['fresh','cold','parts','full']){
  assert.deepEqual(ids(engine.find({},'Todas',mode)),ids(allRecipes.filter(r=>r.mode===mode)),mode);
 }
@@ -374,13 +374,13 @@ assert.deepEqual(ids(engine.find({protein:'25',time:'10'},'Desayunos y meriendas
 
 // Las familias nuevas amplían las categorías anteriores, incluidos los bocadillos del recetario de platos.
 const newSnacks=snacks.filter(r=>Diet.snacks[r.template].family);
-assert.equal(newSnacks.length,72);
-assert.equal(engine.libraryRecentCount,132);
+assert.equal(newSnacks.length,84);
+assert.equal(engine.libraryRecentCount,144);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
- ['Nuevas',132,ids([...recentMains,...newSnacks])],
+ ['Nuevas',144,ids([...recentMains,...newSnacks])],
  ['Rápidas',12,ids(quickMains)],
- ['Bocadillos',68,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
+ ['Bocadillos',80,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],
  ['Bizcochos',14,[347,392,...newFamilyIds('bizcocho')]]
 ];
@@ -404,6 +404,14 @@ assert.deepEqual(search('bocadillos con merluza'),[463,508]);
 const sandwiches=engine.find({},'Bocadillos');
 assert.deepEqual(counts(sandwiches),{fresh:sandwiches.length});
 assert.deepEqual(ids(sandwiches.filter(r=>!r.snack&&r.parts)),[37,38,39,40,41]);
+const newBocatas=sandwiches.filter(r=>r.id>=530);
+assert.deepEqual(ids(newBocatas),Array.from({length:12},(_,i)=>530+i));
+assert.deepEqual(ids(sandwiches.filter(r=>r.breadType==='chapata')),[446,459,494,509,530,532,534,536,538,540]);
+assert.deepEqual(ids(sandwiches.filter(r=>r.breadType==='integral')),[455,511,531,533,535,537,539,541]);
+for(const r of newBocatas){
+ assert(!r.veg&&r.storeReady&&r.time<=15&&r.fat<=15&&r.protein>=27,r.name);
+ assert.deepEqual(Diet.breakfast(r.template).items[0],r.id%2?['8402001058868',115]:['M6459',71]);
+}
 const storageText=/congel|nevera|por partes|al momento|la víspera|conservar la textura|data-addice|data-jump|class="(?:mode |chill|nextday)|undefined/i;
 for(const r of sandwiches){
  assert.doesNotMatch(engine.card(r),storageText,r.name);
@@ -412,7 +420,7 @@ for(const r of sandwiches){
  assert.match(html,/Preparación/,r.name);
  assert.doesNotMatch(html,storageText,r.name);
 }
-for(const [path,n] of [['nuevos',24],['rapidos',32],['calientes',29]]){
+for(const [path,n] of [['nuevos',12],['rapidos',37],['calientes',35],['chapata',10],['integral',8]]){
  engine.reset('bocadillos/'+path);
  assert.equal(engine.document.getElementById('grid').innerHTML.match(/<article class="card">/g).length,n,path);
 }

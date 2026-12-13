@@ -3,11 +3,13 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'9adaaba1a51f';
-const GALLERY=PREFIX+'galeria-411ce016314dbe00';
+const VERSION=PREFIX+'bc922d57e5b9';
+const GALLERY=PREFIX+'galeria-b6fead02075caaac';
 const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "agenda.js", "fichas.js", "dieta.js", "copias.js", "hogar.js", "cocina.js", "hogar.css", "dieta.css", "interfaz.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
-const images=new Set(Array.from({length:530},(_,i)=>at('img/'+i+'.webp')));
+// Estas cuatro chapatas se fotografiaron de nuevo. El resto de fotos se puede reutilizar.
+const changedPhotos=new Set([446,459,494,509].map(i=>at('img/'+i+'.webp')));
+const images=new Set(Array.from({length:542},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  await Promise.all(files.map(async path=>{
@@ -59,10 +61,9 @@ self.addEventListener('fetch',ev=>{
     const cache=await caches.open(GALLERY);
     const cached=await cache.match(href);
     if(cached)return cached;
-    // En esta edición solo se añadieron fotos. Las 518 anteriores son idénticas.
-    // Reutiliza únicamente esta pareja de galerías, incluso al guardar sin conexión.
-    if(GALLERY===PREFIX+'galeria-411ce016314dbe00'){
-      const prior=await caches.match(href,{cacheName:PREFIX+'galeria-8ad0b9a7fe983c8a'});
+    if(GALLERY===PREFIX+'galeria-b6fead02075caaac'&&!changedPhotos.has(href)){
+      const prior=await caches.match(href,{cacheName:PREFIX+'galeria-411ce016314dbe00'})
+        ||await caches.match(href,{cacheName:PREFIX+'galeria-8ad0b9a7fe983c8a'});
       if(prior){
         if(!req.headers.has('X-Guardar-Foto'))await cache.put(href,prior.clone()).catch(()=>{});
         return prior;
