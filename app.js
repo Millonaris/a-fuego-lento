@@ -5,7 +5,7 @@
  const status=el('photoStatus'),photos=el('savePhotos'),progress=el('photoProgress');
  const appMode=window.matchMedia('(display-mode: standalone)');
  const scope=new URL('./',location.href);
- const name='afuegolento-'+scope.pathname+'-galeria-264-v1';
+ const name='afuegolento-'+scope.pathname+'-galeria-78e74d442be28696';
  const all=Array.from({length:494},(_,i)=>new URL('img/'+i+'.webp',scope).href);
  let promptEvent,standalone=appMode.matches,cache,downloading=false;
  function controls(){
@@ -36,12 +36,22 @@
   const stored=new Set((await cache.keys()).map(item=>item.url));
   return all.filter(url=>!stored.has(url));
  }
+ // Mantén la copia anterior hasta completar la nueva. Nunca borres galerías
+ // más recientes que puedan estar usando otras pestañas de esta aplicación.
+ async function cleanOldPhotos(){
+   const keys=await caches.keys(),end=keys.indexOf(name);
+   if(end<=0)return;
+   const prefix='afuegolento-'+scope.pathname+'-galeria-';
+   await Promise.all(keys.slice(0,end).filter(k=>k.startsWith(prefix)).map(k=>caches.delete(k)));
+ }
  async function summary(){
    const n=(await missing()).length;
    photos.hidden=!n;
    status.textContent=n===0?'Todas las fotos están guardadas en este dispositivo.':n===all.length?'También puedes descargar las fotos con wifi.':'Hay '+(all.length-n)+' de '+all.length+' fotos guardadas en este dispositivo.';
-   photos.textContent=n===all.length?'Guardar todas las fotos · 42,4 MB':'Guardar las '+n+' fotos restantes';
+   photos.textContent=n===all.length?'Guardar todas las fotos · 27,4 MB':'Guardar las '+n+' fotos restantes';
    if(n===1)photos.textContent='Guardar la última foto';
+   if(n<all.length)status.textContent+=' Galería completa · 27,4 MB.';
+   if(!n)await cleanOldPhotos().catch(()=>{});
  }
  photos.onclick=async()=>{
    if(downloading||!cache)return;
@@ -54,7 +64,9 @@
       while(pending.length){
         const url=pending.shift();
         try{
-         const r=await fetch(url,{headers:{'X-Guardar-Foto':'1'},redirect:'error'});
+         const fresh=new URL(url);
+         fresh.searchParams.set('foto','galeria-78e74d442be28696');
+         const r=await fetch(fresh,{headers:{'X-Guardar-Foto':'1'},cache:'reload',redirect:'error'});
          if(!r.ok||!r.headers.get('content-type')?.startsWith('image/webp'))throw Error();
          await cache.put(url,r);
          progress.value++;

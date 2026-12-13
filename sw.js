@@ -3,8 +3,8 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'d98502decaae';
-const GALLERY=PREFIX+'galeria-264-v1';
+const VERSION=PREFIX+'2a7a040126f5';
+const GALLERY=PREFIX+'galeria-78e74d442be28696';
 const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "fichas.js", "dieta.js", "cocina.js", "dieta.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
 const images=new Set(Array.from({length:494},(_,i)=>at('img/'+i+'.webp')));
@@ -20,9 +20,17 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',ev=>ev.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==VERSION&&key!==GALLERY)await caches.delete(key);
+ for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==VERSION&&!key.startsWith(PREFIX+'galeria-'))await caches.delete(key);
  await self.clients.claim();
 })()));
+// Una foto antigua es solo un respaldo sin conexión. No cuenta como descarga nueva.
+async function previousPhoto(href){
+ for(const key of (await caches.keys()).reverse()){
+   if(key===GALLERY||!key.startsWith(PREFIX+'galeria-'))continue;
+   const old=await caches.match(href,{cacheName:key});
+   if(old)return old;
+ }
+}
 self.addEventListener('fetch',ev=>{
  const req=ev.request;
  if(req.method!=='GET')return;
@@ -52,13 +60,16 @@ self.addEventListener('fetch',ev=>{
     const cached=await cache.match(href);
     if(cached)return cached;
     try{
-      const res=await fetch(req);
-      if(!res.ok||res.redirected||!res.headers.get('content-type')?.startsWith('image/'))throw Error('Imagen');
+      // La URL de red cambia aunque se mantengan los identificadores de receta.
+      const fresh=new URL(href);
+      fresh.searchParams.set('foto',GALLERY.slice(PREFIX.length));
+      const res=await fetch(fresh,{cache:'reload',redirect:'error'});
+      if(!res.ok||res.redirected||!res.headers.get('content-type')?.startsWith('image/webp'))throw Error('Imagen');
       if(!req.headers.has('X-Guardar-Foto'))await cache.put(href,res.clone()).catch(()=>{});
       return res;
     }catch{
       if(req.headers.has('X-Guardar-Foto'))return Response.error();
-      return (await (await caches.open(VERSION)).match(at('olla.svg')))||Response.error();
+      return (await previousPhoto(href))||(await (await caches.open(VERSION)).match(at('olla.svg')))||Response.error();
     }
    })());
  }
