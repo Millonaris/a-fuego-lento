@@ -22,7 +22,7 @@ const ProductCard=(()=>{
    const key=n=>n.toLowerCase().replace(/hacendado|uht|\s+/g,'');
    return p.shopName&&key(p.shopName)!==key(p.name)?p.name:'';
  }
- const status=p=>p.type==='fitia'?'HSN':p.link?'Mercadona':p.type==='water'?'Ingrediente':p.type==='pending'?'Sin producto confirmado':'Sin ficha de tienda confirmada';
+ const status=p=>p.type==='fitia'?'HSN':p.link?(p.store||'Mercadona'):p.type==='water'?'Ingrediente':p.type==='pending'?'Sin producto confirmado':'Sin ficha de tienda confirmada';
  function button(p,q,thumbnail=false){
    if(!p)return '';
    const title=(photo(p)?'Ver producto y nutrientes de ':'Ver nutrientes de ')+p.name;
@@ -59,7 +59,7 @@ const ProductCard=(()=>{
        return `<tr><th scope="row">${['Energía','Proteína','Hidratos','Grasa'][i]}</th><td>${format(n)}</td><td>${format(n*q/base)}</td></tr>`;
      }).join('')}</tbody></table>
      <div class="peekNotes"><strong>${source(p)}</strong>${[note,p.note].filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('')}
-     <div class="pRefs">${link(p.link,'Ver en Mercadona')}${p.source!==p.link?link(p.source,'Fuente nutricional'):''}${link(p.photo,'Consultar etiqueta')}</div>
+     <div class="pRefs">${link(p.link,'Ver en '+esc(p.store||'Mercadona'))}${p.source!==p.link?link(p.source,'Fuente nutricional'):''}${link(p.photo,'Consultar etiqueta')}</div>
      ${photoSource?'<small>'+photoSource+'</small>':''}</div>`;
    if(!box.open)box.showModal();
    box.scrollTop=0;

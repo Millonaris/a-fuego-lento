@@ -56,7 +56,7 @@ const Planner=(()=>{
       const food=foods.get(code);
       // En la lista de montaje mostramos el ingrediente listo para usar.
       // El botón conserva el código de la ficha original con el formato de venta.
-      const display=sandwich&&i<count&&code==='8480000244772'?{...food,name:'Langostino cocido y pelado'}:food;
+      const display=sandwich&&i<count&&code==='M62228'?{...food,name:'Filete de merluza del Cabo sin piel'}:sandwich&&i<count&&code==='8480000244772'?{...food,name:'Langostino cocido y pelado'}:food;
       return portionRow(display,q,null,i>=count);
     }).join('')+'</ul>';
  }
@@ -87,14 +87,14 @@ const Planner=(()=>{
    if(b.kind[0]==='S'&&/^(bocadillo|sandwich|bagel|panecillo|pan integral con pavo)/.test(name))return 'bocadillo';
    return '';
  }
- const sandwichBreads={chapata:'Chapata de cristal',integral:'Barra integral'};
+ const sandwichBreads={chapata:'Cristal · bonÀrea',integral:'Barra integral'};
  const galleryData=()=>[...snacks.filter(b=>b.basic),...snacks.filter(b=>b.family),...snacks.filter(b=>!b.basic&&!b.family)].map(b=>{
    const m=breakfast(b.id),macro=values(m),category=snackType(b);
    const ingredients=m.items.map(([c,q])=>[q,foods.get(c).unit,foods.get(c).name]);
    const group=snackFamilies[category]||'Desayunos y meriendas';
-   const breadType=category==='bocadillo'?({M6459:'chapata','8402001058868':'integral'})[m.items[0]?.[0]]:undefined;
+   const breadType=category==='bocadillo'?({'BA-8171':'chapata','8402001058868':'integral'})[m.items[0]?.[0]]:undefined;
    return {...b,category,group,breadType,ingredients,image:picture(m,0),kcal:Math.round(macro[0]),macro,
-     key:word([b.title,group,breadType==='chapata'?'chapata cuadrada de cristal':breadType==='integral'?'barra integral':'','desayunos y meriendas',b.kind[0]==='D'?'dulces':'saladas',b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...ingredients.map(a=>a[2])].join(' '))};
+     key:word([b.title,group,breadType==='chapata'?'chapata de cristal alargada xapata barra de cristal bonarea bon area':breadType==='integral'?'barra integral':'','desayunos y meriendas',b.kind[0]==='D'?'dulces':'saladas',b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...ingredients.map(a=>a[2])].join(' '))};
  });
  const initialPicker=()=>({search:'',filter:'all',sort:0,top:0,extras:true});
  let browseState,proposal;
@@ -120,11 +120,11 @@ const Planner=(()=>{
      const list=items.filter(r=>{
        const f=st.filter;
        return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.breadType===f||r.category===f||r.kind.includes(f)):
-        f==='rapidas'?!!r.quick:f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
+        f==='rapidas'?!!r.quick:f==='market'?r.storeReady&&r.breadType!=='chapata':f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
      if(st.filter==='rapidas'&&!st.sort)list.sort((a,b)=>a.time-b.time||a.id-b.id);
      if((st.filter==='bocadillo'||sandwichBreads[st.filter])&&!st.sort){
-       const priority=r=>r.image>=530?2:r.image>=494?1:0;
+       const priority=r=>r.image>=542?3:r.image>=530?2:r.image>=494?1:0;
        list.sort((a,b)=>priority(b)-priority(a));
      }
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
@@ -258,11 +258,11 @@ const Planner=(()=>{
     <div class="pCards">${current().map((m,s)=>mealCard(m,s,used)).join('')}</div>
     <button class="snackShelf" data-ui="gallery"><span class="shelfPics"><img src="img/${470}.webp" alt=""><img src="img/${446}.webp" alt=""><img src="img/${488}.webp" alt=""></span><span><b>Desayunos y meriendas</b><small>${snacks.length} recetas · Tostadas francesas, bocadillos y bizcochos</small></span>${ico('next')}</button>
     <div class="pControls pBottom">${btn('use','Pasar a Mi día','check','','btn dark')}<a class="btn" href="#cesta">${ico('basket')} Compra del menú</a>${filled?btn('clear','Vaciar día','','','pText'):''}</div>
-    <p class="pNote">Es una semana tipo. Los básicos usan un cacito de 30 g cuando llevan Evowhey. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. El menú automático usa referencias de Mercadona y tu Evowhey de HSN. Algunas cifras son estimaciones o datos colaborativos. Las comidas fijadas se respetan. El menú y el registro de Mi día se guardan por separado en este navegador. La energía declarada puede diferir del cálculo por macros. Las imágenes de los platos son ilustraciones generadas con IA. Las fotos de productos se cargan al abrir su ficha y requieren conexión. Las cantidades corresponden a la lista, y el tiempo indicado no incluye el reposo ni la congelación.</p>`;
+    <p class="pNote">Es una semana tipo. Los básicos usan un cacito de 30 g cuando llevan Evowhey. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. El menú automático usa productos de Mercadona, el pan de cristal de bonÀrea y tu Evowhey de HSN. Algunas cifras son estimaciones o datos colaborativos. Las comidas fijadas se respetan. El menú y el registro de Mi día se guardan por separado en este navegador. La energía declarada puede diferir del cálculo por macros. Las imágenes de los platos son ilustraciones generadas con IA. Las fotos de productos se cargan al abrir su ficha y requieren conexión. Las cantidades corresponden a la lista, y el tiempo indicado no incluye el reposo ni la congelación.</p>`;
    $('#pSimple').onchange=e=>{st.simple=e.target.checked;save();notify(st.simple?'Básicos al generar el menú':'Toda la variedad al generar')};
    $('#pIce').onchange=e=>{st.frozen=e.target.checked;save();menu()};
  }
- const credits=()=>`<p class="pNote">Datos de <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts y sus colaboradores</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Las fichas incluyen la fuente disponible. El surtido y la composición pueden cambiar. Comprueba el envase. Precios orientativos de Mercadona del 13/12/2026, sin código postal.</p>`;
+ const credits=()=>`<p class="pNote">Datos de <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts y sus colaboradores</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Las fichas incluyen la fuente disponible. El surtido y la composición pueden cambiar. Comprueba el envase. Precios orientativos de Mercadona y bonÀrea del 13/12/2026, sin código postal.</p>`;
  const sections={
    'Panadería':p=>!!p.bakery,
    'Congelados':p=>p.frozen,
@@ -276,26 +276,26 @@ const Planner=(()=>{
  };
  const priority=p=>p.code==='8480000137784'?0:p.code==='8402001042041'?1:p.code==='8402001017223'?2:p.bakery||p.cat==='Patatas y boniato'||p.cat==='Verduras'?3:4;
  const productAliases=p=>[p.code===steviaCode?'stevia edulcorante granulado eritritol en polvo':'',p.bakery?'panadería horno pan':'', p.frozen?'congelados congeladas':'',
-   p.code==='8480000137784'?'kebav kebap kebab':'',p.bakery==='rolls'?'minipanecillos panecillos':'',
+   p.code==='8480000137784'?'kebav kebap kebab':'',p.code==='BA-8171'?'barra chapata xapata bon area':p.bakery==='rolls'?'minipanecillos panecillos':'',
    p.code==='8402001042041'?'boniato frito tiras':'',p.code==='8402001017223'?'airfryer air fryer':''].join(' ');
  const catalogControls=()=>`<div class="pFilters"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar producto o código de barras" placeholder="Producto o código de barras" value="${escape(phrase)}"></label><label class="pSelect"><select aria-label="Categoría de producto"><option value="">Todas las categorías</option>${cats.map(c=>`<option ${filterCat===c?'selected':''}>${escape(c)}</option>`).join('')}</select>${ico('down')}</label>
  <label class="pSelect"><select aria-label="Ordenar productos">${['Recomendados','Más proteína','Más hidratos','Menos hidratos','Menos grasa','Menos calorías','Nombre A-Z'].map((t,i)=>`<option value="${i}" ${+orderBy===i?'selected':''}>${t}</option>`).join('')}</select>${ico('down')}</label></div>
  <div class="quickTypes shopSections">${Object.keys(sections).map(title=>`<button type="button" data-section="${title}" aria-pressed="${filterCat===title}">${title==='Congelados'?ico('ice'):title==='Panadería'?ico('bake'):''}${title}</button>`).join('')}</div>
- <label class="pCheck unconfirmed"><input type="checkbox" data-expand-market>Incluir referencias sin ficha de Mercadona</label><div class="pHits" aria-live="polite"></div><div class="pResults"></div>`;
+ <label class="pCheck unconfirmed"><input type="checkbox" data-expand-market>Incluir referencias sin tienda confirmada</label><div class="pHits" aria-live="polite"></div><div class="pResults"></div>`;
  function catalog(root,onChoose){
    const [q,c,o]=root.querySelectorAll('.pFilters input,.pFilters select');
    const more=root.querySelector('[data-expand-market]');
    more.onchange=()=>{limit=36;redraw()};
    function redraw(){
      const parts=word(phrase).split(' ').map(t=>t.length>4?t.replace(/s$/,''):t);
-     const list=products.filter(p=>(more.checked||storeReady(p))&&(!filterCat||(sections[filterCat]?sections[filterCat](p):p.cat===filterCat))&&parts.every(v=>norm(p.name+' '+p.cat+' '+p.code+' '+(p.shopName||'')+' '+(p.type==='fitia'?'proteina en polvo whey':p.link?'Mercadona':'')+' '+(p.name.includes('Nuez')?'nueces':'')+' '+productAliases(p)).includes(v))&&(!onChoose.unit||p.unit===onChoose.unit));
+     const list=products.filter(p=>(more.checked||storeReady(p))&&(!filterCat||(sections[filterCat]?sections[filterCat](p):p.cat===filterCat))&&parts.every(v=>norm(p.name+' '+p.cat+' '+p.code+' '+(p.shopName||'')+' '+(p.type==='fitia'?'proteina en polvo whey':p.link?(p.store||'Mercadona'):'')+' '+(p.name.includes('Nuez')?'nueces':'')+' '+productAliases(p)).includes(v))&&(!onChoose.unit||p.unit===onChoose.unit));
      if(!+orderBy&&(filterCat==='Congelados'||filterCat==='Pan y tortillas'))list.sort((a,b)=>priority(a)-priority(b));
      const sort=[null,[1,-1],[2,-1],[2,1],[3,1],[0,1]][+orderBy];
      if(sort)list.sort((a,b)=>sort[1]*(a.values[sort[0]]-b.values[sort[0]]));
      if(+orderBy===6)list.sort((a,b)=>a.name.localeCompare(b.name,'es'));
      root.querySelector('.pHits').textContent=list.length?(list.length===1?'1 producto':list.length+' productos')+' · por 100 g, 100 ml o unidad':'Sin coincidencias. Prueba otro término o categoría.';
      const res=root.querySelector('.pResults');
-     res.innerHTML=list.slice(0,limit).map(p=>`<button class="pFood" data-code="${p.code}"><div>${(p.bakery||p.frozen||sections['Mis lácteos'](p))&&p.front?`<img loading="lazy" decoding="async" class="catalogPhoto" src="${escape(p.front)}" alt="" referrerpolicy="no-referrer">`:''}<span class="pMeta">${escape(p.cat)} · ${p.link?'Mercadona':p.type==='fitia'?'HSN':'Tienda sin confirmar'} · ${mrk(p)}</span><strong>${escape(p.name)}</strong><small>${p.size?fmt(p.size)+' '+p.unit:'Formato sin confirmar'}${p.price?' · '+euro(p.price):''}</small></div>${macros(p.values)}<span class="pOpen">${ico('plus')}</span></button>`).join('')+(limit<list.length?'<button class="btn" data-more>Mostrar más</button>':'');
+     res.innerHTML=list.slice(0,limit).map(p=>`<button class="pFood" data-code="${p.code}"><div>${(p.bakery||p.frozen||sections['Mis lácteos'](p))&&p.front?`<img loading="lazy" decoding="async" class="catalogPhoto" src="${escape(p.front)}" alt="" referrerpolicy="no-referrer">`:''}<span class="pMeta">${escape(p.cat)} · ${p.link?(p.store||'Mercadona'):p.type==='fitia'?'HSN':'Tienda sin confirmar'} · ${mrk(p)}</span><strong>${escape(p.name)}</strong><small>${p.size?fmt(p.size)+' '+p.unit:'Formato sin confirmar'}${p.price?' · '+euro(p.price):''}</small></div>${macros(p.values)}<span class="pOpen">${ico('plus')}</span></button>`).join('')+(limit<list.length?'<button class="btn" data-more>Mostrar más</button>':'');
      res.onclick=e=>{
        const b=e.target.closest('button');
        if(b?.dataset.code)onChoose(foods.get(b.dataset.code));
@@ -310,7 +310,7 @@ const Planner=(()=>{
    redraw();
  }
  function shop(){
-   personal.innerHTML=heading('Productos')+`<p class="pLead">El catálogo muestra los productos con ficha de Mercadona y tu Evowhey de HSN. Abre un producto para ver su envase y calcular tu ración.</p><div class="pCategories">${categoryImages.map((cat,i)=>`<button data-cat="${i}" aria-pressed="${filterCat===cat}"><img loading="lazy" src="img/${418+i}.webp" alt="">${cat}</button>`).join('')}</div>${catalogControls()}${credits()}`;
+   personal.innerHTML=heading('Productos')+`<p class="pLead">El catálogo muestra los productos de Mercadona, el pan de cristal de bonÀrea y tu Evowhey de HSN. Abre un producto para ver su envase y calcular tu ración.</p><div class="pCategories">${categoryImages.map((cat,i)=>`<button data-cat="${i}" aria-pressed="${filterCat===cat}"><img loading="lazy" src="img/${418+i}.webp" alt="">${cat}</button>`).join('')}</div>${catalogControls()}${credits()}`;
    catalog(personal,p=>portionBox(p));
  }
  const ref=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
@@ -318,7 +318,7 @@ const Planner=(()=>{
    return `<div class="pNote"><strong>${mrk(p)}</strong> · ${p.unit==='ud'?'por unidad':'por 100 '+p.unit}${/^\d{13}$/.test(p.code)?' · '+p.code:''}
    ${p.note?'<p>'+escape(p.note)+'</p>':''}${p.type==='base'?'<p>Macros orientativos del alimento. El peso comestible puede ser menor que el peso de compra.</p>':''}
    ${p.type==='off'?'<p>Datos colaborativos. Revisa la variedad y la base de peso en el envase antes de usarlos.</p>':''}
-   <div class="pRefs">${p.link!==p.source?ref(p.source,'Ver fuente'):''}${ref(p.photo,'Ver etiqueta')}${ref(p.link,'Ver en Mercadona')}${p.frontCredit?ref(p.frontCredit,'Fuente de la foto')+(p.type==='off'?ref('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'):''):''}</div></div>`;
+   <div class="pRefs">${p.link!==p.source?ref(p.source,'Ver fuente'):''}${ref(p.photo,'Ver etiqueta')}${ref(p.link,'Ver en '+escape(p.store||'Mercadona'))}${p.frontCredit?ref(p.frontCredit,'Fuente de la foto')+(p.type==='off'?ref('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'):''):''}</div></div>`;
  }
  // Usa los mismos tamaños de ración en Productos, el menú y las sustituciones.
  function portions(p){
@@ -530,7 +530,7 @@ const Planner=(()=>{
      ${r.ingredients.map(([q,u,k],i)=>{
        const code=draft.changes?.[i],match=referenceFor(k);
        return `<div class="pIng">${ProductCard.button(foods.get(code)||match,q/4)}<div>${escape(k)} · ${qty(q/4,u)}
-       ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>${match.link?'Mercadona':mrk(match)} · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
+       ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>${match.link?(match.store||'Mercadona'):mrk(match)} · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
      }).join('')}</details></div>`:''}
    ${draft.items.map(([code,n],i)=>{const p=foods.get(code),pieces=Bread.label(p,n);return `<div class="pIng">${ProductCard.button(p,n)}<div><strong>${escape(p.name)}</strong><small>${pieces?pieces+' · ':''}${qtyText(n,p)} · ${Math.round(p.values[0]*n/(p.unit==='ud'?1:100))} kcal</small><div class="pInline">${btn('quantity','Cantidad y ficha','',i,'pText')}${btn('swap','Sustituir','',i,'pText')}</div></div>${xBtn('removeItem','Quitar '+p.name,i)}</div>`}).join('')}
    <div class="pControls">${btn('addItem','Añadir producto','plus')}${which%2&&!isSandwich(r)?btn('addItem','Añadir congelado','ice','Congelados'):''}</div>

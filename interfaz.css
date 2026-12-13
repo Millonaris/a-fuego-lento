@@ -112,6 +112,7 @@ nav .selected:after {content:"";position:absolute;bottom:-1px;height:3px;width:1
 /* Mantener las esquinas de la chapata y los extremos de la barra en el encuadre. */
 #sandwichBar:not([hidden]) ~ #grid:not(.listView) .picture{aspect-ratio:4/3}
 #detail .dishCover[data-loaf] .cover{height:auto;max-height:none;aspect-ratio:4/3}
+#sandwichBar:not([hidden]) ~ #grid:not(.listView) .picture[data-cristal],#grid:not(.listView) .picture[data-cristal],#detail .dishCover[data-loaf="chapata"] .cover{aspect-ratio:3/2}
 #sandwichBar .active {background:var(--tint);color:var(--red);border-color:#f7b799}
 .filterStrip {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-6px 0 19px}
 .filterStrip button {border-radius:18px;padding:7px 12px;font-size:.86rem;font-weight:590;background:var(--tint);color:var(--red);gap:6px;max-width:100%;overflow-wrap:anywhere;min-height:34px}

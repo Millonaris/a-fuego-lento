@@ -357,7 +357,7 @@ const collections=[
 const collectionPaths=Object.fromEntries(collections.slice(1).map(([name,,path])=>[name,path]));
 let showNew=false,sandwichView='';
 const sandwichFilters={
- nuevos:r=>r.id>=530&&r.id<=541,
+ nuevos:r=>r.id>=542,
  chapata:r=>r.breadType==='chapata',
  integral:r=>r.breadType==='integral',
  rapidos:r=>r.time<=5,
@@ -519,10 +519,10 @@ function storageNote(r,detail=false){
 }
 function card(r){
  const context=r.quick?r.quick:r.world?r.origin:r.pie?'Pastel de carne':r.snack?(r.basic?'Básico':r.group):r.group;
- const tag=isSandwich(r)?(r.families.find(f=>!['Carne o pescado','Pescado'].includes(f))||'Bocadillo'):context;
+ const tag=r.breadType==='chapata'?'Cristal · bonÀrea':isSandwich(r)?(r.families.find(f=>!['Carne o pescado','Pescado'].includes(f))||'Bocadillo'):context;
  const label=r.sideX?pairingNote(r):'';
  const cost=sort.value==='price'||criteria.affordable?Agenda.price(r):null;
- return `<article class="card"><a href="#receta-${r.id}"><div class="picture">
+ return `<article class="card"><a href="#receta-${r.id}"><div class="picture"${r.breadType==='chapata'?' data-cristal':''}>
   <img src="img/${r.id}.webp" loading="lazy" decoding="async" alt="">
   <span class="time">${ico('clock')}${r.time} min</span></div>
   <div class="cardBody">
@@ -540,10 +540,10 @@ function card(r){
 }
 // Índices de ingredientes. Un caldo por sí solo no hace que un plato sea de pollo.
 const proteinFamilies={
- 'Carne o pescado':s=>/\b(pollo|pavo|ternera|vacuno|jamon|cordero|cerdo|merluza|abadejo|pescadilla|salmon|atun|bonito|bacalao|sardinillas|anchoa|caballa|langostinos?)\b/.test(s),
+ 'Carne o pescado':s=>/\b(pollo|pavo|ternera|vacuno|jamon|cordero|cerdo|merluza|abadejo|pescadilla|salmon|atun|bonito|bacalao|melva|sardinillas|anchoa|caballa|langostinos?)\b/.test(s),
  'Pollo':s=>/\bpollo\b/.test(s),'Pavo':s=>/\bpavo\b/.test(s),'Ternera':s=>/\b(ternera|vacuno)\b/.test(s),
  'Cerdo':s=>/\bcerdo\b/.test(s),'Cordero':s=>/\bcordero\b/.test(s),
- 'Pescado':s=>/\b(merluza|abadejo|pescadilla|salmon|atun|bacalao|bonito|sardinillas|anchoa|caballa)\b/.test(s),
+ 'Pescado':s=>/\b(merluza|abadejo|pescadilla|salmon|atun|bacalao|bonito|melva|sardinillas|anchoa|caballa)\b/.test(s),
  'Merluza':s=>/\bmerluza\b/.test(s),'Abadejo':s=>/\babadejo\b/.test(s),
  'Marisco':s=>/\blangostinos?\b/.test(s),
  'Pescadilla':s=>/\bpescadilla\b/.test(s),'Bacalao':s=>/\bbacalao\b/.test(s),'Atún':s=>/\batun\b/.test(s),
@@ -561,7 +561,7 @@ function enrich(r){
  const core=names.filter(s=>!s.startsWith('caldo')).join(' ');
  r.products=names.join(' ');
  r.families=Object.keys(proteinFamilies).filter(name=>proteinFamilies[name](core));
- r.veg=!/\b(pollo|pavo|ternera|vacuno|jamon|sardinillas|cordero|cerdo|atun|salmon|bonito|bacalao|merluza|abadejo|pescadilla|langostinos?|caballa|anchoa|pescado|kimchi)\b/.test(r.products);
+ r.veg=!/\b(pollo|pavo|ternera|vacuno|jamon|melva|sardinillas|cordero|cerdo|atun|salmon|bonito|bacalao|merluza|abadejo|pescadilla|langostinos?|caballa|anchoa|pescado|kimchi)\b/.test(r.products);
  r.lean=!names.some(s=>s.startsWith('aceite '));
  r.noHot=!/\b(chile|aji|cayena|gochugaru|doubanjiang|berbere|chipotle|kimchi|jalapeno|guindilla)\b|curry (rojo|verde|massaman)/.test(r.products);
  r.oven=/\b(horno|hornea\w*|gratina\w*)/.test(norm(r.steps.join(' ')).replaceAll('papel de horno',''));
@@ -584,7 +584,7 @@ const snackCards=Planner.galleryData().map(b=>{
 });
 const snackByPhoto=new Map(snackCards.map(r=>[r.id,r]));
 // Alternar platos y tomas ligeras sin modificar el orden usado por el planificador.
-const featuredSnacks=[470,530,482,531,494,495,496,497,434,435,436];
+const featuredSnacks=[470,542,482,544,543,550,531,530,494,495,496,497,434,435,436];
 const snackOrder=[...featuredSnacks.map(id=>snackByPhoto.get(id)),...snackCards.filter(r=>!featuredSnacks.includes(r.id))];
 const libraryOrder=snackOrder.flatMap((r,i)=>[...order.slice(2*i,2*i+2),r]).concat(order.slice(2*snackOrder.length));
 const libraryRecentCount=libraryOrder.filter(r=>r.recent).length;
@@ -653,7 +653,7 @@ function satisfies(r,f,b){
   if(f.carbs==='20-40'?(c<20||c>40):f.carbs.endsWith('+')?c<parseInt(f.carbs,10):c>+f.carbs)return false;
  }
  if(f.fav&&!isFav(r.id)||f.ice&&(isSandwich(r)||!db.ice.some(x=>x.n>0&&x.id===r.id)))return false;
- return (!f.market||r.storeReady)&&(!f.lean||r.lean)&&(!f.veg||r.veg)&&(!f.noHot||r.noHot);
+ return (!f.market||r.storeReady&&r.breadType!=='chapata')&&(!f.lean||r.lean)&&(!f.veg||r.veg)&&(!f.noHot||r.noHot);
 }
 function matching(f){
  const b=balanceLeft();
@@ -1060,7 +1060,7 @@ function ing(){
 }
 function recipeCover(r){
  return `<div class="bar"><button class="round" data-back aria-label="Cerrar receta">${ico('close')}</button>${fav(r)}</div>
-   <button type="button" class="dishCover" ${r.breadType?'data-loaf':''} data-ui="openPhoto" aria-label="Ampliar foto de ${r.name}" aria-haspopup="dialog" aria-controls="recipePhoto">
+   <button type="button" class="dishCover" ${r.breadType?'data-loaf="'+r.breadType+'"':''} data-ui="openPhoto" aria-label="Ampliar foto de ${r.name}" aria-haspopup="dialog" aria-controls="recipePhoto">
     <img class="cover" src="img/${r.id}.webp" alt="${r.name}"><span>${ico('search')}</span>
    </button>`;
 }
