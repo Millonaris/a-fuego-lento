@@ -42,7 +42,7 @@ function loadKitchen(saved={}){
  return {ProductCard,document,recipes,order,porPartes,featuredMeals,recentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
   preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,
-  equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,
+  equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,Bread,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
     filter=category;kind.value=mode;query.value=q;
@@ -63,7 +63,7 @@ if(require.main!==module)return;
 const engine=loadKitchen({fav:[257,233,266,289],ice:[{id:257,n:2},{id:233,n:0},{id:289,n:2},{id:266,n:0}]});
 const {recipes,order,porPartes,featuredMeals,recentCount,winterCount,preferred,sides,shortSides,portion,foodIndex,
  referenceFor,ingredientEstimates,shoppingPairs,storeReady,nutrientBase,equivalentSide,
- servingSide,sideTypes,sidePresets,sideSelect,sideHint,sideGroups}=engine;
+ servingSide,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Bread}=engine;
 assert(!/Organiza tu tanda|splitBatch|splitgrid|del reparto|storageBox/.test(js));
 const counts=rs=>rs.reduce((o,r)=>{o[r.mode]=(o[r.mode]||0)+1;return o},{});
 const guisos=recipes.filter(r=>r.stew),nuevos=recipes.filter(r=>r.isNew);
@@ -204,6 +204,42 @@ for(const [side,q] of [[26,82.5],[30,62.5],[11,57.5],[32,62.5]]){
  assert(sidePresets[side].some(([,g])=>g===q),shortSides[side]);
  assert.equal(equivalentSide(side,q,side),q);
 }
+// Contrasta el redondeo con todos los pesos admisibles del producto, incluidas
+// las fracciones de barra. Una cantidad escrita a mano conserva sus gramos.
+const breadWeights=x=>Bread.weights(sideProduct(x));
+for(const side of breads){
+ const product=sideProduct(side),weights=breadWeights(side);
+ assert(Array.isArray(weights),product.name);
+ if(side!==20||product.unitWeight)assert(weights.length,product.name);
+ assert(weights.every((q,i)=>Number.isFinite(q)&&q>0&&q<=500&&(!i||q>weights[i-1])),product.name);
+ if(weights.length)assert(weights.some(g=>g<=150),product.name);
+ for(const g of weights){
+   assert.equal(Bread.nearest(product,g),g,product.name);
+   assert(Bread.label(product,g).trim(),product.name+' · '+g);
+ }
+ for(const q of [1,37,62.5,90,105,120,164,300,499,500]){
+   const g=Bread.nearest(product,q);
+   assert.equal(servingSide(side,q,side),q,product.name);
+   if(!weights.includes(q))assert.equal(Bread.label(product,q),'',product.name);
+   if(!weights.length){assert.equal(g,q,product.name);continue}
+   assert(weights.includes(g),product.name);
+   assert.equal(Math.abs(g-q),Math.min(...weights.map(n=>Math.abs(n-q))),product.name);
+ }
+}
+const roll=sideProduct(12);
+assert.equal(roll.code,'8402001058561');
+assert.equal(roll.unitWeight,45);assert.equal(roll.pieces,11);
+assert.deepEqual(Bread.weights(roll),Array.from({length:11},(_,i)=>45*(i+1)));
+for(const [g,label] of [[45,'1 panecillo'],[90,'2 panecillos'],[135,'3 panecillos']]){
+ assert.equal(Bread.label(roll,g),label);
+ assert(sidePresets[12].some(([,n])=>n===g),label);
+}
+assert.equal(Bread.nearest(roll,105),90);assert.equal(Bread.nearest(roll,120),135);
+assert.equal(Bread.label(roll,105),'');assert.equal(servingSide(12,105,12),105);
+const noBread=sideProduct(8);
+assert.deepEqual(Bread.weights(noBread),[]);
+assert.equal(Bread.nearest(noBread,105),105);
+assert.equal(Bread.label(noBread,105),'');
 for(const i of extras){
  const k=shortSides[i],p=referenceFor(k);
  assert.equal(p,foodIndex.get(shoppingPairs[k]),k);
@@ -238,7 +274,8 @@ assert.equal(equivalentSide(9,280,8),100);
 assert.equal(servingSide(2,334,10),250);
 assert.equal(servingSide(2,235,2),235);
 for(const side of extras){
- assert.equal(servingSide(0,0,side),sides[side][1]);
+ const g=sides[side][1];
+ assert.equal(servingSide(0,0,side),breads.includes(side)?Bread.nearest(sideProduct(side),g):g);
  if(ricePacks[side])assert.deepEqual(sidePresets[side].map(([,q])=>q),ricePacks[side]);
 }
 // Las verduras conservan su porción entre sí. Para los demás cambios se
@@ -251,6 +288,8 @@ for(const from of extras)for(const to of extras){
    if(packs&&from!==to){
      assert(packs.includes(serving),tag);
      assert.equal(Math.abs(serving-g),Math.min(...packs.map(w=>Math.abs(w-g))),tag);
+   }else if(breads.includes(to)&&from!==to){
+     assert.equal(serving,Bread.nearest(sideProduct(to),g),tag);
    }else assert.equal(serving,g,tag);
    if(from===to){assert.equal(g,grams,tag);continue}
    if(veg.includes(to)){assert.equal(g,veg.includes(from)?grams:200,tag);continue}
@@ -277,7 +316,9 @@ for(const i of extras){
  const r=recipes.find(r=>r.options.includes(i));
  const {x,g}=engine.fit(r,i);
  assert.equal(x,i);
- assert.equal(g,i===8?90:i===2?334:veg.includes(i)?300:rice.includes(i)||tubers.includes(i)?250:i===4?350:i===3?110:100,shortSides[i]);
+ const breadMax=breads.includes(i)?breadWeights(i).filter(q=>q<=150).at(-1):undefined;
+ const cap=i===8?90:i===2?334:veg.includes(i)?300:rice.includes(i)||tubers.includes(i)?250:i===4?350:i===3?110:100;
+ assert.equal(g,breadMax??cap,shortSides[i]);
  assert.deepEqual(engine.fit(recipes[226],i),{x:0,g:0});
 }
 engine.db.goal=originalGoal;
@@ -428,7 +469,7 @@ chooser.value='2';chooser.onchange();
 amount.value='235';amount.onchange();
 chooser.value='8';chooser.onchange();
 assert.equal(+amount.value,85);
-for(const side of [17,9,10,6,2]){
+for(const side of [17,9,10,6,12,2]){
  chooser.value=String(side);chooser.onchange();
  assert.equal(+amount.value,servingSide(2,235,side));
 }
@@ -446,7 +487,7 @@ gramsField.validity={valid:true};gramsField.value='235';gramsField.oninput({targ
 changeSide(8);
 assert.equal(+gramsField.value,85);
 assert(input('servingCaption').textContent.includes('85 g'));
-for(const side of [17,9,10,6,2]){
+for(const side of [17,9,10,6,12,2]){
  changeSide(side);
  assert.equal(+gramsField.value,servingSide(2,235,side));
 }

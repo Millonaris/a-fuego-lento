@@ -41,6 +41,7 @@ const ProductCard=(()=>{
    const fmtPack=p.size&&p.type!=='mix'&&!p.onlyRecipe?fmt(p.size)+' '+p.unit:'';
    const ean=/^\d{8,14}$/.test(p.code)?'Código '+p.code:'';
    const detail=[fmtPack,ean].filter(Boolean).join(' · ');
+   const bread=Bread.label(p,q);
    const note={
     pending:'No se ha identificado este producto en la tienda. Se usa una estimación del recetario.',
     off:'Datos colaborativos. Comprueba el código y la variedad del envase.',
@@ -52,7 +53,7 @@ const ProductCard=(()=>{
    const photoSource=p.frontCredit?(p.type==='fitia'?link(p.frontCredit,'Foto de referencia · Idealo'):link(p.frontCredit,'Foto · Open Food Facts')+' · '+link('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0')):'';
    box.innerHTML=`<div class="pTop"><span class="label">${status(p)}</span><button type="button" class="round" data-close-peek aria-label="Cerrar ficha" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
      <div class="peekHero">${front(p)}<div><h2 id="peekTitle">${esc(name)}</h2>${variant(p)?'<p>'+esc(variant(p))+'</p>':''}${detail?'<small>'+esc(detail)+'</small>':''}</div></div>
-     <table class="peekTable"><caption>Información nutricional</caption><thead><tr><th scope="col">Nutriente</th><th scope="col">Por ${base} ${esc(p.unit)}</th><th scope="col">${fmt(q,3)} ${esc(p.unit)}<small>Tu cantidad</small></th></tr></thead>
+     <table class="peekTable"><caption>Información nutricional</caption><thead><tr><th scope="col">Nutriente</th><th scope="col">Por ${base} ${esc(p.unit)}</th><th scope="col">${fmt(q,3)} ${esc(p.unit)}<small>${bread||'Tu cantidad'}</small></th></tr></thead>
      <tbody>${p.values.map((n,i)=>{
        const unit=i?' g':' kcal',format=v=>fmt(v,i?2:1)+unit;
        return `<tr><th scope="row">${['Energía','Proteína','Hidratos','Grasa'][i]}</th><td>${format(n)}</td><td>${format(n*q/base)}</td></tr>`;

@@ -106,12 +106,12 @@ const sideRows=[
  [1,"rice","Arroz integral en vasito","arroz integral en vasito",125,"Pésalo ya cocido. Cada vasito contiene 125 g. Lleva aceite de girasol y sal.",[["1 vasito",125],["2 vasitos",250]]],
  [22,"bread","Chapata de cristal","chapata de cristal",71,"Cada chapata pesa unos 71 g. Ajusta el peso si tu pieza es distinta.",[["1 chapata",71],["2 chapatas",142]]],
  [23,"bread","Pan de cristal redondo","pan de cristal redondo",60,"Cada pan pesa unos 60 g. Ajusta el peso si tu pieza es distinta.",[["1 pan",60],["2 panes",120]]],
- [12,"bread","Panecillo 100 % integral","panecillo integral",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90]]],
+ [12,"bread","Panecillo 100 % integral","panecillo integral",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90],["3 panecillos",135]]],
  [24,"bread","Panecillo 50 % integral con semillas","panecillo 50 % integral con semillas",80,"Cada panecillo pesa unos 80 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",80],["2 panecillos",160]]],
  [25,"bread","Panecillo 30 % integral","panecillo 30 % integral",70,"Cada panecillo pesa unos 70 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",70],["2 panecillos",140]]],
  [26,"bread","Pan fino 100 % integral","pan fino 100 % integral",82.5,"Cada pan pesa unos 82,5 g. Ajusta el peso si tu pieza es distinta.",[["1 pan",82.5],["2 panes",165.0]]],
- [27,"bread","Panecillo blanco","panecillo blanco",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90]]],
- [28,"bread","Pan blanco de bocadillo","pan blanco de bocadillo",130,"Cada pan pesa unos 130 g. Ajusta el peso si tu pieza es distinta.",[["½ pan",65.0],["1 pan",130]]],
+ [27,"bread","Panecillo blanco","panecillo blanco",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90],["3 panecillos",135]]],
+ [28,"bread","Pan blanco de bocadillo","pan blanco de bocadillo",130,"Cada pan pesa unos 130 g. Ajusta el peso si tu pieza es distinta.",[["1 pan",130],["2 panes",260]]],
  [29,"bread","Panecillo blanco sin sal añadida","panecillo blanco sin sal añadida",85,"Cada panecillo pesa unos 85 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",85],["2 panecillos",170]]],
  [30,"bread","Barra de pan blanco","barra de pan blanco",62.5,"La barra pesa unos 250 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",62.5],["½ barra",125.0],["1 barra",250]]],
  [11,"bread","Barra de pan 100 % integral","barra de pan 100 % integral",57.5,"La barra pesa unos 230 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",57.5],["½ barra",115.0],["1 barra",230]]],
@@ -137,7 +137,7 @@ const sideRows=[
  [50,"veg","Migas de coliflor","migas de coliflor",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
  [51,"veg","Pisto de verduras congelado","pisto de verduras congelado",200,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
  [52,"veg","Espinacas congeladas en porciones","espinacas congeladas en porciones",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
- [6,"bread","Pan de molde 100 % integral","pan de molde 100 % integral",58,"Una rebanada pesa unos 29 g.",[["1 rebanada",29],["2 rebanadas",58]]],
+ [6,"bread","Pan de molde 100 % integral","pan de molde 100 % integral",58,"Una rebanada pesa unos 29 g.",[["1 rebanada",29],["2 rebanadas",58],["4 rebanadas",116]]],
  [13,"bread","Pan de molde blanco","pan de molde blanco",57,"Una rebanada pesa unos 28,7 g.",[["1 rebanada",29],["2 rebanadas",57]]],
  [14,"bread","Pan bagel de trigo","pan bagel de trigo",75,"Un bagel pesa 75 g.",[["1 bagel",75]]],
  [15,"bread","Pan de hamburguesa maxi","pan de hamburguesa maxi",75,"Cada panecillo pesa 75 g.",[["1 pan",75]]],
@@ -203,9 +203,11 @@ function wholeRice(x,g){
  if(!unit||g<=0)return g;
  return g>1.5*unit?2*unit:unit;
 }
+const sideBread=x=>sideTypes[x]==='bread'?referenceFor(shortSides[x]):null;
 function servingSide(from,g,to){
  const grams=equivalentSide(from,g,to);
- return from===to?grams:wholeRice(to,grams);
+ if(from===to)return grams;
+ return sideBread(to)?Bread.nearest(sideBread(to),grams):wholeRice(to,grams);
 }
 function sideHint(x,g){
  if(!x)return '';
@@ -958,6 +960,8 @@ function fit(r=cur,x=garnish||preferred[r.id]||6){
  if(!r.options.length||!r.options.includes(x)||!sides[x])return {x:0,g:0};
  if(r===cur&&!garnish&&(r.beans||[80,97,99,105,170,182,206,208,209,271,309].includes(r.id))&&![26,149].includes(r.id))return {x:0,g:0};
  const missing=Math.max(0,db.goal[2]/db.meals-r.macro[2]);
+ const options=Bread.automatic(sideBread(x));
+ if(options.length)return {x,g:missing?Bread.closest(options,missing*100/sides[x][4]):0};
  const cap=ricePack(x)*2||({veg:300,tubers:250,bread:100,rice:x===8?90:250}[sideTypes[x]]??(x===4?350:x===3?110:100));
  return {x,g:wholeRice(x,Math.min(cap,Math.round(missing*20/sides[x][4])*5))};
 }

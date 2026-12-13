@@ -12,3 +12,78 @@ function referenceFor(name){
 }
 function nutrientBase(p){return ['g','ml'].includes(p.unit)?100:1}
 function storeReady(p){return !!(p?.link&&p.front)||p?.type==='water'||p?.type==='fitia'}
+
+// Raciones de pan por referencia. La ración de una barra es una fracción
+// fácil de cortar. Las piezas y las rebanadas se cuentan enteras.
+const Bread=(()=>{
+ const formats=new Map(),none=[];
+ function add(p,grams,unit,plural=unit+'s',cuts=0){
+   if(!p||!(grams>0))return;
+   const options=[];
+   // Mantener los medios gramos de piezas y cortes. En tostadas y rebanadas
+   // con peso medio, redondear una sola vez después de multiplicar.
+   const exact=Number.isInteger(grams*2);
+   const weight=n=>exact?grams*n:Math.round(grams*n);
+   const count=g=>{
+     const n=Math.round(g/grams);
+     return n>0&&weight(n)===g?n:0;
+   };
+   const describe=n=>cuts?fraction(n,cuts):n+' '+(n===1?unit:plural);
+   for(let n=1;weight(n)<=500;n++)options.push(weight(n));
+   formats.set(p.code,{options,count,describe,automatic:options.filter(g=>g<=150)});
+ }
+ function fraction(n,cuts){
+   const parts=cuts===4?['','¼','½','¾']:['','⅛','¼','⅜','½','⅝','¾','⅞'];
+   const full=Math.floor(n/cuts);
+   return (full||'')+parts[n%cuts]+(n<=cuts?' barra':' barras');
+ }
+ for(const p of foodsMarket){
+   if(!p.bakery)continue;
+   if(p.bakery==='bars'){
+     if(p.pieces>1)add(p,p.unitWeight,'rebanada');
+     else{
+       const cuts=p.size>500?8:4;
+       add(p,p.size/cuts,'barra','barras',cuts);
+     }
+   }else if(p.name.startsWith('Chapata'))add(p,p.unitWeight,'chapata');
+   else if(p.name.startsWith('Panecillo'))add(p,p.unitWeight,'panecillo');
+   else add(p,p.unitWeight,'pan','panes');
+ }
+ for(const [code,g,name,slicesPerPack] of [
+   ['8402001024184',29,'rebanada',16],['8402001000560',28.7,'rebanada'],
+   ['8480000838698',41,'rebanada'],['8480000823229',28,'rebanada'],
+   ['8480000823267',51.3,'rebanada'],['8402001037870',45,'rebanada',16],
+   ['8480000233592',550/14,'rebanada',14],['8480000828422',7.3,'tostada'],
+   ['8480000824172',9.8,'panecillo'],['8480000238436',75,'bagel'],
+   ['8402001000577',75,'panecillo'],['8480000827494',82.5,'panecillo']
+ ]){
+   const p=foodIndex.get(code);
+   add(p,g,name);
+   // El peso medio redondeado de las rebanadas puede superar el peso de la bolsa.
+   if(p&&slicesPerPack)p.slicesPerPack=slicesPerPack;
+ }
+ const weights=p=>formats.get(p?.code)?.options||none;
+ const automatic=p=>formats.get(p?.code)?.automatic||none;
+ const count=(p,g)=>formats.get(p?.code)?.count(g)||0;
+ const describe=(p,n)=>n?formats.get(p?.code)?.describe(n)||'':'';
+ const label=(p,g)=>describe(p,count(p,g));
+ const paired=(p,title)=>/sándwich|bocadillo/i.test(title)&&describe(p,1)==='1 rebanada';
+ // En un empate se prefiere la porción menor. El ajuste del día compensa
+ // la diferencia entre porciones sin volver a partir un panecillo.
+ function closest(options,g){
+   if(!options.length)return g;
+   let best=options[0];
+   for(let i=1;i<options.length;i++){
+     const n=options[i];
+     if(Math.abs(n-g)>=Math.abs(best-g))break;
+     best=n;
+   }
+   return best;
+ }
+ const nearest=(p,g,title='')=>{
+   const options=weights(p);
+   if(!options.length||!(g>0))return g;
+   return closest(paired(p,title)?options.filter((_,i)=>i%2===1):options,g);
+ };
+ return {weights,automatic,count,describe,label,paired,nearest,closest};
+})();

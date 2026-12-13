@@ -2,11 +2,21 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {loadKitchen,checkEntrypoint,assertNutrients,sideIds,ricePacks}=require('./validar.cjs');
 const api=loadKitchen();
 const {db,Diet:D,ProductCard,document,menuFoods,foodsMarket:foods,recipes,sides,shortSides,shoppingPairs:pairs,referenceFor,storeReady,
-       nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook,sideTypes,sidePresets,sideHint}=api;
+       nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook,sideTypes,sidePresets,sideHint,Bread}=api;
 const week=[0,1,2,3,4,5,6];
 const extras=sideIds(sides);
 function verifyRicePack(m){
  if(ricePacks[m.x])assert(ricePacks[m.x].includes(m.g),shortSides[m.x]+' · '+m.g+' g');
+}
+const breadWeights=new Map(foods.map(p=>[p.code,Bread.weights(p)]).filter(([,weights])=>weights.length));
+const sideBread=x=>sideTypes[x]==='bread'?breadWeights.get(pairs[shortSides[x]])?.filter(q=>q<=150):undefined;
+function verifyBread(m){
+ const choices=sideBread(m.x);
+ if(choices)assert(choices.includes(m.g),shortSides[m.x]+' · '+m.g+' g');
+ for(const [code,q] of m.items){
+   const weights=breadWeights.get(code);
+   if(weights)assert(weights.includes(q),foodIndex.get(code).name+' · '+q+' g en '+(m.title||m.id));
+ }
 }
 const linked=recipes.filter(r=>r.ingredients.some(([,u,k])=>D.foods.get(pairs[k])?.unit===u));
 const ready=recipes.filter(r=>r.storeReady);
@@ -127,6 +137,7 @@ for(const r of recipes){
  const p=D.plate(r.id);
  assert(!p.x||r.options.includes(p.x));
  verifyRicePack(p);
+ verifyBread(p);
  if(r.pie)assert.equal(p.x,0);
  const total=r.ingredients.reduce((v,[q,u,n])=>add(v,proportions(referenceFor(n),q/4)),[0,0,0,0]);
  assertNutrients(D.values({id:r.id}),total,r.name);
@@ -146,6 +157,13 @@ assert.equal(peanutBasket.rows[0].q,510);
 assert.equal(peanutBasket.rows[0].packs,2);
 assert.equal(peanutBasket.price,2*peanut.price);
 const sourceCode=x=>pairs[shortSides[x]];
+const roll=referenceFor(shortSides[12]),rollCode=roll.code;
+const roll90=[211.5,8.28,38.7,1.35];
+assertNutrients(D.values({items:[[rollCode,90]]}),roll90,'Dos panecillos integrales');
+assertNutrients(D.values({id:11,x:12,g:90}),add(recipes[10].macro,roll90),'Guarnición de dos panecillos');
+ProductCard.open(roll,90);
+for(const t of ['90 g','211,5 kcal','8,28 g','38,7 g','1,35 g'])assert(info.innerHTML.includes(t),t);
+info.close();
 const chicken=[
  [kebab,13778,300,[211,21.2,1,14],true],
  ['8480000868206',86820,300,[73,8.9,7.3,0.6],true],
@@ -194,12 +212,14 @@ for(const side of extras){
    const score=D.adjust(day,false);
    assert(Number.isFinite(score));
    verifyRicePack(day[1]);
+   verifyBread(day[1]);
    return day[1].g;
  }
  const low=adjusted([1,1,1,1]),high=adjusted([10000,500,2000,300]);
- if(ricePacks[side])for(const carbs of [180,230,285,340,380])adjusted([2800,180,carbs,80]);
+ const weights=sideBread(side);
+ if(ricePacks[side]||weights)for(const carbs of [180,230,285,340,380])adjusted([2800,180,carbs,80]);
  db.goal=goal;
- const bounds=sideTypes[side]==='veg'?[100,300]:sideTypes[side]==='tubers'?[75,250]:
+ const bounds=weights?[weights[0],weights.at(-1)]:sideTypes[side]==='veg'?[100,300]:sideTypes[side]==='tubers'?[75,250]:
    side===8?[25,100]:side===9?[65,280]:side===4?[100,350]:side===7?[30,100]:ricePacks[side]??[30,110];
  assert.deepEqual([low,high],bounds,shortSides[side]);
 }
@@ -209,6 +229,24 @@ const dry=referenceFor(shortSides[8]),cooked=referenceFor(shortSides[9]);
 assert.equal(dry.size,1000);assert(dry.price>0);
 assert.notEqual(cooked.code,dry.code);
 const serving=(x,g)=>({id:11,x,g,items:[]});
+// Una bolsa de panecillos contiene once piezas. El mismo código de compra
+// debe agrupar la guarnición del plato y el pan tomado en el desayuno.
+st.week=blankWeek();
+st.week[0]=[{items:[[rollCode,90]]},serving(12,135),null,serving(12,135)];
+st.week[1][1]=serving(12,135);
+for(const [units,packs] of [[11,1],[12,2]]){
+ if(units===12)st.week[1][2]={items:[[rollCode,45]]};
+ const rows=D.shopping([0,1]).rows.filter(row=>row.code===rollCode);
+ assert.equal(rows.length,1);
+ assert.deepEqual([rows[0].q,rows[0].packs,rows[0].cost],[units*45,packs,packs*roll.price]);
+ assert.equal(rows[0].breadLabel,units+' panecillos');
+}
+st.week=blankWeek();
+st.week[0]=[0,1,2,3].map(()=>({items:[[menuFoods.bread,116]]}));
+const slices=D.shopping([0]).rows[0];
+assert.equal(slices.packs,1);
+assert.equal(slices.breadLabel,'16 rebanadas');
+st.week=blankWeek();
 // El editor actualiza el borrador y la cámara de la ficha antes de guardar.
 const click=(ui,v)=>document.clickAction(ui,v),field=id=>document.getElementById(id);
 click('day','0');
@@ -296,7 +334,7 @@ change(8);assert.equal(+camera.dataset.amount,100);
 change(9);assert.equal(+camera.dataset.amount,280);
 click('applyMeal');
 assert.deepEqual(st.week[0][1],{...serving(9,280),lock:true});
-for(const [side,g] of [[26,82.5],[30,62.5]]){
+for(const [side,g] of [[26,82.5],[30,62.5],[12,45],[12,90],[12,135]]){
  st.week[0][1]=serving(0,0);
  click('edit','1');change(side);
  const button=details.querySelectorAll('[data-weight]').find(b=>+b.dataset.weight===g);
@@ -311,6 +349,26 @@ for(const [side,g] of [[26,82.5],[30,62.5]]){
  assert(row&&row.q===g&&row.packs===1,p.name);
  assertNutrients(D.values(st.week[0][1]),add(recipes[10].macro,proportions(p,g)),p.name);
 }
+// Si la persona escribe 105 g en vez de pulsar «2 panecillos», el ajuste
+// puede variar las otras comidas, pero conserva esa cantidad hasta desfijarla.
+const customSnack=D.breakfast(107);
+customSnack.items.find(([code])=>code===rollCode)[1]=120;
+customSnack.lock=true;
+st.week[0]=[customSnack,serving(12,90),D.breakfast(106),D.plate(227)];
+click('edit','1');
+q.validity={valid:true};q.value='105';q.oninput();
+assert.equal(+camera.dataset.amount,105);
+change(12);assert.equal(+camera.dataset.amount,105);
+click('applyMeal');
+const savedRolls=structuredClone(st.week[0].slice(0,2));
+assert.deepEqual(savedRolls[1],{...serving(12,105),lock:true});
+assert.equal(savedRolls[0].items.find(([code])=>code===rollCode)[1],120);
+D.adjust(st.week[0]);
+assert.deepEqual(st.week[0].slice(0,2),savedRolls);
+assert.deepEqual(D.replaceMeal(st.week[0],2,108).slice(0,2),savedRolls);
+D.generate([0]);
+assert.deepEqual(st.week[0].slice(0,2),savedRolls);
+console.log('Panecillos de 45 g. Dos y tres unidades, compra de 11 o 12 piezas y pesos manuales fijados comprobados.');
 console.log('Edición de guarnición, cantidades, foto, cancelar y guardar comprobados.');
 st.week=blankWeek();st.frozen=true;db.ice=[{id:11,n:14}];
 // La etiqueta del arroz congelado declara 1 kg y seis bolsitas de unos
@@ -354,6 +412,7 @@ for(let j=0;j<20;j++){
  assert(new Set(st.week.flat().filter(m=>m.id).map(m=>m.id)).size<=4);
  for(const row of st.week){
    assert(row.length===4 && row.every(m=>m&&(!m.x||recipes[m.id-1].options.includes(m.x))));
+   row.forEach(verifyBread);
    assert(D.sum(row).every(n=>Number.isFinite(n)&&n>0));
    for(const m of row.filter(m=>m.id)){
      verifyRicePack(m);
@@ -412,6 +471,28 @@ assert(basics.every(b=>b.time<=5));
 assert(st.week.every(row=>[0,2].every(i=>D.snacks[row[i].template].basic)));
 assert.deepEqual(D.round(D.values({items:[['HSN-EVOWHEY-V',30]]})),[110,23,2,1]);
 assert.deepEqual(D.breakfast(106).items,[[menuFoods.flakes,80],['8480000103635',300]]);
+const rollSnacks=[13,107,108,114,115];
+for(const id of rollSnacks){
+ const original=D.breakfast(id);
+ const rollItem=original.items.filter(([code])=>code===rollCode);
+ assert.deepEqual(rollItem,[[rollCode,id===13?90:135]],'Panecillos del desayuno '+id);
+ assert.deepEqual(original.items,snackBook[id].parts);
+ for(const slot of [0,2]){
+   const day=[D.breakfast(105),D.plate(11),D.breakfast(106),D.plate(227)],before=structuredClone(day);
+   for(const auto of [true,false]){
+     const next=D.replaceMeal(day,slot,id,auto);
+     assert.deepEqual(day,before);
+     assert.equal(next[slot].template,id);
+     assert(next[slot].items.some(([code])=>code===rollCode));
+     next.forEach(verifyBread);
+     assertNutrients(D.values(next[slot]),itemTotals(next[slot].items),'Propuesta '+id);
+   }
+   day[slot]=D.breakfast(id);
+   D.adjust(day);
+   day.forEach(verifyBread);
+ }
+ assert.deepEqual(D.breakfast(id),original,'La propuesta modificó el desayuno '+id);
+}
 const images=new Set();
 for(let id=0;id<446;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
@@ -423,6 +504,7 @@ for(let id=0;id<446;id++){
 for(const {id,prep,kind,image} of D.snacks){
  const m=D.breakfast(id);
  checkSnackItems(m.items);
+ verifyBread(m);
  assert(!/leche en polvo|leche semidesnatada|postre proteico|postre lácteo|kéfir/i.test(m.title+' '+prep),id+' · '+m.title);
  assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
  const imageId=image??313+id;
@@ -455,6 +537,7 @@ for(const slot of [0,1,2,3]){
    assert.equal(proposal[slot].id??proposal[slot].template,r.id);
    assert(D.sum(proposal).every(x=>Number.isFinite(x)&&x>0));
    for(const [i,m] of proposal.entries()){
+     verifyBread(m);
      const orig=day[i];
      if(i!==slot){
        assert.equal(m.id??m.template,orig.id??orig.template);

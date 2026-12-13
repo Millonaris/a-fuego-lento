@@ -2109,7 +2109,7 @@ const recipes = [
         "carne picada de pavo"
       ],
       [
-        320,
+        330,
         "g",
         "pan de hamburguesa integral"
       ],
@@ -2163,7 +2163,7 @@ const recipes = [
         "carne picada de ternera magra"
       ],
       [
-        320,
+        300,
         "g",
         "pan de hamburguesa"
       ],
@@ -2241,7 +2241,7 @@ const recipes = [
         "pimentón dulce"
       ],
       [
-        320,
+        330,
         "g",
         "pan de hamburguesa integral"
       ],
@@ -2285,7 +2285,7 @@ const recipes = [
         "contramuslo de pollo sin piel ni hueso"
       ],
       [
-        360,
+        460,
         "g",
         "baguette integral"
       ],
@@ -2354,7 +2354,7 @@ const recipes = [
         "lomo de cerdo fresco sin grasa visible"
       ],
       [
-        440,
+        460,
         "g",
         "baguette integral"
       ],
@@ -2990,7 +2990,7 @@ const recipes = [
         "aceite de oliva"
       ],
       [
-        200,
+        232,
         "g",
         "pan integral"
       ]
