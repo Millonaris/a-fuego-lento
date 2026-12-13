@@ -61,11 +61,16 @@ const Diet = (() => {
    const b=bases[t];
    return {title:b[0],items:b.slice(1).map(toItem),template:t};
  }
- const caps=[0,280,280,110,350,0,110,100];
+ function bounds(x){
+   if(x===8)return [25,100];
+   if(sideTypes[x]==='rice')return [65,280];
+   if(x===4)return [100,350];
+   return [30,x===7?100:110];
+ }
  function plate(id,variant=false){
    const r=by(id);
-   const x=!r.options.length?0:variant?pick(r.options):preferred[id]||r.options[0];
-   return {id,x,g:x?Math.min(caps[x],Math.max(40,Math.round((db.goal[2]/4-r.macro[2])*20/sides[x][4])*5)):0,items:[]};
+   const x=!r.options.length?0:variant?pick(r.autoSides):preferred[id]||r.autoSides[0];
+   return {id,x,g:x?Math.min(bounds(x)[1],Math.max(x===8?25:40,Math.round((db.goal[2]/4-r.macro[2])*20/sides[x][4])*5)):0,items:[]};
  }
  const weight=[38,6,9,4];
  const score=v=>v.reduce((s,n,i)=>s+((n-db.goal[i])/weight[i])**2,0);
@@ -76,7 +81,7 @@ const Diet = (() => {
    const knobs=[],options=[];
    for(const m of row){
      if(m.lock)continue;
-     if(m.x)knobs.push({a:m,k:'g',min:[0,65,65,30,100,0,30,30][m.x],max:caps[m.x],step:5,v:sides[m.x].slice(2,6)});
+     if(m.x)knobs.push({a:m,k:'g',min:bounds(m.x)[0],max:bounds(m.x)[1],step:5,v:sides[m.x].slice(2,6)});
      if(m.extraStart!=null){m.items=m.items.slice(0,m.extraStart);delete m.extraStart}
      if(m.template==null)continue;
      const b=bases[m.template];
@@ -160,7 +165,9 @@ const Diet = (() => {
  function replaceMeal(day,slot,id,extras=true){
    const make=()=>slot%2?plate(id):breakfast(id);
    const meal=make();
-   const variants=meal.id&&meal.x?[meal.x,...by(id).options.filter(x=>x!==meal.x),0]:[0];
+   const previous=day[slot]?.x;
+   const keep=meal.id&&by(id).options.includes(previous)?[previous]:[];
+   const variants=meal.id&&meal.x?[...new Set([...keep,meal.x,...by(id).autoSides,0])]:[0];
    let best=Infinity,proposal;
    for(const x of variants){
      const row=JSON.parse(JSON.stringify(day));
@@ -189,6 +196,26 @@ const Diet = (() => {
    return {left,used};
  }
  const mains=()=>recipes.filter(r=>r.storeReady && r.families.includes('Carne o pescado') && !r.families.includes('Cordero') && r.mode==='full' && r.fat<=16 && r.protein>=30 && r.lean);
+ // Si los pesos por sí solos dejan margen de mejora, prueba un solo
+ // acompañamiento alternativo sin cambiar recetas ni comidas fijadas.
+ function refineSides(day){
+   let best=day,cost=score(sum(day));
+   if(cost<=4)return day;
+   for(const i of [1,3]){
+     const m=day[i];
+     if(!m?.id||!m.x||m.lock)continue;
+     for(const x of by(m.id).options){
+       if(x===m.x||x===9)continue; // El arroz de casa y el seco compran el mismo grano.
+       const [min,max]=bounds(x);
+       const g=Math.min(max,Math.max(min,5*Math.round(equivalentSide(m.x,m.g,x)/5)));
+       const next=JSON.parse(JSON.stringify(day));
+       Object.assign(next[i],{x,g});
+       const value=adjust(next);
+       if(value<cost){best=next;cost=value}
+     }
+   }
+   return best;
+ }
  function generate(indices){
    const w=state().week;
    for(const i of indices)w[i]=w[i].map(m=>m?.lock?m:null);
@@ -239,7 +266,7 @@ const Diet = (() => {
        if(cost<best){best=cost;winner=out}
      }
      adjust(winner);
-     w[d]=winner;
+     w[d]=refineSides(winner);
      for(const s of [0,2])used.add(winner[s].template);
    }
  }
@@ -265,7 +292,10 @@ const Diet = (() => {
            const [q,u,k]=r.ingredients[i];put(k,q/4,u,shoppingPairs[k]);
          }
        }
-       if(m.x)put(sides[m.x][0],m.g,'g',shoppingPairs[shortSides[m.x]]);
+       if(m.x){
+         const purchase=sidePurchase(m.x,m.g);
+         put(purchase.name,purchase.g,'g',purchase.code);
+       }
      }
      for(const [code,q] of m.items){
        const p=foods.get(code);put(p.name,q,p.unit,code);
@@ -274,7 +304,9 @@ const Diet = (() => {
    let price=0,priced=0;
    for(const row of rows.values()){
      const p=foods.get(row.code);
-     if(p?.size>0){row.packs=Math.ceil(row.q/p.size);if(p.price>0){row.cost=row.packs*p.price;price+=row.cost;priced++}}
+     if(p?.size>0){
+       // Evita contar un segundo envase por residuos de la conversión a peso seco.
+       row.packs=Math.ceil(row.q/p.size-1e-10);if(p.price>0){row.cost=row.packs*p.price;price+=row.cost;priced++}}
    }
    return {rows:[...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),price,priced,batches};
  }

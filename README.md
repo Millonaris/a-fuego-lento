@@ -30,7 +30,16 @@ Abre [Mi dieta](https://millonaris.github.io/a-fuego-lento/#dieta) para organiza
 
 ## Comparar hidratos
 
-Elige **Más hidratos**, **Menos hidratos** o la opción más cercana a la media por comida de **Mi día**. En **Guarnición** puedes ajustar los gramos de arroz cocido, patata cruda, pasta seca, pan o tortillas. Cada tarjeta indica si cuenta el extra. **Solo compatibles** muestra las recetas que lo admiten. Los pasteles de carne se calculan con su cobertura.
+Elige **Más hidratos**, **Menos hidratos** o la opción más cercana a la media por comida de **Mi día**. En **Guarnición** puedes ajustar los gramos de arroz, patata cruda, pasta seca, pan o tortillas. Cada tarjeta indica si cuenta el extra. **Solo compatibles** muestra las recetas que lo admiten. Los pasteles de carne se calculan con su cobertura.
+
+### Cambiar de arroz o pan
+
+En **Mi dieta**, abre **Editar comida** o **Editar cena** y cambia **Guarnición**. Las opciones dependen del plato. El selector propone una cantidad que aproxima las calorías y los hidratos de la anterior, con un máximo de 500 g. Puedes usar los botones de porción o escribir los gramos. El peso introducido se convierte en la nueva referencia. Los nutrientes se calculan con el producto elegido y, al guardar, se ajustan las demás comidas libres del día si ya está completo.
+
+- Para el arroz largo en seco, pesa el grano antes de cocerlo. Es la opción preferente de arroz blanco en menús nuevos. Los menús anteriores conservan el producto y la cantidad que tenían.
+- Para el arroz cocido en casa, pesa la ración ya cocida. La compra estima el grano seco usando un [rendimiento de referencia](https://www.knowyourportion.com/es/crudo-y-cocido/arroz-blanco) de 280 g cocidos por 100 g secos. La absorción de agua varía. Para mayor precisión, pesa en seco.
+- El arroz congelado se pesa antes de calentarlo. Los vasitos de arroz blanco e integral se cuentan ya cocidos. Consulta las cantidades y la variedad en la foto de cada producto.
+- En **Panes de Mercadona** puedes elegir entre doce variedades. Las raciones en rebanadas son aproximadas. El peso de la porción siempre se puede corregir.
 
 ## Instalación y uso sin conexión
 

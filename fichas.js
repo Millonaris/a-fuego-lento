@@ -23,10 +23,12 @@ const ProductCard=(()=>{
    return p.shopName&&key(p.shopName)!==key(p.name)?p.name:'';
  }
  const status=p=>p.type==='fitia'?'HSN':p.link?'Mercadona':p.type==='water'?'Ingrediente':p.type==='pending'?'Sin producto confirmado':'Sin ficha de tienda confirmada';
- function button(p,q){
+ function button(p,q,thumbnail=false){
    if(!p)return '';
    const title=(photo(p)?'Ver producto y nutrientes de ':'Ver nutrientes de ')+p.name;
-   return `<button type="button" class="seeLabel" data-info="${esc(p.code)}" data-amount="${Number(q)}" aria-label="${esc(title)}" title="${esc(title)}">${photo(p)?camera:info}</button>`;
+   const thumb=thumbnail&&photo(p);
+   const preview=thumb?`<img src="${thumb}" alt="" referrerpolicy="no-referrer">`:'';
+   return `<button type="button" class="seeLabel${thumb?' sideThumb':''}" data-info="${esc(p.code)}" data-amount="${Number(q)}" aria-label="${esc(title)}" title="${esc(title)}">${preview}${photo(p)?camera:info}</button>`;
  }
  function front(p){
    if(!photo(p))return p.type==='water'?'':'<p class="peekMissing">Foto del producto sin confirmar</p>';
@@ -62,6 +64,7 @@ const ProductCard=(()=>{
    box.scrollTop=0;
  }
  document.addEventListener('error',e=>{
+   if(e.target.matches?.('.sideThumb img')){e.target.hidden=true;e.target.parentElement.classList.remove('sideThumb');return}
    const fig=e.target.closest?.('.peekPhoto');
    if(fig){fig.querySelector('.peekZoom').hidden=true;fig.querySelector('p').hidden=false}
  },true);

@@ -1,9 +1,10 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {loadKitchen,checkEntrypoint,assertNutrients}=require('./validar.cjs');
+const {loadKitchen,checkEntrypoint,assertNutrients,sideIds}=require('./validar.cjs');
 const api=loadKitchen();
 const {db,Diet:D,ProductCard,document,menuFoods,foodsMarket:foods,recipes,sides,shortSides,shoppingPairs:pairs,referenceFor,storeReady,
        nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook}=api;
 const week=[0,1,2,3,4,5,6];
+const extras=sideIds(sides);
 const linked=recipes.filter(r=>r.ingredients.some(([,u,k])=>D.foods.get(pairs[k])?.unit===u));
 const ready=recipes.filter(r=>r.storeReady);
 const frontCount=foods.filter(p=>p.front).length;
@@ -124,12 +125,90 @@ assert.equal(peanutBasket.rows.length,1);
 assert.equal(peanutBasket.rows[0].q,510);
 assert.equal(peanutBasket.rows[0].packs,2);
 assert.equal(peanutBasket.price,2*peanut.price);
-for(const side of [1,2,3,4,6,7]){
- const r=recipes.find(r=>r.options.includes(side)&&!r.ingredients.some(([,u,k])=>pairs[k]===pairs[shortSides[side]]));
- st.week[0]=[null,{id:r.id,x:side,g:125,items:[]},null,null];
- const row=D.shopping([0]).rows.find(row=>row.code===pairs[shortSides[side]]);
- assert(row&&row.unit==='g'&&row.q===125,shortSides[side]);
+const sourceCode=x=>pairs[shortSides[x]];
+for(const side of extras){
+ const buy=side===9?8:side,g=side===9?280:125;
+ const r=recipes.find(r=>r.options.includes(side)&&!r.ingredients.some(([,u,k])=>pairs[k]===sourceCode(buy)));
+ const m={id:r.id,x:side,g,items:[]};
+ st.week[0]=[null,m,null,null];
+ const {rows}=D.shopping([0]);
+ const row=rows.find(row=>row.code===sourceCode(buy));
+ assert(row&&row.unit==='g'&&Math.abs(row.q-(side===9?100:g))<1e-8,shortSides[side]);
+ assert(!rows.some(row=>row.code===sourceCode(9)));
+ assert.equal(m.g,g);assert.equal(m.x,side);
+ assertNutrients(D.values(m),add(r.macro,proportions(referenceFor(shortSides[side]),g)),shortSides[side]);
+ // Al fijar las tres tomas restantes, el ajuste solo puede modificar la guarnición.
+ const goal=db.goal;
+ function adjusted(target){
+   db.goal=target;
+   const day=[D.breakfast(105),{...m,g:100},D.breakfast(106),D.plate(227)];
+   for(const i of [0,2,3])day[i].lock=true;
+   const score=D.adjust(day,false);
+   assert(Number.isFinite(score));
+   return day[1].g;
+ }
+ const low=adjusted([1,1,1,1]),high=adjusted([10000,500,2000,300]);
+ db.goal=goal;
+ const bounds=side===8?[25,100]:[1,2,9,10].includes(side)?[65,280]:side===4?[100,350]:side===7?[30,100]:[30,110];
+ assert.deepEqual([low,high],bounds,shortSides[side]);
 }
+// El arroz en casa comparte el paquete de arroz largo. No duplica el coste,
+// no redondea raciones antes de sumar y se sigue comprando con guiso congelado.
+const dry=referenceFor(shortSides[8]),cooked=referenceFor(shortSides[9]);
+assert.equal(dry.size,1000);assert(dry.price>0);
+assert.notEqual(cooked.code,dry.code);
+const serving=(x,g)=>({id:11,x,g,items:[]});
+// El editor actualiza el borrador y la cámara de la ficha antes de guardar.
+const click=(ui,v)=>document.clickAction(ui,v),field=id=>document.getElementById(id);
+click('day','0');
+st.week[0]=[null,serving(2,235),null,null];
+click('edit','1');
+const change=x=>{const el=field('pSide');el.value=String(x);el.onchange()};
+const details=field('pSideDetails');
+const camera=details.querySelector('[data-info]');
+const apply=field('editMeal').querySelector('[data-ui="applyMeal"]');
+assert.equal(+camera.dataset.amount,235);
+change(8);assert.equal(+camera.dataset.amount,85);
+assert(details.innerHTML.includes('data-info="'+dry.code+'"'));
+change(6);assert(details.innerHTML.includes('data-weight="29"'));
+change(2);assert.equal(+camera.dataset.amount,235);
+change(10);assert(details.innerHTML.includes('data-weight="125"'));
+assert.deepEqual(st.week[0][1],serving(2,235));
+click('cancelEdit');
+assert.deepEqual(st.week[0][1],serving(2,235));
+click('edit','1');change(9);
+const q=field('pSideQ');
+q.validity={valid:false};q.value='501';q.oninput();
+assert(apply.disabled&&camera.disabled);
+q.validity={valid:true};q.value='280';q.oninput();
+assert(!apply.disabled&&!camera.disabled);
+assert.equal(+camera.dataset.amount,280);
+assert(field('sideHelp').textContent.includes('100 g'));
+change(8);assert.equal(+camera.dataset.amount,100);
+change(9);assert.equal(+camera.dataset.amount,280);
+click('applyMeal');
+assert.deepEqual(st.week[0][1],{...serving(9,280),lock:true});
+console.log('Edición de guarnición, cantidades, foto, cancelar y guardar comprobados.');
+st.week=blankWeek();st.frozen=true;db.ice=[{id:11,n:14}];
+st.week[0]=[null,serving(9,280),null,serving(8,100)];
+st.week[1]=[null,serving(9,235),null,serving(9,45)];
+const snapshotRice=structuredClone(st.week);
+const mixed=D.shopping([0,1]);
+assert.deepEqual(st.week,snapshotRice);
+assert.equal(mixed.batches.size,0);
+assert.equal(mixed.rows.length,1);
+assert.equal(mixed.rows[0].code,dry.code);
+assert(Math.abs(mixed.rows[0].q-300)<1e-8);
+assert.equal(mixed.rows[0].packs,1);
+assert.equal(mixed.price,dry.price);
+for(let d=0;d<5;d++)st.week[d]=[null,serving(9,280),null,serving(9,280)];
+assert.equal(D.shopping(week).rows[0].packs,1);
+st.week[5][1]=serving(8,1);
+const plusOne=D.shopping(week);
+assert.equal(plusOne.rows[0].packs,2);
+assert.equal(plusOne.price,2*dry.price);
+st.frozen=false;db.ice=[];
+console.log(extras.length,'guarniciones comprobadas en dieta, cantidades, límites y compra. Arroz largo servido en casa, 280 g → 100 g en seco.');
 st.week=blankWeek();
 let stats=[],bad=0;const start=Date.now();
 for(let j=0;j<20;j++){

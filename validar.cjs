@@ -9,14 +9,23 @@ function checkEntrypoint(){
 // Ejecuta los mismos scripts de la página en un entorno sin red. Solo se simulan
 // los controles HTML y el almacenamiento. Los filtros y cálculos son los publicados.
 function loadKitchen(saved={}){
- const nodes=new Map();
+ const nodes=new Map(),clicks=[];
  const make=()=>({
   value:'',dataset:{},selectedOptions:[],options:[],innerHTML:'',hidden:false,
   classList:{toggle(){},contains(){return false},add(){},remove(){}},
   showModal(){this.open=true},close(){this.open=false},append(){},add(option){this.options.push(option)},setAttribute(){},addEventListener(){},
-  replaceChildren(){},insertAdjacentHTML(){},querySelector(){return make()},querySelectorAll(){return []}
+  replaceChildren(){},insertAdjacentHTML(){},querySelector(q){return document.querySelector(q)},querySelectorAll(){return []}
  });
- const document={createElement:make,getElementById(id){return this.querySelector('#'+id)},querySelector(q){if(!nodes.has(q))nodes.set(q,make());return nodes.get(q)},querySelectorAll:()=>[],addEventListener(){}};
+ const document={
+  createElement:make,getElementById(id){return this.querySelector('#'+id)},
+  querySelector(q){if(!nodes.has(q))nodes.set(q,make());return nodes.get(q)},
+  querySelectorAll:()=>[],
+  addEventListener(type,fn){if(type==='click')clicks.push(fn)},
+  clickAction(ui,v=''){
+   const target={dataset:{ui,v},closest(q){return q==='[data-ui]'||q==='button'?this:null}};
+   for(const listener of clicks)listener({target});
+  }
+ };
  const localStorage={getItem:()=>JSON.stringify(saved),setItem(){}};
  const window={addEventListener(){},scrollTo(){}};
  const matchMedia=()=>({matches:false,addEventListener(){}});
@@ -24,24 +33,26 @@ function loadKitchen(saved={}){
  return {ProductCard,document,recipes,order,porPartes,featuredMeals,recentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
   preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,
+  equivalentSide,fit,getFoods,recipe,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
     filter=category;kind.value=mode;query.value=q;
     return forMode(matching({...blankFilters(),...f}));
   }
  };`;
- return Function('document','localStorage','window','matchMedia','location','Option',code)(
-    document,localStorage,window,matchMedia,{hash:''},function(text,value){this.text=text;this.value=value});
+ return Function('document','localStorage','window','matchMedia','location','history','Option',code)(
+    document,localStorage,window,matchMedia,{hash:''},{state:null},function(text,value){this.text=text;this.value=value});
 }
 function assertNutrients(actual,expected,tag){
  assert.equal(actual.length,4,tag);
  expected.forEach((value,k)=>assert(Math.abs(actual[k]-value)<1e-8,tag+' · nutriente '+k+': '+actual[k]+' ≠ '+value));
 }
-module.exports={loadKitchen,checkEntrypoint,assertNutrients};
+const sideIds=sides=>sides.flatMap((s,i)=>s&&i?[i]:[]);
+module.exports={loadKitchen,checkEntrypoint,assertNutrients,sideIds};
 if(require.main!==module)return;
 const engine=loadKitchen({fav:[257,233,266,289],ice:[{id:257,n:2},{id:233,n:0},{id:289,n:2},{id:266,n:0}]});
 const {recipes,order,porPartes,featuredMeals,recentCount,winterCount,preferred,sides,shortSides,portion,foodIndex,
- referenceFor,ingredientEstimates,shoppingPairs,storeReady,nutrientBase}=engine;
+ referenceFor,ingredientEstimates,shoppingPairs,storeReady,nutrientBase,equivalentSide}=engine;
 assert(!/Organiza tu tanda|splitBatch|splitgrid|del reparto|storageBox/.test(js));
 const counts=rs=>rs.reduce((o,r)=>{o[r.mode]=(o[r.mode]||0)+1;return o},{});
 const guisos=recipes.filter(r=>r.stew),nuevos=recipes.filter(r=>r.isNew);
@@ -109,20 +120,76 @@ for(const list of [winter,world,pies]){
 }
 assert(!/c[uúo]+s[c-k][uúo]|kebab|hanut|árabe|marroqu|hummus|shawarma|falafel/i.test(src+js))
 assert(!preferred.includes(5));assert(!sides[5]);
-assert.deepEqual(sides.flatMap((s,i)=>i?[i]:[]),[1,2,3,4,6,7]);
-for(const i of [1,2,3,4,6,7]){
+const extras=sideIds(sides),breads=extras.filter(x=>x>=11),rice=[1,2,8,9,10];
+assert.deepEqual(extras,Array.from({length:sides.length-1},(_,i)=>i+1).filter(x=>x!==5));
+assert(breads.length>=11);
+assert.equal(new Set(extras.map(x=>shortSides[x])).size,extras.length);
+assert.equal(new Set(extras.map(x=>shoppingPairs[shortSides[x]])).size,extras.length);
+const sideProduct=x=>referenceFor(shortSides[x]);
+assert.equal(sideProduct(2).code,'8480000613028');
+assert.equal(sideProduct(6).code,'8402001024184');
+assert.deepEqual(sideProduct(2).values,[126,2.7,28,0.3]);
+assert.deepEqual(sideProduct(8).values,[347,6.5,78,0.8]);
+assert.deepEqual(sideProduct(10).values,[148,2.6,28,2.7]);
+assert.match(sideProduct(8).link,/\/product\/5063\//);
+assert.match(sideProduct(10).link,/\/product\/22279\//);
+assert.equal(sideProduct(9).link,sideProduct(8).link);
+assert.equal(sideProduct(9).front,sideProduct(8).front);
+assert.match(sideProduct(9).note,/2[.,]8/);
+assert.equal(sideProduct(9).yieldFactor,2.8);
+assert.equal(sideProduct(9).dryCode,sideProduct(8).code);
+assertNutrients(sideProduct(9).values,sideProduct(8).values.map(v=>v/2.8),'Rendimiento del arroz cocido');
+for(const i of extras){
  const k=shortSides[i],p=referenceFor(k);
  assert.equal(p,foodIndex.get(shoppingPairs[k]),k);
  assert.equal(p.unit,'g',k);
  assert(storeReady(p)&&p.front&&p.link,k);
  assert.deepEqual(sides[i].slice(2,6),p.values,k);
  assert(sides[i][1]>0&&sides[i][1]<=500,k);
+ if(i>=11)assert.match(p.name,/pan|bagel|barra|molde|chapata|bocadillo|hogaza|tostada/i);
+ for(const g of [1,37,85,235,500])assert.equal(equivalentSide(i,g,i),g,k);
+ assert.equal(equivalentSide(i,100,0),0,k);
+ const compatible=recipes.find(r=>r.options.includes(i));
+ assert(compatible,k);
+ for(const [grams,g] of [[-7,1],[1,1],[500,500],[999,500],[undefined,sides[i][1]]]){
+   assert.deepEqual(engine.pairing(compatible,{side:i,grams}),{x:i,g},k);
+ }
+ assert.deepEqual(engine.pairing(recipes[226],{side:i,grams:250}),{x:0,g:0},k);
+}
+assert.equal(equivalentSide(2,235,8),85);
+assert.equal(equivalentSide(8,100,9),280);
+assert.equal(equivalentSide(9,280,8),100);
+// La equivalencia de un alimento con más grasa no puede preservar a la vez
+// energía e hidratos. Debe quedar entre ambos cálculos salvo redondeo o tope.
+for(const from of extras)for(const to of extras){
+ for(const grams of [80,125,235]){
+   const g=equivalentSide(from,grams,to),tag=shortSides[from]+' → '+shortSides[to];
+   assert(Number.isInteger(g)&&g>0&&g<=500,tag);
+   const cost=n=>[2,4].reduce((v,k)=>v+(n*sides[to][k]/(grams*sides[from][k])-1)**2,0);
+   if(g>1)assert(cost(g)<=cost(g-1)+1e-10,tag);
+   if(g<500)assert(cost(g)<=cost(g+1)+1e-10,tag);
+ }
 }
 for(const r of recipes){
+ assert.equal(new Set(r.options).size,r.options.length,r.name);
  assert(r.options.every(x=>x>0&&sides[x]),r.name);
+ for(const x of [8,9,10])assert.equal(r.options.includes(x),r.options.includes(2),r.name);
+ for(const x of breads)assert.equal(r.options.includes(x),r.options.includes(6),r.name);
  sides.forEach((s,x)=>{const a=portion(r,x,x?75:0);assert(a.every(n=>isFinite(n)))});
 }
-console.log('Ingredientes y seis guarniciones verificados frente al catálogo.',recipes.filter(r=>r.storeReady).length,'platos con todas las referencias.');
+for(const i of [52,63,64])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),[6,...breads]);
+for(const i of [61,62])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),[1,2,4,6,8,9,10,...breads]);
+const originalGoal=engine.db.goal;
+engine.db.goal=[10000,500,2000,300];
+for(const i of extras){
+ const r=recipes.find(r=>r.options.includes(i));
+ const {x,g}=engine.fit(r,i);
+ assert.equal(x,i);
+ assert.equal(g,i===8?90:rice.includes(i)?250:i===4?350:i===3?110:100,shortSides[i]);
+ assert.deepEqual(engine.fit(recipes[226],i),{x:0,g:0});
+}
+engine.db.goal=originalGoal;
+console.log('Ingredientes y',extras.length,'guarniciones verificados frente al catálogo.',recipes.filter(r=>r.storeReady).length,'platos con todas las referencias.');
 const ids=list=>list.map(r=>r.id).sort((a,b)=>a-b);
 const recent=recipes.filter(r=>r.recent);
 const objective={foods:['Carne o pescado'],fat:'12',protein:'35',lean:true};
@@ -228,7 +295,7 @@ assert([31,37,43,47,49,53,54,55,60,65,66,67,69,72,221,222,223,227,228,229,231].e
 assert.deepEqual(recipes[9].options,[3]);
 assert.deepEqual(recipes[25].options,[3]);
 const baseline=recipes.map(r=>[r.kcal,r.protein,r.carbs,r.fat]);
-for(const side of [0,1,2,3,4,6,7]){
+for(const side of [0,...extras]){
  for(const grams of [1,125,200,500]){
   const settings={side,grams};
   const items=engine.find(settings);
@@ -255,10 +322,55 @@ for(const side of [0,1,2,3,4,6,7]){
 assert.deepEqual(recipes.map(r=>[r.kcal,r.protein,r.carbs,r.fat]),baseline);
 assert.equal(engine.find({side:2,grams:125},'Pasteles').length,12);
 assert.equal(engine.find({side:2,grams:125,plate:'flex'},'Pasteles').length,0);
-assert(!engine.find({side:2,grams:125,exc:['arroz']}).some(r=>r.sideX));
+for(const side of rice)assert(!engine.find({side,grams:125,exc:['arroz']}).some(r=>r.sideX),shortSides[side]);
 for(const id of [11,227]){
  const r=recipes[id-1];
  console.log(r.name,'· base',r.carbs,'· arroz 125 g',engine.compareDish(r,{side:2,grams:125}).carbs,'· patata 200 g',engine.compareDish(r,{side:4,grams:200}).carbs);
 }
 console.log('Platos que se sirven tal cual',prep.length,'· admiten guarnición',accepts.length);
+// Ejercita los manejadores de la lista y de la receta, no solo el conversor.
+const input=id=>engine.document.getElementById(id);
+const chooser=input('compareSide'),amount=input('compareGrams');
+const choiceIds=html=>[...html.matchAll(/<option value="(\d+)"/g)].map(m=>+m[1]).sort((a,b)=>a-b);
+assert.deepEqual(choiceIds(chooser.innerHTML),[0,...extras]);
+chooser.value='2';chooser.onchange();
+amount.value='235';amount.onchange();
+chooser.value='8';chooser.onchange();
+assert.equal(+amount.value,85);
+for(const side of [17,9,10,6,2]){
+ chooser.value=String(side);chooser.onchange();
+ assert.equal(+amount.value,equivalentSide(2,235,side));
+}
+assert.equal(+amount.value,235);
+const dish=recipes[10];
+engine.recipe(dish);
+assert.deepEqual(choiceIds(input('sheet').innerHTML),[0,...dish.options].sort((a,b)=>a-b));
+const select=input('selection'),gramsField=input('grams');
+function changeSide(x){
+ select.value=String(x);
+ select.onchange({target:select});
+}
+changeSide(2);
+gramsField.validity={valid:true};gramsField.value='235';gramsField.oninput({target:gramsField});
+changeSide(8);
+assert.equal(+gramsField.value,85);
+assert(input('servingCaption').textContent.includes('85 g'));
+for(const side of [17,9,10,6,2]){
+ changeSide(side);
+ assert.equal(+gramsField.value,equivalentSide(2,235,side));
+}
+changeSide(9);
+gramsField.value='280';gramsField.oninput({target:gramsField});
+assert(input('extra').textContent.includes('400 g de '+shortSides[8]));
+changeSide(8);assert.equal(+gramsField.value,100);
+// La compra de una tanda se expresa en arroz seco, no en peso servido.
+engine.db.cart={[dish.id]:3};engine.db.sides={};
+const baseBasket=new Map(engine.getFoods());
+engine.db.sides[dish.id]={x:9,grams:280};
+const added=engine.getFoods().filter(([name])=>!baseBasket.has(name));
+assert.equal(added.length,1);
+assert.match(added[0][0],/arroz/i);
+assert.equal(added[0][1].u,'g');
+assert(Math.abs(added[0][1].q-300)<1e-8);
+console.log('Comparador, ficha y compra de tanda correctos. 235 g de arroz congelado → 85 g en seco.');
 checkEntrypoint();

@@ -268,6 +268,71 @@ const Planner=(()=>{
    const el=modal();el.innerHTML=content;if(!el.open)el.showModal();el.scrollTop=0;return el;
  }
  const bar=(t,back=false)=>`<div class="pTop"><h2 id="editTitle">${escape(t)}</h2>${xBtn(back?'backEdit':'cancelEdit',back?'Volver a la comida':'Cerrar')}</div>`;
+ // Cambiar la guarnición solo modifica el borrador hasta guardar la comida.
+ function editSide(el){
+   const select=el.querySelector('#pSide');
+   const fields=el.querySelector('#pSideDetails');
+   const apply=el.querySelector('[data-ui="applyMeal"]');
+   let anchor=sideReference(draft.x,draft.g);
+   const refresh=()=>{$('#pMealTotal').innerHTML=macros(values(draft))};
+   function renderSide(){
+     const {x,g}=draft;
+     apply.disabled=false;
+     refresh();
+     if(!x){fields.innerHTML='';return}
+     const product=referenceFor(shortSides[x]);
+     const quick=sidePresets[x].map(([label,n])=>`<button type="button" data-weight="${n}">${label}<span>${n}&nbsp;g</span></button>`).join('');
+     fields.innerHTML=`<div class="sideDetail">
+      <div class="sideProduct">${ProductCard.button(product,g,true)}<div>
+        <strong>${escape(product.shopName||product.name)}</strong>
+        <span id="sideHelp"></span>
+      </div></div>
+      <label class="pField sideQty" for="pSideQ">Gramos por ración
+        <input type="number" step="1" inputmode="numeric" min="1" max="500" required id="pSideQ" aria-describedby="sideHelp" value="${g}">
+      </label>
+      ${quick?`<div class="sideQuick">${quick}</div>`:''}
+      <div class="sideSummary" aria-live="polite"></div>
+     </div>`;
+     const input=fields.querySelector('#pSideQ');
+     const picture=fields.querySelector('[data-info]');
+     const summary=fields.querySelector('.sideSummary');
+     const buttons=fields.querySelectorAll('[data-weight]');
+     function details(){
+       const q=draft.g;
+       picture.dataset.amount=q;
+       fields.querySelector('#sideHelp').textContent=sideHint(x,q);
+       const [k,,c]=product.values.map(v=>v*q/100);
+       const switched=anchor&&anchor.x!==x;
+       summary.innerHTML=`<strong>${fmt(k)} kcal · ${fmt(c)} g de hidratos</strong>`;
+       if(switched){
+         const difference=i=>{
+           const delta=dec((product.values[i]*q-sides[anchor.x][i+2]*anchor.g)/100);
+           return (delta>0?'+':'')+fmt(delta||0);
+         };
+         summary.innerHTML+=`<span>Respecto a ${anchor.g} g de ${escape(shortSides[anchor.x])}</span>
+          <span class="sideDelta">${difference(0)} kcal · ${difference(2)} g de hidratos · ${difference(3)} g de grasa</span>`;
+       }
+       buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.weight===q)));
+     }
+     input.oninput=()=>{
+       const valid=input.validity.valid;
+       apply.disabled=picture.disabled=!valid;
+       if(!valid){summary.textContent='Introduce de 1 a 500 g, sin decimales.';return}
+       draft.g=+input.value;
+       anchor=sideReference(x,draft.g);
+       details();refresh();
+     };
+     buttons.forEach(b=>b.onclick=()=>{input.value=b.dataset.weight;input.oninput()});
+     details();
+   }
+   select.onchange=()=>{
+     draft.x=+select.value;
+     draft.g=equivalentSide(anchor?.x,anchor?.g,draft.x);
+     anchor??=sideReference(draft.x,draft.g);
+     renderSide();
+   };
+   renderSide();
+ }
  function edit(){
    mode=null;
    const r=draft.id?by(draft.id):null;
@@ -275,8 +340,8 @@ const Planner=(()=>{
    <div id="pMealTotal" aria-live="polite">${macros(values(draft))}</div>
    <div class="pControls">${which%2?btn('chooseRecipe',r?'Cambiar receta':'Elegir receta','book'):btn('browse','Ver desayunos y meriendas','book',which)}${r?btn('noRecipe','Quitar receta','','','pText'):''}</div>
    ${r?`<div class="pBase"><div class="pTop"><strong>${escape(r.name)}</strong><small>1 ración</small></div>
-     ${r.options.length?`<label class="pField">Guarnición<select id="pSide">${[0,...r.options].map(x=>`<option value="${x}" ${draft.x===x?'selected':''}>${sides[x][0]}</option>`).join('')}</select></label>
-     ${draft.x?`<label class="pField">Gramos de guarnición<input type="number" step="1" inputmode="numeric" min="1" max="500" required id="pSideQ" value="${draft.g}"></label><div class="pInline pPeekCompare">${ProductCard.button(referenceFor(shortSides[draft.x]),draft.g)}Ver guarnición</div>`:''}`:'<p class="pNote">Plato completo, sin guarnición adicional.</p>'}
+     ${r.options.length?`<label class="pField sideChoice">Guarnición<select id="pSide">${sideSelect(r.options,draft.x)}</select></label>
+     <div id="pSideDetails"></div>`:'<p class="pNote">Plato completo, sin guarnición adicional.</p>'}
      <details id="pIngredients"><summary>Ingredientes de la receta · adaptar productos</summary><p class="pNote">Para usar la etiqueta de un producto, elige la misma variedad, unidad y preparación. La cantidad se mantiene. El resto de los ingredientes conserva su valor original.</p>
      ${r.ingredients.map(([q,u,k],i)=>{
        const code=draft.changes?.[i],match=referenceFor(k);
@@ -287,14 +352,7 @@ const Planner=(()=>{
    ${btn('addItem','Añadir producto','plus')}
    <p class="pNote">Al guardar se fija esta comida. Si el día está completo, se ajustan las cantidades de las demás tomas libres.</p>
    <div class="pControls">${btn('applyMeal','Guardar comida','check','','btn dark')}${current()[which]?btn('dropMeal','Vaciar comida','','','pText'):''}</div>`);
-   const side=el.querySelector('#pSide');
-   if(side)side.onchange=()=>{draft.x=+side.value;draft.g=sides[draft.x][1];edit()};
-   const amount=el.querySelector('#pSideQ');
-   if(amount)amount.oninput=()=>{
-     const cmp=el.querySelector('.pPeekCompare [data-info]');cmp.disabled=!amount.validity.valid;cmp.dataset.amount=amount.value;
-     if(amount.validity.valid){draft.g=+amount.value;$('#pMealTotal').innerHTML=macros(values(draft))}
-     el.querySelector('[data-ui="applyMeal"]').disabled=!amount.validity.valid;
-   };
+   if(r?.options.length)editSide(el);
    el.querySelector('[data-ui="applyMeal"]').disabled=!r&&!draft.items.length;
  }
  function chooseRecipe(){
@@ -333,7 +391,7 @@ const Planner=(()=>{
    const tick=row=>prefix+row.key+'|'+row.q;
    personal.innerHTML=heading('Compra del menú')+`<div class="pControls">${['week','day'].map((r,i)=>btn('range',i?dayNames[active]:'Semana','',''+r,'btn'+(range===r?' dark':''))).join('')}<a class="pText" href="#compra">Compra manual</a></div>
     ${rows.length?`<div class="pCost"><div><span>Coste parcial de envases</span><strong>${euro(price)}</strong></div><div>${priced} de ${rows.length} alimentos con precio<br>${planned} ${planned===1?'día planificado':'días planificados'}</div></div>
-    <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, sin descontar lo que tengas en casa. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz cocido se indica la cantidad que se sirve.</p>
+    <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, sin descontar lo que tengas en casa. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz que cuezas en casa, la compra indica el peso en seco estimado. Los vasitos y el arroz congelado se cuentan tal como se venden.</p>
     ${batches.size?`<details class="pBase"><summary>Qué cocinar · ${batches.size} recetas</summary>${[...batches.entries()].map(([id,n])=>`<div class="pIng"><a href="#receta-${id}" data-batch="${n}">${escape(by(id).name)}</a><b>× ${n}</b></div>`).join('')}</details>`:''}
     <div class="pTop"><h3>Ingredientes</h3>${btn('copyShop','Copiar pendientes','copy')}</div><textarea hidden readonly id="pCopy"></textarea>
     <div class="pBuy">${rows.map((r,i)=>`<div class="pBuyRow">${ProductCard.button(foods.get(r.code)||referenceFor(r.name),r.q)}<label><input type="checkbox" data-shop="${i}" ${state().ticked.includes(tick(r))?'checked':''}><span>${escape(r.name)}<small>${qty(r.q,r.unit)}${info(r)}</small></span></label></div>`).join('')}</div>
