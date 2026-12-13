@@ -457,20 +457,20 @@ assert(D.shopping([0]).rows.some(r=>r.name.toLowerCase().includes("patata")));
 st.week[0][1].changes={1:menuFoods.oats};
 assert.equal(D.reserved().used.size,0);
 assert.equal(D.shopping([0]).batches.get(p.id),1);
-console.log('28 recetas por partes, cobertura de puré y sustituciones comprobadas.');
+console.log('23 recetas por partes y 5 bases históricas, cobertura de puré y sustituciones comprobadas.');
 
 // Probar todas las recetas en ambas tomas compatibles sin escribir en el menú.
 st.frozen=false;db.ice=[];
 st.week=week.map(()=>[null,null,null,null]);
 D.generate(week);
-assert.equal(D.snacks.length,165);
-assert.equal(new Set(D.snacks.map(s=>s.title)).size,165);
+assert.equal(D.snacks.length,189);
+assert.equal(new Set(D.snacks.map(s=>s.title)).size,189);
 const newSnacks=D.snacks.filter(s=>s.family);
-assert.equal(newSnacks.length,48);
-for(const [family,count] of Object.entries({francesa:12,bocadillo:24,bizcocho:12})){
+assert.equal(newSnacks.length,72);
+for(const [family,count] of Object.entries({francesa:12,bocadillo:48,bizcocho:12})){
  const options=newSnacks.filter(s=>s.family===family);
  assert.equal(options.length,count);
- if(family==='bocadillo')assert.equal(new Set(options.map(s=>s.parts[0][0])).size,18);
+ if(family==='bocadillo')assert.equal(new Set(options.map(s=>s.parts[0][0])).size,20);
  for(const s of options){
    assert(s.storeReady&&s.image>=446);
    const amounts=new Map(s.parts);
@@ -517,8 +517,41 @@ for(const id of rollSnacks){
  }
  assert.deepEqual(D.breakfast(id),original,'La propuesta modificó el desayuno '+id);
 }
+// La estevia es opcional, solo aparece en dulces y no se reajusta con los extras.
+{
+ const saved=st.week[0],baseDay=[D.breakfast(105),D.plate(11),D.breakfast(106),D.plate(227)];
+ const sweet=m=>m.items.filter(([code])=>code===D.steviaCode);
+ let count=0;
+ for(const b of D.snacks){
+   const dose=D.steviaGrams(b);
+   const plain=D.breakfast(b.id),chosen=D.breakfast(b.id,true);
+   assert.equal(sweet(plain).length,0);
+   if(b.kind[0]!=='D'){
+     assert.equal(dose,0);
+     assert.deepEqual(chosen,plain);
+     continue;
+   }
+   count++;
+   assert([.5,.75,1,1.5].includes(dose));
+   assert.deepEqual(sweet(chosen),[[D.steviaCode,dose]]);
+   assert.equal(D.recipeItemCount(chosen),plain.items.length+1);
+   assertNutrients(D.values(chosen),itemTotals(chosen.items),'Con estevia '+b.title);
+   const row=D.replaceMeal(baseDay,2,b.id,true,true);
+   D.adjust(row,false);
+   assert.deepEqual(sweet(row[2]),sweet(chosen));
+ }
+ assert.equal(count,96);
+ const cake=D.snacks.find(b=>b.image===493);
+ assert.equal(D.steviaGrams(cake)*cake.batch,6);
+ st.week[0]=D.replaceMeal(baseDay,0,cake.id,false,true);
+ assert.equal(D.shopping([0]).rows.find(p=>p.code===D.steviaCode).q,1.5);
+ st.week[0]=D.replaceMeal(st.week[0],0,cake.id);
+ assert(!D.shopping([0]).rows.some(p=>p.code===D.steviaCode));
+ st.week[0]=saved;
+ console.log(count,'dulces con estevia opcional. Cantidad por molde, ajuste y compra comprobados.');
+}
 const images=new Set();
-for(let id=0;id<494;id++){
+for(let id=0;id<518;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
@@ -532,21 +565,21 @@ for(const {id,prep,kind,image} of D.snacks){
  assert(!/leche en polvo|leche semidesnatada|postre proteico|postre lácteo|kéfir/i.test(m.title+' '+prep),id+' · '+m.title);
  assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
  const imageId=image??313+id;
- assert(Number.isInteger(imageId)&&imageId>=313&&imageId<494);
+ assert(Number.isInteger(imageId)&&imageId>=313&&imageId<518);
  assert(fs.statSync('img/'+imageId+'.webp').size>10000);
  if(snackBook[id].parts)assert.deepEqual(m.items,snackBook[id].parts);
  assert(m.items.length>=2);
  for(const [code,q] of m.items){
    const p=foodIndex.get(code);
    assert(p&&storeReady(p)&&p.front&&!p.onlyRecipe,id+' · '+code);
-   if(p.unit==='ud')assert(Number.isInteger(q),p.name);
+   if(p.unit==='ud')assert(Number.isInteger(q*(['M3210','M3897'].includes(code)?4:1)),p.name);
  }
  assertNutrients(D.values(m),itemTotals(m.items),'Desayuno '+id);
  assert(m.items.every(([c,n])=>D.foods.has(c)&&n>0));
  assert(D.values(m).every(v=>v>=0&&Number.isFinite(v)));
 }
 for(const ref of [milk,yogurt])assert(D.snacks.some(s=>D.breakfast(s.id).items.some(([code])=>code===ref)));
-console.log('165 desayunos y meriendas con la leche y el yogur seleccionados, sin las tres referencias retiradas.');
+console.log('189 desayunos y meriendas con la leche y el yogur seleccionados, sin las tres referencias retiradas.');
 assert.equal(new Set(D.snacks.map(s=>s.image??313+s.id)).size,D.snacks.length);
 let swaps=0;
 for(const slot of [0,1,2,3]){
@@ -573,7 +606,7 @@ for(const slot of [0,1,2,3]){
      if(m.x)assert(recipes[m.id-1].options.includes(m.x));
      for(const [code,n] of m.items){
        if(code==='HSN-EVOWHEY-V')assert.equal(n,30);
-       if(D.foods.get(code).unit==='ud')assert(Number.isInteger(n));
+       if(D.foods.get(code).unit==='ud')assert(Number.isInteger(n*(['M3210','M3897'].includes(code)?4:1)));
        assert(n>0&&Number.isFinite(n));
      }
    }
@@ -594,5 +627,5 @@ assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
 assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
-console.log(swaps,'sustituciones probadas. 165 desayunos y meriendas, 312 platos, 494 imágenes.');
+console.log(swaps,'sustituciones probadas. 189 desayunos y meriendas, 312 platos, 518 imágenes.');
 checkEntrypoint();

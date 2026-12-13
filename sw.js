@@ -3,11 +3,11 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'d60f337a692b';
-const GALLERY=PREFIX+'galeria-78e74d442be28696';
+const VERSION=PREFIX+'8cad382f17b0';
+const GALLERY=PREFIX+'galeria-8ad0b9a7fe983c8a';
 const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "fichas.js", "dieta.js", "cocina.js", "dieta.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
-const images=new Set(Array.from({length:494},(_,i)=>at('img/'+i+'.webp')));
+const images=new Set(Array.from({length:518},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  await Promise.all(files.map(async path=>{

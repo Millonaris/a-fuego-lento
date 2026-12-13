@@ -6,9 +6,11 @@ Las recetas distinguen entre congelar el plato entero, guardar solo la parte que
 
 ## Desayunos y meriendas
 
-El [recetario](https://millonaris.github.io/a-fuego-lento/#inicio) reúne los 312 platos de comida y cena y las 165 opciones de [desayuno y merienda](https://millonaris.github.io/a-fuego-lento/#desayunos). Puedes buscar por ingrediente o entrar directamente en [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos), [Tostadas francesas](https://millonaris.github.io/a-fuego-lento/#tostadas-francesas) o [Bizcochos](https://millonaris.github.io/a-fuego-lento/#bizcochos). Guarda cualquier receta con el corazón. En cada ficha de desayuno puedes elegir **Desayuno** o **Merienda** y revisar el cambio antes de aplicarlo.
+El [recetario](https://millonaris.github.io/a-fuego-lento/#inicio) reúne los 312 platos de comida y cena y las 189 opciones de [desayuno y merienda](https://millonaris.github.io/a-fuego-lento/#desayunos). Puedes buscar por ingrediente o entrar directamente en [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos), [Tostadas francesas](https://millonaris.github.io/a-fuego-lento/#tostadas-francesas) o [Bizcochos](https://millonaris.github.io/a-fuego-lento/#bizcochos). Guarda cualquier receta con el corazón. En cada ficha de desayuno puedes elegir **Desayuno** o **Merienda** y revisar el cambio antes de aplicarlo.
 
-En **Mi dieta** abre **Desayunos y meriendas**. Su filtro **Nuevas** reúne 24 bocadillos, 12 tostadas francesas y 12 bizcochos. **Priorizar mis básicos** se aplica al generar el menú y puedes desmarcarlo para que entren más recetas en la rotación.
+En [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos) hay 68 opciones. Puedes ver los [24 nuevos](https://millonaris.github.io/a-fuego-lento/#bocadillos/nuevos), filtrar por tiempo y elegir bocadillos calientes.
+
+En **Mi dieta** abre **Desayunos y meriendas**. Su filtro **Nuevas** reúne 48 bocadillos, 12 tostadas francesas y 12 bizcochos. **Priorizar mis básicos** se aplica al generar el menú y puedes desmarcarlo para que entren más recetas en la rotación.
 
 La ficha de cada bizcocho muestra las cantidades para un molde de cuatro porciones. El menú y la compra cuentan una porción por toma. Los bizcochos nuevos llevan harina de trigo y se preparan sin azúcar añadido. La fruta y los lácteos contienen azúcares naturales.
 

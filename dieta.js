@@ -4,7 +4,7 @@ const Planner=(()=>{
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:'always'});
  const euro=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
- const qtyText=(n,p)=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' '+p.unit;
+ const qtyText=(n,p)=>p.unit==='ud'&&n<1?qty(n,p.unit):n.toLocaleString('es-ES',{maximumFractionDigits:2})+' '+p.unit;
  const mrk=ProductCard.source;
  const products=foodsMarket.filter(p=>!p.onlyRecipe&&!(p.cat==='Yogures'&&/\+proteínas/i.test(p.name))).sort((a,b)=>Number(storeReady(b))-Number(storeReady(a)));
  const today=(new Date().getDay()+6)%7,weekDays=dayNames.map((_,i)=>i);
@@ -28,14 +28,14 @@ const Planner=(()=>{
      return `<div><span>${names[i]}</span><div><b>${fmt(q)}</b> / ${fmt(db.goal[i])}${u}</div><progress aria-label="${names[i]}" value="${Math.min(q,db.goal[i])}" max="${db.goal[i]}"></progress><small>${diff===0?'En el objetivo':fmt(Math.abs(diff))+u+(diff>0?' por cubrir':' por encima')}</small></div>`;
    }).join('')}</div></div>`;
  }
- const {snacks,breakfast,replaceMeal,adjust}=Diet;
+ const {snacks,breakfast,replaceMeal,adjust,steviaCode,steviaGrams,recipeItemCount:baseCount}=Diet;
  const categoryImages=['Carne','Pescado','Legumbres','Quesos','Yogures','Pan y tortillas','Cereales','Frutos secos','Fruta','Verduras','Leches y bebidas','Huevos','Pasta y arroz','Salsas y caldos'];
  const catPicture=cat=>categoryImages.includes(cat)?418+categoryImages.indexOf(cat):433;
  const snackTags={H:'Al momento',N:'La víspera',P:'Por partes',F:'100 % congelable'};
  const snackIcons={H:'clock',N:'fridge',P:'split',F:'ice'};
  const tpl=m=>m?.template??m?.photo;
  const picture=(m,s)=>m.id||(tpl(m)!=null?(snacks[tpl(m)].image??313+tpl(m)):m.items.length===1?catPicture(foods.get(m.items[0][0]).cat):s%2?432:433);
- const baseCount=m=>m.template!=null?breakfast(m.template).items.length:m.extraStart??Infinity;
+
  function portionRow(p,q,label,extra=false){
    const units=Bread.label(p,q);
    return `<li>${ProductCard.button(p,q)}<span>${extra?'<small>Aparte · </small>':''}${escape(label||p.name)}${units?` <small>· ${units}</small>`:''}</span><b>${qtyText(q,p)}</b></li>`;
@@ -53,12 +53,17 @@ const Planner=(()=>{
     (m.x?portionRow(referenceFor(shortSides[m.x]),m.g,sideLabel(m.x,m.g)):'')+
     m.items.map(([code,q],i)=>portionRow(foods.get(code),q,null,i>=count)).join('')+'</ul>';
  }
+ function mealStorage(r,b,frozen=false){
+   if(isSandwich(r)||b&&snackType(b)==='bocadillo')return '';
+   if(frozen)return r.parts?'Base congelada':'De tu congelador';
+   return r?storageName[r.mode]:b?snackTags[b.kind[1]]:'Personalizada';
+ }
  function mealCard(m,s,used){
    const label=slots[s],r=m?.id&&by(m.id);
    if(!m)return `<article class="pMeal pEmpty"><h3>${label}</h3>${btn('browse','Elegir '+label.toLowerCase(),'book',s)}${btn('edit','Crear con productos','plus',s,'pText')}</article>`;
    const locked=m.lock,b=snacks[tpl(m)],frozen=used.has(active+'-'+s);
-   const tags=frozen?(r.parts?'Base congelada':'De tu congelador'):r?storageName[r.mode]:b?snackTags[b.kind[1]]:'Personalizada';
-   const face=`<img src="img/${picture(m,s)}.webp" alt=""><div><h3>${escape(title(m))}</h3><span>${ico(frozen?'ice':b?snackIcons[b.kind[1]]:'book')}${r||b?(r||b).time+' min · ':''}${tags}</span>${b?'<em>Ver preparación '+ico('next')+'</em>':''}</div>`;
+   const tags=mealStorage(r,b,frozen);
+   const face=`<img src="img/${picture(m,s)}.webp" alt=""><div><h3>${escape(title(m))}</h3><span>${ico(!tags?'clock':frozen?'ice':b?snackIcons[b.kind[1]]:'book')}${r||b?(r||b).time+' min'+(tags?' · ':''):''}${tags}</span>${b?'<em>Ver preparación '+ico('next')+'</em>':''}</div>`;
    return `<article class="pMeal"><div class="pTop"><span class="label">${ico(['grain','pot','grain','bake'][s])}${label}</span>
     <button class="pLock" data-ui="lock" data-v="${s}" aria-pressed="${!!locked}" aria-label="${locked?'Desfijar':'Fijar'} ${label.toLowerCase()}">${ico('pin')}${locked?'Fijada':'Fijar'}</button></div>
     ${r?`<a href="#receta-${r.id}" data-diet-slot="${s}" class="pLink">${face}</a>`:btn(b?'methodSnack':'edit',face,'',s,'pLink')}
@@ -99,38 +104,58 @@ const Planner=(()=>{
     <p class="pHits" aria-live="polite"></p><div class="swapGrid"></div>`);
    const input=el.querySelector('input'),sort=el.querySelector('select');
    function paint(){
+     if(short)for(const button of el.querySelectorAll('[data-type]')){
+       button.hidden=st.filter==='bocadillo'&&['N','F','P','H'].includes(button.dataset.type);
+     }
      const q=word(st.search).split(' ');
      const list=items.filter(r=>{
        const f=st.filter;
        return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.category===f||r.kind.includes(f)):
-        f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
+        f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
+     if(st.filter==='bocadillo'&&!st.sort)list.sort((a,b)=>Number(b.image>=494)-Number(a.image>=494));
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
      el.querySelector('.pHits').textContent=list.length?(list.length===1?'1 receta':list.length+' recetas')+' · '+(short?'Por toma':'Por ración sin extras')+' · Elige para ver el ajuste':'Prueba con otro ingrediente o filtro.';
      el.querySelector('.swapGrid').innerHTML=list.map(r=>{
        const actual=short?tpl(current()[s])===r.id:current()[s]?.id===r.id;
-       return btn('preview',`<div class="swapPhoto"><img loading="lazy" decoding="async" alt="" src="img/${short?picture({template:r.id},s):r.id}.webp"><span>${ico('clock')}${r.time} min</span>${actual?'<b>En tu menú</b>':''}</div><span class="swapTag">${short?(r.basic?'Básico · Sin cocinar':r.batch?'Sin azúcar añadido · Congelable':snackTags[r.kind[1]]):storageName[r.mode]}</span><strong>${escape(short?r.title:r.name)}</strong><small>${r.kcal} kcal · ${fmt(r.macro[1])} g proteína</small>`,'',r.id,'swapPick');
+       const tag=isSandwich(r)?'':short?(r.basic?'Básico · Sin cocinar':r.batch?'Sin azúcar añadido · Congelable':snackTags[r.kind[1]]):storageName[r.mode];
+       return btn('preview',`<div class="swapPhoto"><img loading="lazy" decoding="async" alt="" src="img/${short?picture({template:r.id},s):r.id}.webp"><span>${ico('clock')}${r.time} min</span>${actual?'<b>En tu menú</b>':''}</div>${tag?'<span class="swapTag">'+tag+'</span>':''}<strong>${escape(short?r.title:r.name)}</strong><small>${r.kcal} kcal · ${fmt(r.macro[1])} g proteína</small>`,'',r.id,'swapPick');
      }).join('');
    }
    input.oninput=()=>{st.search=input.value;paint()};
    sort.onchange=()=>{st.sort=+sort.value;paint()};
    el.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{
      st.filter=b.dataset.type;
+     if(snackFamilies[st.filter])st.search=input.value='';
      el.querySelectorAll('[data-type]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
      paint();
    });
    paint();el.scrollTop=back?st.top:0;
  }
+ function sweetNote(b,m){
+   const p=foods.get(steviaCode),used=m.items.find(([code])=>code===steviaCode);
+   const dose=used?.[1]??steviaGrams(b);
+   if(!dose||b.kind[0]!=='D')return '';
+   const total=dose*(b.batch||1);
+   const amount=b.batch?qtyText(total,p)+' por molde de '+b.batch+' porciones · '+qtyText(dose,p)+' por porción':qtyText(dose,p)+' por ración';
+   const hint=snackType(b)==='francesa'?'Bátela con el huevo antes de empapar el pan.':
+    b.batch||/tortitas de (?!maíz)|bizcoch|tarta de queso|mug cake|galleta|crepes|gofres|pan de plátano|flan/i.test(b.title)?'Mézclala con los ingredientes húmedos antes de cocinar.':
+    'Reparte el granulado en la mezcla o la cobertura antes de servir.';
+   return `<div class="sweetNote">${ProductCard.button(p,total)}<div>
+     <b>Estevia granulada · ${used?'Incluida':'Opcional'}</b><strong>${amount}</strong>
+     <span>${hint} Medida para el bote Hacendado de 200 g. Si usas otro producto, revisa su concentración.</span>
+   </div></div>`;
+ }
  function howTo(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
-   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${ingredients(m)}</ul><b>Preparación para 4 raciones</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p></details>`;
+   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${ingredients(m)}</ul><b>Preparación para 4 raciones</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}${isSandwich(r)?'':`<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p>`}</details>`;
    if(!b)return '';
    if(b.batch){
      const rows=m.items.slice(0,baseCount(m)).map(([code,q])=>portionRow(foods.get(code),q*b.batch)).join('');
      return `<section class="prepSnack snackBatch">
        <h3>Molde de ${b.batch} porciones</h3>
        <p>La receta original lleva fruta y lácteos con azúcares naturales. Se prepara sin añadir azúcar.</p>
-       <ul class="pPortions">${rows}</ul>
+       <ul class="pPortions">${rows}</ul>${sweetNote(b,m)}
        <p class="batchNote">El menú y la compra cuentan una porción. Los extras «Aparte» se sirven fuera del bizcocho.</p>
        <h3>Preparación</h3><p>Precalienta el horno a 175 °C, con calor arriba y abajo. Forra un molde de 22 × 10 cm con papel de horno.</p>
        <p>${escape(b.prep)}</p>
@@ -138,17 +163,20 @@ const Planner=(()=>{
        <b>Para congelar</b><p>Envuelve las porciones frías por separado y congélalas en una bolsa cerrada. Pasa una a la nevera la noche anterior y tuéstala ligeramente al servir.</p>
      </section>`;
    }
-   return `<section class="prepSnack"><h3>Preparación</h3><p>${escape(b.prep)}</p>
-    <small>${{F:'Congela la preparación completa en porciones individuales.',P:'Congela solo la parte indicada. Monta el resto al servir.',N:'Guarda la preparación tapada en la nevera a 4 °C o menos hasta mañana.',H:'Prepárala justo antes de comer para conservar la textura.'}[b.kind[1]]}${m.items.length>baseCount(m)?' Toma los extras marcados «Aparte» como acompañamiento.':''}</small></section>`;
+   const note=snackType(b)==='bocadillo'?'':{F:'Congela la preparación completa en porciones individuales.',P:'Congela solo la parte indicada. Monta el resto al servir.',N:'Guarda la preparación tapada en la nevera a 4 °C o menos hasta mañana.',H:'Prepárala justo antes de comer para conservar la textura.'}[b.kind[1]];
+   const extra=m.items.length>baseCount(m)?'Toma los extras marcados «Aparte» como acompañamiento.':'';
+   return `<section class="prepSnack">${sweetNote(b,m)}<h3>Preparación</h3><p>${escape(b.prep)}</p>
+    ${note||extra?'<small>'+[note,extra].filter(Boolean).join(' ')+'</small>':''}</section>`;
  }
  function recipeHead(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
-   return `<div class="pLink showRecipe"><button class="recipeZoom" type="button" data-ui="openPhoto" aria-label="Ampliar foto de ${escape(title(m))}" aria-haspopup="dialog" aria-controls="recipePhoto"><img src="img/${picture(m,which)}.webp" alt="${escape(title(m))}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button><div><h3>${escape(title(m))}</h3><span>${ico('clock')}${(b||r).time} min · ${b?snackTags[b.kind[1]]:storageName[r.mode]}</span>${r&&!r.storeReady?'<small>Algún ingrediente sin referencia de tienda confirmada.</small>':''}</div></div>`;
+   const tag=mealStorage(r,b);
+   return `<div class="pLink showRecipe"><button class="recipeZoom" type="button" data-ui="openPhoto" aria-label="Ampliar foto de ${escape(title(m))}" aria-haspopup="dialog" aria-controls="recipePhoto"><img src="img/${picture(m,which)}.webp" alt="${escape(title(m))}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button><div><h3>${escape(title(m))}</h3><span>${ico('clock')}${(b||r).time} min${tag?' · '+tag:''}</span>${r&&!r.storeReady?'<small>Algún ingrediente sin referencia de tienda confirmada.</small>':''}</div></div>`;
  }
  function snackDetails(index){
-   const m=breakfast(index),b=snacks[index];
+   const m=breakfast(index),b=snacks[index],tag=mealStorage(null,b);
    return `<div class="snackDetails">
-    <p class="tiny">Valores por ${b.batch?'porción':'ración'} · ${snackTags[b.kind[1]]}</p>${macros(values(m))}
+    <p class="tiny">Valores por ${b.batch?'porción':'ración'}${tag?' · '+tag:''}</p>${macros(values(m))}
     <div class="snackMenu"><b>Mi dieta · ${dayNames[active]}</b>
      <div class="pPair">${btn('useBreakfast','Desayuno','grain',index)}${btn('useSnack','Merienda','day',index)}</div>
      <small>Elige una toma para ver el ajuste antes de guardarlo.</small>
@@ -189,14 +217,18 @@ const Planner=(()=>{
  }
  function preview(id){
    const st=browseState;
-   proposal=replaceMeal(current(),which,id,st.extras);
+   const dose=which%2?0:steviaGrams(snacks[id]);
+   const sweeten=!!dose&&st.sweetId===id;
+   proposal=replaceMeal(current(),which,id,st.extras,sweeten);
    const m=proposal[which];
    const el=open(bar('Cambiar '+slots[which].toLowerCase())+
     btn('backBrowse','‹ Volver a las recetas','','','pText')+recipeHead(m)+adjustments(proposal)+
     `<label class="pCheck swapExtra"><input type="checkbox" ${st.extras?'checked':''}>Permitir fruta, nueces o queso batido aparte</label>
+    ${dose?`<label class="pCheck swapExtra"><input type="checkbox" data-sweet ${sweeten?'checked':''}>Incluir ${qtyText(dose,foods.get(steviaCode))} de estevia Hacendado por ración</label>`:''}
     <h3>Tu ración</h3>${itemList(m,true)}${macros(values(m))}${howTo(m)}
     <div class="applyBar">${btn('confirmSwap','Usar y ajustar el día','check','','btn dark')}</div>`);
    el.querySelector('input').onchange=e=>{const y=el.scrollTop;st.extras=e.target.checked;preview(id);el.scrollTop=y};
+   if(dose)el.querySelector('[data-sweet]').onchange=e=>{const y=el.scrollTop;st.sweetId=e.target.checked?id:null;preview(id);el.scrollTop=y};
  }
 
  function menu(){
@@ -230,7 +262,7 @@ const Planner=(()=>{
    return sides[x][0]+(label?' · '+label:'');
  };
  const priority=p=>p.code==='8480000137784'?0:p.code==='8402001042041'?1:p.code==='8402001017223'?2:p.bakery||p.cat==='Patatas y boniato'||p.cat==='Verduras'?3:4;
- const productAliases=p=>[p.bakery?'panadería horno pan':'', p.frozen?'congelados congeladas':'',
+ const productAliases=p=>[p.code===steviaCode?'stevia edulcorante granulado eritritol en polvo':'',p.bakery?'panadería horno pan':'', p.frozen?'congelados congeladas':'',
    p.code==='8480000137784'?'kebav kebap kebab':'',p.bakery==='rolls'?'minipanecillos panecillos':'',
    p.code==='8402001042041'?'boniato frito tiras':'',p.code==='8402001017223'?'airfryer air fryer':''].join(' ');
  const catalogControls=()=>`<div class="pFilters"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar producto o código de barras" placeholder="Producto o código de barras" value="${escape(phrase)}"></label><label class="pSelect"><select aria-label="Categoría de producto"><option value="">Todas las categorías</option>${cats.map(c=>`<option ${filterCat===c?'selected':''}>${escape(c)}</option>`).join('')}</select>${ico('down')}</label>
@@ -277,6 +309,7 @@ const Planner=(()=>{
  }
  // Usa los mismos tamaños de ración en Productos, el menú y las sustituciones.
  function portions(p){
+   if(p.code===steviaCode)return [['Suave',.5],['Medio',1],['Intenso',1.5]];
    if(p.code===menuFoods.yogurt)return [['1 yogur',125],['2 yogures',250]];
    if(p.code===menuFoods.quark)return [['¼ tarrina',125],['½ tarrina',250]];
    if(p.code===menuFoods.milk)return [['1 vaso',250],['1 tazón',300]];
@@ -290,7 +323,7 @@ const Planner=(()=>{
 
    const box=$('#foodBox'),base=p.unit==='ud'?1:100;
    const before=mode?.index!=null&&mode.kind==='item'?draft.items[mode.index]:null;
-   const q=before?(before[0]===p.code?before[1]:Math.max(1,Math.min(p.unit==='ud'?12:2500,Math.round(before[1]*foods.get(before[0]).values[0]*base/((foods.get(before[0]).unit==='ud'?1:100)*p.values[0]))))):p.type==='fitia'?30:base;
+   const q=before?(before[0]===p.code?before[1]:p.code===steviaCode?1:Math.max(1,Math.min(p.unit==='ud'?12:2500,Math.round(before[1]*foods.get(before[0]).values[0]*base/((foods.get(before[0]).unit==='ud'?1:100)*p.values[0]))))):p.type==='fitia'?30:base;
    const quick=mode?.kind==='ingredient'?[]:portions(p);
    const rice=sideRows.find(([x,,,key])=>ricePack(x)&&shoppingPairs[key]===p.code);
    const initial=mode?.kind==='ingredient'?by(draft.id).ingredients[mode.index][0]/4:
@@ -487,7 +520,7 @@ const Planner=(()=>{
        ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>${match.link?'Mercadona':mrk(match)} · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
      }).join('')}</details></div>`:''}
    ${draft.items.map(([code,n],i)=>{const p=foods.get(code),pieces=Bread.label(p,n);return `<div class="pIng">${ProductCard.button(p,n)}<div><strong>${escape(p.name)}</strong><small>${pieces?pieces+' · ':''}${qtyText(n,p)} · ${Math.round(p.values[0]*n/(p.unit==='ud'?1:100))} kcal</small><div class="pInline">${btn('quantity','Cantidad y ficha','',i,'pText')}${btn('swap','Sustituir','',i,'pText')}</div></div>${xBtn('removeItem','Quitar '+p.name,i)}</div>`}).join('')}
-   <div class="pControls">${btn('addItem','Añadir producto','plus')}${which%2?btn('addItem','Añadir congelado','ice','Congelados'):''}</div>
+   <div class="pControls">${btn('addItem','Añadir producto','plus')}${which%2&&!isSandwich(r)?btn('addItem','Añadir congelado','ice','Congelados'):''}</div>
    <div id="pDayPreview"></div>
    <p class="pNote">Al guardar se fija esta comida. Si el día está completo, se ajustan las cantidades de las demás tomas libres.</p>
    <div class="pControls">${btn('applyMeal','Guardar comida','check','','btn dark')}${current()[which]?btn('dropMeal','Vaciar comida','','','pText'):''}</div>`);
@@ -500,8 +533,8 @@ const Planner=(()=>{
    <label class="pField">Mostrar<select><option value="all">Todo el recetario</option><option value="ice">Mi congelador</option><option value="fav">Mis favoritas</option><option value="full">100 % congelables</option><option value="pie">Pasteles</option></select></label><div class="pMatches"></div>`);
    const input=el.querySelector('input'),sel=el.querySelector('select');
    function paint(){
-     const results=order.filter(r=>({all:true,ice:db.ice.some(f=>!f.previous&&f.id===r.id),fav:isFav(r.id),full:r.mode==='full',pie:r.pie})[sel.value]&&word(input.value).split(' ').every(k=>r.key.includes(k)));
-     el.querySelector('.pMatches').innerHTML=results.map(r=>`<button data-ui="selectRecipe" data-v="${r.id}"><img src="img/${r.id}.webp" loading="lazy" alt=""><span>${escape(r.name)}<small>${r.kcal} kcal · ${storageName[r.mode]}</small></span></button>`).join('')||'<p class="pNote">No hay recetas con estos filtros.</p>';
+     const results=order.filter(r=>({all:true,ice:!isSandwich(r)&&db.ice.some(f=>!f.previous&&f.id===r.id),fav:isFav(r.id),full:r.mode==='full',pie:r.pie})[sel.value]&&word(input.value).split(' ').every(k=>r.key.includes(k)));
+     el.querySelector('.pMatches').innerHTML=results.map(r=>`<button data-ui="selectRecipe" data-v="${r.id}"><img src="img/${r.id}.webp" loading="lazy" alt=""><span>${escape(r.name)}<small>${r.kcal} kcal${isSandwich(r)?'':' · '+storageName[r.mode]}</small></span></button>`).join('')||'<p class="pNote">No hay recetas con estos filtros.</p>';
    }
    input.oninput=sel.onchange=paint;paint();
  }

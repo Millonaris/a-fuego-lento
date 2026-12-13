@@ -412,3 +412,9 @@
 .snackBatch .batchNote{font-size:.89rem;line-height:1.45;color:#475647;margin-bottom:20px}
 .snackBatch p:last-child{margin-bottom:0}
 .snackBatch>p+b{display:block;margin-top:16px}
+.sweetNote{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;background:#fffdf7;border:1px solid #e8dcc5;border-radius:14px;margin:12px 0 17px;color:var(--green)}
+.sweetNote>div{flex:1;min-width:0}
+.sweetNote strong,.sweetNote span,.sweetNote b{display:block}
+.sweetNote b{color:#8f4a19;font-size:.88rem}
+.sweetNote span{font-size:.875rem;line-height:1.45;margin-top:3px;color:var(--muted)}
+@media(max-width:500px){.sweetNote{gap:7px;padding:10px}.sweetNote strong{font-size:.96rem}}

@@ -42,6 +42,15 @@ const Diet = (() => {
    ['Muesli con manzana y yogur griego ligero',['muesli',70,40,100,5],['yogurt',250,150,325,25],['apple',125,85,195,10],['walnuts',20,10,40,5]],
    ['Crema de cacahuete con manzana y cereales',['apple',150,100,200,10],['peanut',30,15,45,5],['yogurt',225,150,300,25],['flakes',55,25,90,5]]
  ];
+ // Propuesta culinaria por toma, específica para el granulado Hacendado de 200 g.
+ const steviaCode='8480000198174';
+ function steviaGrams(b){
+   if(b?.kind[0]!=='D')return 0;
+   if(b.batch)return /cacao puro|remolinos de cacahuete/i.test(b.title)?1.5:/plátano|piña|manzana/.test(b.title) ? .75 : 1;
+   if(/plátano|pasas|vainilla|mango|piña|dátiles/.test(b.title))return .5;
+   if(/cacao|limón|calabaza|bizcocho|torrijas/.test(b.title))return 1;
+   return .75;
+ }
  const snacks=snackBook.map((entry,i)=>{
    // Las masas y los platos congelados conservan sus proporciones.
    if(entry.parts){
@@ -63,9 +72,16 @@ const Diet = (() => {
    }
    return {...entry,title:bases[i][0],id:i,storeReady:bases[i].slice(1).map(toItem).every(([c])=>storeReady(foods.get(c)))};
  });
- function breakfast(t){
-   const b=bases[t];
-   return {title:b[0],items:b.slice(1).map(toItem),template:t};
+ function breakfast(t,sweeten=false){
+   const b=bases[t],items=b.slice(1).map(toItem);
+   const dose=sweeten&&steviaGrams(snacks[t]);
+   if(dose)items.push([steviaCode,dose]);
+   return {title:b[0],items,template:t};
+ }
+ function recipeItemCount(m){
+   if(m.template==null)return m.extraStart??Infinity;
+   const n=bases[m.template].length-1;
+   return n+Number(m.items[n]?.[0]===steviaCode);
  }
  function bounds(x){
    const pieces=Bread.automatic(sideBread(x));
@@ -102,8 +118,9 @@ const Diet = (() => {
      if(m.extraStart!=null){m.items=m.items.slice(0,m.extraStart);delete m.extraStart}
      if(m.template==null)continue;
      const b=bases[m.template];
-     m.items=m.items.slice(0,b.length-1);
+     m.items=m.items.slice(0,recipeItemCount(m));
      m.items.forEach((a,i)=>{
+       if(a[0]===steviaCode)return;
        const [,,min,max,step,choices]=b[i+1],p=foods.get(a[0]);
        if(Bread.weights(p).length)a[1]=Bread.nearest(p,a[1],b[0]);
        if(max>min&&p.unit!=='ud')knobs.push({a,k:1,min,max,step,choices,v:p.values});
@@ -188,8 +205,8 @@ const Diet = (() => {
    }
    return score(total);
  }
- function replaceMeal(day,slot,id,extras=true){
-   const make=()=>slot%2?plate(id):breakfast(id);
+ function replaceMeal(day,slot,id,extras=true,sweeten=false){
+   const make=()=>slot%2?plate(id):breakfast(id,sweeten);
    const meal=make();
    const previous=day[slot]?.x;
    const keep=meal.id&&by(id).options.includes(previous)?[previous]:[];
@@ -348,5 +365,5 @@ const Diet = (() => {
    }
    return {rows:[...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),price,priced,batches};
  }
- return {freshParts,state,foods,slots,dayNames,sum,values,round,stock,plate,generate,reserved,shopping,adjust,score,breakfast,snacks,replaceMeal};
+ return {steviaCode,steviaGrams,recipeItemCount,freshParts,state,foods,slots,dayNames,sum,values,round,stock,plate,generate,reserved,shopping,adjust,score,breakfast,snacks,replaceMeal};
 })();

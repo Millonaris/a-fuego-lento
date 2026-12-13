@@ -41,7 +41,7 @@ function loadKitchen(saved={}){
  const code=files.map(read).join('\n;\n')+`
  return {ProductCard,document,recipes,order,porPartes,featuredMeals,recentCount,libraryRecentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
-  preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,
+  preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
   equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,Bread,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
@@ -67,7 +67,7 @@ const {recipes,order,porPartes,featuredMeals,recentCount,winterCount,preferred,s
 assert(!/Organiza tu tanda|splitBatch|splitgrid|del reparto|storageBox/.test(js));
 const counts=rs=>rs.reduce((o,r)=>{o[r.mode]=(o[r.mode]||0)+1;return o},{});
 const guisos=recipes.filter(r=>r.stew),nuevos=recipes.filter(r=>r.isNew);
-assert.deepEqual(counts(recipes),{full:272,parts:28,cold:12});
+assert.deepEqual(counts(recipes),{full:272,parts:23,cold:12,fresh:5});
 assert.deepEqual(counts(guisos),{full:254,parts:5});
 assert.deepEqual(counts(nuevos),{full:24});
 assert(!guisos.some(r=>r.ingredients.some(i=>i[2].includes("aceite"))));
@@ -328,14 +328,14 @@ const recent=recipes.filter(r=>r.recent);
 // El catálogo comparte las recetas del menú, pero el generador de platos conserva su orden propio.
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
 const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack);
-const photoIds=Array.from({length:165},(_,i)=>i<105?313+i:434+(i-105));
-assert.equal(allRecipes.length,477);
-assert.equal(new Set(ids(allRecipes)).size,477);
-assert.equal(Diet.snacks.length,165);
+const photoIds=Array.from({length:189},(_,i)=>i<105?313+i:434+(i-105));
+assert.equal(allRecipes.length,501);
+assert.equal(new Set(ids(allRecipes)).size,501);
+assert.equal(Diet.snacks.length,189);
 assert.deepEqual(ids(snacks),photoIds);
 assert.deepEqual(ids(engine.find({},'Desayunos y meriendas')),photoIds);
 assert.deepEqual(ids(engine.find({},'Comidas y cenas')),ids(recipes));
-assert.deepEqual(counts(snacks),{fresh:98,cold:20,parts:17,full:30});
+assert.deepEqual(counts(snacks),{fresh:122,cold:20,parts:17,full:30});
 for(const mode of ['fresh','cold','parts','full']){
  assert.deepEqual(ids(engine.find({},'Todas',mode)),ids(allRecipes.filter(r=>r.mode===mode)),mode);
 }
@@ -361,12 +361,12 @@ assert.deepEqual(ids(engine.find({protein:'25',time:'10'},'Desayunos y meriendas
 
 // Las familias nuevas amplían las categorías anteriores, incluidos los bocadillos del recetario de platos.
 const newSnacks=snacks.filter(r=>Diet.snacks[r.template].family);
-assert.equal(newSnacks.length,48);
-assert.equal(engine.libraryRecentCount,96);
+assert.equal(newSnacks.length,72);
+assert.equal(engine.libraryRecentCount,120);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
- ['Nuevas',96,ids([...recent,...newSnacks])],
- ['Bocadillos',44,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
+ ['Nuevas',120,ids([...recent,...newSnacks])],
+ ['Bocadillos',68,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],
  ['Bizcochos',14,[347,392,...newFamilyIds('bizcocho')]]
 ];
@@ -379,7 +379,31 @@ for(const [category,n,expected] of categories){
 assert.deepEqual(search('sin recientes'),ids(allRecipes.filter(r=>r.snack?!Diet.snacks[r.template].family:!r.recent)));
 assert.deepEqual(search('tostadas francesas sin canela'),[348]);
 assert.deepEqual(search('bizcochos con cacao sin plátano'),[485]);
-assert.deepEqual(search('bocadillos con merluza'),[463]);
+assert.deepEqual(search('bocadillos con merluza'),[463,508]);
+// Los bocadillos se montan directamente. La compra histórica conserva las cinco bases antiguas.
+const sandwiches=engine.find({},'Bocadillos');
+assert.deepEqual(counts(sandwiches),{fresh:sandwiches.length});
+assert.deepEqual(ids(sandwiches.filter(r=>!r.snack&&r.parts)),[37,38,39,40,41]);
+const storageText=/congel|nevera|por partes|al momento|la víspera|conservar la textura|data-addice|data-jump|class="(?:mode |chill|nextday)|undefined/i;
+for(const r of sandwiches){
+ assert.doesNotMatch(engine.card(r),storageText,r.name);
+ engine.recipe(r);
+ const html=engine.document.getElementById('sheet').innerHTML;
+ assert.match(html,/Preparación/,r.name);
+ assert.doesNotMatch(html,storageText,r.name);
+}
+for(const [path,n] of [['nuevos',24],['rapidos',32],['calientes',29]]){
+ engine.reset('bocadillos/'+path);
+ assert.equal(engine.document.getElementById('grid').innerHTML.match(/<article class="card">/g).length,n,path);
+}
+engine.reset('bocadillos/por-partes');
+assert(engine.document.getElementById('methods').hidden);
+assert(engine.document.querySelector('[data-extra="ice"]').hidden);
+assert.equal(engine.document.getElementById('grid').innerHTML.match(/<article class="card">/g).length,sandwiches.length);
+engine.reset();
+assert(!engine.document.getElementById('methods').hidden);
+assert(!engine.document.querySelector('[data-extra="ice"]').hidden);
+assert.match(engine.card(recipes[30]),/Congela/);
 console.log(allRecipes.length,'recetas en el buscador, con',snacks.length,'desayunos y meriendas.');
 
 const objective={foods:['Carne o pescado'],fat:'12',protein:'35',lean:true};
@@ -402,7 +426,7 @@ assert.deepEqual(ids(findPlates()),ids(recipes));
 assert.deepEqual(ids(findPlates({market:true})),ids(recipes.filter(r=>r.storeReady)));
 assert.deepEqual(ids(findPlates({market:true,...objective},'Nuevas','full')),ids(recent.filter(r=>r.storeReady&&objectiveMatch(r))));
 assert.deepEqual(ids(engine.find({},'Guisos')),ids(guisos));
-for(const [mode,count] of Object.entries({full:272,parts:28,cold:12}))assert.equal(findPlates({},'Todas',mode).length,count);
+for(const [mode,count] of Object.entries({full:272,parts:23,cold:12,fresh:5}))assert.equal(findPlates({},'Todas',mode).length,count);
 assert.equal(engine.find({},'Guisos','full').length,254);
 assert.deepEqual(ids(findPlates(objective,'Nuevas','full')),ids(recent.filter(r=>objectiveMatch(r))));
 for(const r of recent){
