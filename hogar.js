@@ -70,6 +70,7 @@ const Hogar=(()=>{
    <p class="jNote">Hoy registra lo que has comido por fecha. El simulador «Mi día» sigue siendo independiente.</p></section>
    <aside>
     ${!done[3]?`<button class="jCta" data-act="dinner">${pic(265)}<span><small>Según tus macros</small>¿Qué puedo cenar hoy?</span>${ico('next')}</button>`:''}
+    ${link('rapidas','Comidas en 5–15 min','clock','jQuickLink')}
     <section class="jBox"><h3>Para mañana</h3>
     ${tomo.map(x=>`<div class="jRow">${pic(x.m.id)}<div><b>${esc(name(x.m))}</b><small>Pasa ${by(x.m.id).parts?'la base':'una ración'} a la nevera.</small></div></div>`).join('')}
     ${A.day(1).map(m=>m?.x?`<p>Prepara ${qty(m.g,'g')} de ${shortSides[m.x]}.</p>`:'').join('')}

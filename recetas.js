@@ -18712,6 +18712,494 @@ const recipes = [
     "freeze": "Reparte los dados de cordero y zanahoria con la lenteja todavía fluida, dejando un pequeño espacio en la parte superior de cada recipiente. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
     "finish": "Descongela una porción en la nevera. Añade un chorrito de agua y calienta tapado 8–11 minutos a fuego bajo. Remueve desde el fondo cada dos minutos para que la lenteja no se agarre. Comprueba que toda la ración llegue a 75 °C.",
     "side": "Se puede tomar tal cual. Si necesitas más hidratos, acompaña con arroz basmati cocido aparte."
+  },
+  {
+    "id": 518,
+    "name": "Arroz con pollo asado y pimientos",
+    "quick": "Microondas",
+    "section": "Arroces",
+    "desc": "Un vasito de arroz, una bandeja de pollo ya asado y una lata pequeña de pimientos. El tomate deja el arroz jugoso.",
+    "time": 5,
+    "active": 3,
+    "ingredients": [
+      [
+        500,
+        "g",
+        "arroz blanco en vasito"
+      ],
+      [
+        560,
+        "g",
+        "tiras de pechuga de pollo asada"
+      ],
+      [
+        240,
+        "g",
+        "pimiento rojo asado y escurrido"
+      ],
+      [
+        160,
+        "g",
+        "tomate frito sin azúcares añadidos"
+      ]
+    ],
+    "steps": [
+      "Calienta el vasito de arroz en el microondas siguiendo el envase. Mientras tanto, escurre el pimiento.",
+      "En un bol apto para microondas mezcla el pollo, el pimiento y el tomate. Tapa sin cerrar herméticamente y calienta según las indicaciones del pollo. Remueve a mitad.",
+      "Cuando esté bien caliente, incorpora el arroz y suelta los granos con un tenedor."
+    ],
+    "side": "Usa el mismo bol para calentar y comer. El peso del arroz corresponde al vasito ya cocido.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 519,
+    "name": "Alubias con atún, maíz y limón",
+    "quick": "Sin cocinar",
+    "section": "Ensaladas",
+    "desc": "Un plato frío de cuchara con dos latas pequeñas de atún. El jugo de los tomates y el limón hacen de aliño.",
+    "time": 5,
+    "active": 5,
+    "ingredients": [
+      [
+        800,
+        "g",
+        "alubias blancas cocidas y escurridas"
+      ],
+      [
+        480,
+        "g",
+        "atún al natural escurrido"
+      ],
+      [
+        400,
+        "g",
+        "tomates cherry"
+      ],
+      [
+        280,
+        "g",
+        "maíz dulce escurrido"
+      ],
+      [
+        40,
+        "ml",
+        "zumo de limón"
+      ]
+    ],
+    "steps": [
+      "Aclara las alubias y escúrrelas junto con el maíz. Escurre también el atún.",
+      "Lava y parte los tomates en dos. Aprieta unos cuantos contra el fondo del bol con el zumo de limón.",
+      "Añade las alubias y el maíz. Incorpora el atún en lascas y mezcla con suavidad."
+    ],
+    "side": "Si lo llevas al taller, guarda el aliño aparte y mantén el recipiente refrigerado hasta comer.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 520,
+    "name": "Wrap integral de pavo y pimiento asado",
+    "quick": "Sin cocinar",
+    "section": "Fajitas",
+    "desc": "El queso de untar sujeta el relleno. Con el pimiento bien escurrido puedes comer estos rollitos con la mano.",
+    "time": 5,
+    "active": 5,
+    "ingredients": [
+      [
+        360,
+        "g",
+        "tortillas de trigo integrales"
+      ],
+      [
+        480,
+        "g",
+        "pechuga de pavo en lonchas"
+      ],
+      [
+        240,
+        "g",
+        "pimiento rojo asado y escurrido"
+      ],
+      [
+        120,
+        "g",
+        "queso de untar ligero"
+      ]
+    ],
+    "steps": [
+      "Usa tortillas listas para comer. Escurre el pimiento y seca las tiras con papel de cocina.",
+      "Reparte el queso sobre las tortillas. Coloca el pavo y las tiras de pimiento en el centro, sin llegar a los bordes.",
+      "Dobla los lados hacia dentro, enrolla bien y corta en diagonal."
+    ],
+    "side": "Para llevar, envuelve cada rollito con la unión hacia abajo y consérvalo en frío.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 521,
+    "name": "Pan de cristal con serrano y queso de Burgos",
+    "quick": "Sin cocinar",
+    "section": "Tostas",
+    "desc": "Un pan de cristal abierto en dos, medio paquete de jamón y queso fresco. El tomate va directamente sobre la miga.",
+    "time": 5,
+    "active": 5,
+    "ingredients": [
+      [
+        240,
+        "g",
+        "pan de cristal redondo"
+      ],
+      [
+        180,
+        "g",
+        "jamón serrano en lonchas"
+      ],
+      [
+        500,
+        "g",
+        "queso fresco de Burgos 0 %"
+      ],
+      [
+        400,
+        "g",
+        "tomate"
+      ]
+    ],
+    "steps": [
+      "Lava el tomate, pártelo y rállalo por la cara gruesa del rallador.",
+      "Abre el pan y reparte la pulpa entre las dos mitades. Escurre el queso y córtalo en rodajas.",
+      "Coloca el queso y termina con las lonchas de jamón dobladas."
+    ],
+    "side": "Monta las dos tostas justo antes de comer para conservar la corteza crujiente.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 522,
+    "name": "Triángulos de pollo con salsa mexicana",
+    "quick": "Sartén",
+    "section": "Fajitas",
+    "desc": "Una quesadilla crujiente por fuera y jugosa por dentro. La salsa mexicana aporta el toque picante.",
+    "time": 10,
+    "active": 6,
+    "ingredients": [
+      [
+        360,
+        "g",
+        "tortillas de trigo integrales"
+      ],
+      [
+        400,
+        "g",
+        "tiras de pechuga de pollo asada"
+      ],
+      [
+        200,
+        "g",
+        "maíz dulce escurrido"
+      ],
+      [
+        80,
+        "g",
+        "mozzarella rallada"
+      ],
+      [
+        160,
+        "g",
+        "salsa mexicana"
+      ]
+    ],
+    "steps": [
+      "Escurre el maíz y trocea las tiras de pollo ya asadas. Mezcla ambos con la salsa mexicana.",
+      "Extiende una tortilla en una sartén antiadherente. Reparte la mitad del queso, el relleno y el resto del queso. Cubre con la segunda tortilla.",
+      "Tapa y calienta a fuego medio-bajo 3 minutos. Dale la vuelta con ayuda de un plato y dora 2–3 minutos más, hasta que el centro esté bien caliente."
+    ],
+    "side": "Deja un borde libre al montar la quesadilla. Espera medio minuto antes de cortarla en triángulos.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 523,
+    "name": "Garbanzos de cuchara con atún y espinacas",
+    "quick": "Cazo",
+    "section": "Guisos",
+    "desc": "Potaje corto con garbanzos de bote. Al aplastar unos cuantos se espesa el caldo sin usar harina.",
+    "time": 10,
+    "active": 4,
+    "ingredients": [
+      [
+        800,
+        "g",
+        "garbanzos cocidos y escurridos"
+      ],
+      [
+        480,
+        "g",
+        "atún al natural escurrido"
+      ],
+      [
+        600,
+        "g",
+        "tomate tamizado sin piel"
+      ],
+      [
+        240,
+        "g",
+        "espinacas frescas"
+      ],
+      [
+        400,
+        "ml",
+        "caldo de pollo"
+      ]
+    ],
+    "steps": [
+      "Aclara y escurre los garbanzos. Ponlos en un cazo con el caldo y el tomate. Tapa y lleva a ebullición.",
+      "Aplasta una cucharada de garbanzos contra la pared del cazo. Añade las espinacas lavadas y cuece 3 minutos.",
+      "Incorpora el atún escurrido en trozos grandes. Mantén un hervor suave 2 minutos y retira."
+    ],
+    "side": "Deja un poco de caldo extra en cada ración para que el atún conserve la jugosidad.",
+    "freeze": "Reparte en recipientes poco profundos con el atún cubierto por el caldo. Enfría y congela por raciones.",
+    "finish": "Calienta a fuego suave, removiendo desde el fondo. Si ha espesado, incorpora un poco de agua y comprueba que llegue a 75 °C en el centro."
+  },
+  {
+    "id": 524,
+    "name": "Revuelto de pavo y espinacas con pan integral",
+    "quick": "Sartén",
+    "section": "Revueltos",
+    "desc": "Dos huevos, pavo en lonchas y un puñado de espinacas. El panecillo integral ya está incluido en la ración.",
+    "time": 10,
+    "active": 8,
+    "ingredients": [
+      [
+        8,
+        "ud",
+        "huevo M"
+      ],
+      [
+        360,
+        "g",
+        "pechuga de pavo en lonchas"
+      ],
+      [
+        280,
+        "g",
+        "espinacas frescas"
+      ],
+      [
+        180,
+        "g",
+        "panecillo integral"
+      ]
+    ],
+    "steps": [
+      "Corta el pavo en tiras y bate los huevos. Lava y escurre las espinacas.",
+      "En una sartén antiadherente, tapa las espinacas húmedas 2 minutos a fuego medio. Destapa, deja evaporar el agua y añade el pavo.",
+      "Añade el huevo. Remueve a fuego medio-bajo con una espátula hasta que esté completamente cuajado. Sirve con el pan."
+    ],
+    "side": "Abre el panecillo y usa las dos mitades para recoger el revuelto.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 525,
+    "name": "Pizza de sartén con atún y pimientos",
+    "quick": "Sartén",
+    "section": "Pizzas",
+    "desc": "Una tortilla integral hace de base fina. La tapa ayuda a fundir la mozzarella sin encender el horno.",
+    "time": 10,
+    "active": 6,
+    "ingredients": [
+      [
+        180,
+        "g",
+        "tortillas de trigo integrales"
+      ],
+      [
+        480,
+        "g",
+        "atún al natural escurrido"
+      ],
+      [
+        120,
+        "g",
+        "tomate frito sin azúcares añadidos"
+      ],
+      [
+        100,
+        "g",
+        "mozzarella rallada"
+      ],
+      [
+        240,
+        "g",
+        "pimiento rojo asado y escurrido"
+      ]
+    ],
+    "steps": [
+      "Escurre muy bien el atún y el pimiento. Tuesta la tortilla en una sartén antiadherente durante 1 minuto y dale la vuelta.",
+      "Baja el fuego. Extiende una capa fina de tomate, reparte el atún en lascas y coloca el pimiento y la mozzarella.",
+      "Tapa 3–4 minutos a fuego bajo, hasta fundir el queso. Destapa y deja la base crujiente un minuto más."
+    ],
+    "side": "Pasa la pizza a una tabla y córtala con tijeras. Si haces varias, cocina una por tanda.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 526,
+    "name": "Raviolis de ricotta con pollo y tomate",
+    "quick": "Cazo",
+    "section": "Pasta",
+    "desc": "Media bandeja de pasta fresca por persona. La salsa se prepara en el mismo cazo y envuelve los raviolis sin romperlos.",
+    "time": 15,
+    "active": 6,
+    "ingredients": [
+      [
+        500,
+        "g",
+        "raviolis frescos de ricotta y espinacas"
+      ],
+      [
+        400,
+        "g",
+        "tiras de pechuga de pollo asada"
+      ],
+      [
+        400,
+        "g",
+        "tomate frito sin azúcares añadidos"
+      ]
+    ],
+    "steps": [
+      "Pon a hervir agua en un cazo tapado. Cuece la pasta fresca el tiempo que indique el paquete.",
+      "Escurre los raviolis reservando un poco del agua. En el cazo mezcla el tomate y el pollo asado con una cucharada de esa agua.",
+      "Calienta 2–3 minutos o lo indicado en el envase del pollo. Cuando esté bien caliente, vuelve a incorporar la pasta y mezcla durante 30 segundos."
+    ],
+    "side": "Pesa la pasta fresca antes de cocerla. Agita el cazo suavemente en vez de remover con fuerza.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 527,
+    "name": "Lentejas rápidas con jamón y pimiento",
+    "quick": "Cazo",
+    "section": "Guisos",
+    "desc": "El pimiento asado da sabor al caldo desde el primer minuto. Las lentejas ya vienen cocidas y solo necesitan un hervor corto.",
+    "time": 15,
+    "active": 5,
+    "ingredients": [
+      [
+        800,
+        "g",
+        "lentejas cocidas y escurridas"
+      ],
+      [
+        360,
+        "g",
+        "jamón cocido en lonchas"
+      ],
+      [
+        240,
+        "g",
+        "pimiento rojo asado y escurrido"
+      ],
+      [
+        400,
+        "g",
+        "tomate tamizado sin piel"
+      ],
+      [
+        600,
+        "ml",
+        "caldo de pollo"
+      ]
+    ],
+    "steps": [
+      "Corta el pimiento escurrido y el jamón en tiras. Pon el pimiento, el tomate y el caldo en un cazo y lleva a ebullición.",
+      "Aclara las lentejas, escúrrelas y échalas al cazo. Cuece a fuego suave 5 minutos.",
+      "Chafa algunas lentejas con el dorso de la cuchara. Añade el jamón y cuece otros 2 minutos."
+    ],
+    "side": "Para dos raciones, usa un tarro de 400 g de lentejas escurridas.",
+    "freeze": "Guarda cada ración con suficiente caldo para cubrir las lentejas. Enfría en recipientes bajos y congela.",
+    "finish": "Recalienta con unas cucharadas de agua y remueve con suavidad hasta que alcance 75 °C en el centro."
+  },
+  {
+    "id": 528,
+    "name": "Guisantes con serrano, champiñones y huevo",
+    "quick": "Sartén",
+    "section": "Huevos",
+    "desc": "El huevo se cuaja encima de los guisantes. Los champiñones se cocinan en su propio jugo, sin añadir aceite.",
+    "time": 15,
+    "active": 8,
+    "ingredients": [
+      [
+        800,
+        "g",
+        "guisantes en conserva escurridos"
+      ],
+      [
+        180,
+        "g",
+        "jamón serrano en lonchas"
+      ],
+      [
+        480,
+        "g",
+        "champiñones"
+      ],
+      [
+        4,
+        "ud",
+        "huevo M"
+      ]
+    ],
+    "steps": [
+      "Limpia y lamina los champiñones. Ponlos en una sartén antiadherente con una cucharada de agua. Tapa y cocina 4 minutos a fuego medio.",
+      "Escurre los guisantes, añádelos con el jamón cortado en tiras y mezcla 2 minutos.",
+      "Haz un hueco, casca el huevo en una taza y deslízalo en el centro. Tapa y cocina 5–7 minutos o hasta que la clara y la yema estén completamente cuajadas."
+    ],
+    "side": "Sirve en cuanto cuaje el huevo. Prueba los guisantes antes de añadir sal, porque el jamón ya aporta bastante.",
+    "freeze": "",
+    "finish": ""
+  },
+  {
+    "id": 529,
+    "name": "Merluza en salsa de pimientos con alubias",
+    "quick": "Cazo",
+    "section": "Guisos",
+    "desc": "Una salsa de pimiento asado espesada con alubias. Utiliza merluza fresca limpia y cortada en piezas pequeñas para que se haga enseguida.",
+    "time": 15,
+    "active": 6,
+    "ingredients": [
+      [
+        700,
+        "g",
+        "merluza fresca sin piel ni espinas"
+      ],
+      [
+        480,
+        "g",
+        "pimiento rojo asado y escurrido"
+      ],
+      [
+        800,
+        "g",
+        "alubias blancas cocidas y escurridas"
+      ],
+      [
+        400,
+        "g",
+        "tomate tamizado sin piel"
+      ]
+    ],
+    "steps": [
+      "Aclara las alubias. Tritura una cucharada de ellas con el pimiento escurrido, el tomate y medio vaso de agua por ración.",
+      "Vierte la salsa en una cazuela pequeña. Añade las alubias restantes y calienta hasta que hierva suavemente.",
+      "Corta la merluza limpia en dados de unos 2 cm. Incorpora, tapa y cocina a fuego suave 5–7 minutos. Comprueba que el centro de los trozos alcance al menos 60 °C durante un minuto. Prolonga si es necesario."
+    ],
+    "side": "Mueve la cazuela por las asas para conservar los trozos de merluza enteros.",
+    "freeze": "Reparte el pescado en recipientes bajos y cúbrelo por completo con la salsa y las alubias. Enfría y congela en porciones.",
+    "finish": "Recalienta la merluza tapada, a fuego suave, hasta alcanzar 75 °C en el centro. Añade un chorrito de agua si hace falta."
   }
 ];
 for(const r of recipes){

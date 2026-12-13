@@ -411,12 +411,12 @@ for(let j=0;j<20;j++){
  D.generate(week);
  assert(new Set(st.week.flat().filter(m=>m.id).map(m=>m.id)).size<=4);
  for(const row of st.week){
-   assert(row.length===4 && row.every(m=>m&&(!m.x||recipes[m.id-1].options.includes(m.x))));
+   assert(row.length===4 && row.every(m=>m&&(!m.x||api.by(m.id).options.includes(m.x))));
    row.forEach(verifyBread);
    assert(D.sum(row).every(n=>Number.isFinite(n)&&n>0));
    for(const m of row.filter(m=>m.id)){
      verifyRicePack(m);
-     const r=recipes[m.id-1];
+     const r=api.by(m.id);
      assert(r.storeReady&&r.fat<=16&&r.protein>=30&&r.lean&&r.mode==='full'&&r.families.includes('Carne o pescado')&&!r.families.includes('Cordero'));
    }
    for(const m of row.filter(m=>m.template!=null)){
@@ -551,7 +551,7 @@ for(const id of rollSnacks){
  console.log(count,'dulces con estevia opcional. Cantidad por molde, ajuste y compra comprobados.');
 }
 const images=new Set();
-for(let id=0;id<518;id++){
+for(let id=0;id<530;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
@@ -603,7 +603,7 @@ for(const slot of [0,1,2,3]){
        assert.equal(m.id??m.template,orig.id??orig.template);
        if(orig.lock)assert.deepEqual(m,orig);
      }
-     if(m.x)assert(recipes[m.id-1].options.includes(m.x));
+     if(m.x)assert(api.by(m.id).options.includes(m.x));
      for(const [code,n] of m.items){
        if(code==='HSN-EVOWHEY-V')assert.equal(n,30);
        if(D.foods.get(code).unit==='ud')assert(Number.isInteger(n*(['M3210','M3897'].includes(code)?4:1)));
@@ -627,5 +627,5 @@ assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
 assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
-console.log(swaps,'sustituciones probadas. 189 desayunos y meriendas, 312 platos, 518 imágenes.');
+console.log(swaps,'sustituciones probadas. 189 desayunos y meriendas, 324 platos, 530 imágenes.');
 checkEntrypoint();

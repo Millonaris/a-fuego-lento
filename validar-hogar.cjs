@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const {loadKitchen,checkEntrypoint}=require('./validar.cjs');
 checkEntrypoint();
-const {Agenda:A,Diet:D,Copias,db,find,menuFoods,localStorage,recipes}=loadKitchen();
+const {Agenda:A,Diet:D,Copias,db,find,menuFoods,localStorage,recipes,by}=loadKitchen();
 const st=D.state(),today=A.weekIndex(),next=(today+1)%7,week=[0,1,2,3,4,5,6];
 const frozenId=10;
 const fresh=D.plate(frozenId),breakfast=D.breakfast(105);
@@ -57,7 +57,7 @@ const plan=A.rotation(batch.list);
 assert.equal(plan.length,26);
 for(const t of batch.list){
   assert.equal(plan.filter(i=>i===t.id).length,t.n);
-  assert(A.allowed(t.id)&&recipes[t.id-1].mode==='full');
+  assert(A.allowed(t.id)&&by(t.id).mode==='full');
 }
 assert.equal(A.weekPlan({...config,minutes:1}).list.length,0);
 assert.equal(A.weekPlan({...config,onlyFav:true}).list.length,0);

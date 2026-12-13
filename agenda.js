@@ -93,8 +93,8 @@ const Agenda=(()=>{
  const recent=id=>Object.entries(db.journal||{}).some(([k,v])=>k>=stamp(date(-6))&&Object.values(v).some(e=>photo(e.meal)===id))||db.cooked?.[id]>=stamp(date(-6));
  function matches(r,f){
   if(f.liked&&!['love','yes'].includes(rating(r.id).taste)||f.thawed&&rating(r.id).thaw!=='good'||f.avoid&&!allowed(r.id))return false;
-  if(f.lunchbox&&!(isSandwich(r)||r.mode==='full'&&!r.snack||r.batch))return false;
-  if(f.quickHands&&r.active>10||f.coldPrep&&(!r.basic||!r.snack)||f.big&&(r.mode!=='full'||r.snack))return false;
+  if(f.lunchbox&&!(isSandwich(r)||r.quick==='Sin cocinar'||r.mode==='full'&&!r.snack||r.batch))return false;
+  if(f.quickHands&&r.active>10||f.coldPrep&&!withoutCooking(r)||f.big&&(r.mode!=='full'||r.snack))return false;
   if(f.highCarb&&r.carbs<80||f.filling&&(r.protein<35||!r.beans)||f.noSugar&&!r.batch)return false;
   if(f.pot&&(r.oven||!r.stew||/sartén|otra (cazuela|olla)|segunda (cazuela|olla)/i.test(r.steps.join(' '))))return false;
   if(f.express&&!pressure.includes(r.id)||f.air&&!air.includes(r.id)||f.micro&&!micro(r))return false;

@@ -3,11 +3,11 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'d51204ef344e';
-const GALLERY=PREFIX+'galeria-8ad0b9a7fe983c8a';
+const VERSION=PREFIX+'9adaaba1a51f';
+const GALLERY=PREFIX+'galeria-411ce016314dbe00';
 const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "agenda.js", "fichas.js", "dieta.js", "copias.js", "hogar.js", "cocina.js", "hogar.css", "dieta.css", "interfaz.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
-const images=new Set(Array.from({length:518},(_,i)=>at('img/'+i+'.webp')));
+const images=new Set(Array.from({length:530},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  await Promise.all(files.map(async path=>{
@@ -59,6 +59,15 @@ self.addEventListener('fetch',ev=>{
     const cache=await caches.open(GALLERY);
     const cached=await cache.match(href);
     if(cached)return cached;
+    // En esta edición solo se añadieron fotos. Las 518 anteriores son idénticas.
+    // Reutiliza únicamente esta pareja de galerías, incluso al guardar sin conexión.
+    if(GALLERY===PREFIX+'galeria-411ce016314dbe00'){
+      const prior=await caches.match(href,{cacheName:PREFIX+'galeria-8ad0b9a7fe983c8a'});
+      if(prior){
+        if(!req.headers.has('X-Guardar-Foto'))await cache.put(href,prior.clone()).catch(()=>{});
+        return prior;
+      }
+    }
     try{
       // La URL de red cambia aunque se mantengan los identificadores de receta.
       const fresh=new URL(href);

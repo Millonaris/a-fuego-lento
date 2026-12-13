@@ -5,8 +5,8 @@
  const status=el('photoStatus'),photos=el('savePhotos'),progress=el('photoProgress');
  const appMode=window.matchMedia('(display-mode: standalone)');
  const scope=new URL('./',location.href);
- const name='afuegolento-'+scope.pathname+'-galeria-8ad0b9a7fe983c8a';
- const all=Array.from({length:518},(_,i)=>new URL('img/'+i+'.webp',scope).href);
+ const name='afuegolento-'+scope.pathname+'-galeria-411ce016314dbe00';
+ const all=Array.from({length:530},(_,i)=>new URL('img/'+i+'.webp',scope).href);
  let promptEvent,standalone=appMode.matches,cache,downloading=false;
  function controls(){
    open.hidden=false;
@@ -48,9 +48,9 @@
    const n=(await missing()).length;
    photos.hidden=!n;
    status.textContent=n===0?'Todas las fotos están guardadas en este dispositivo.':n===all.length?'También puedes descargar las fotos con wifi.':'Hay '+(all.length-n)+' de '+all.length+' fotos guardadas en este dispositivo.';
-   photos.textContent=n===all.length?'Guardar todas las fotos · 36,0 MB':'Guardar las '+n+' fotos restantes';
+   photos.textContent=n===all.length?'Guardar todas las fotos · 37,7 MB':'Guardar las '+n+' fotos restantes';
    if(n===1)photos.textContent='Guardar la última foto';
-   if(n<all.length)status.textContent+=' Galería completa · 36,0 MB.';
+   if(n<all.length)status.textContent+=' Galería completa · 37,7 MB.';
    if(!n)await cleanOldPhotos().catch(()=>{});
  }
  photos.onclick=async()=>{
@@ -65,7 +65,7 @@
         const url=pending.shift();
         try{
          const fresh=new URL(url);
-         fresh.searchParams.set('foto','galeria-8ad0b9a7fe983c8a');
+         fresh.searchParams.set('foto','galeria-411ce016314dbe00');
          const r=await fetch(fresh,{headers:{'X-Guardar-Foto':'1'},cache:'reload',redirect:'error'});
          if(!r.ok||!r.headers.get('content-type')?.startsWith('image/webp'))throw Error();
          await cache.put(url,r);
@@ -86,7 +86,7 @@
     const wait=new Promise((_,reject)=>setTimeout(reject,30000));
     await Promise.race([navigator.serviceWorker.ready,wait]);
     cache=await caches.open(name);
-    state.textContent='Las 501 recetas ya están disponibles sin internet. Las fotos se guardan al verlas.';
+    state.textContent='Las 513 recetas ya están disponibles sin internet. Las fotos se guardan al verlas.';
     await summary();
     if(reg.installing&&reg.active)reg.installing.addEventListener('statechange',e=>{
       if(e.target.state==='activated')state.textContent='Hay una versión nueva. Vuelve a abrir la aplicación para usarla.';

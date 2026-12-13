@@ -95,7 +95,7 @@ const Planner=(()=>{
    if(!back)browseState=initialPicker();
    const st=browseState;
    const filters=short?[['all','Todas'],['basic','Mis básicos'],['nuevas','Nuevas'],...Object.entries(snackFamilies),['D','Dulces'],['S','Saladas'],['quick','Hasta 10 min'],['N','La víspera'],['F','100 % congelables'],['P','Por partes'],['H','Al momento']]:
-     [['all','Todas'],['market','Con ficha de Mercadona'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
+     [['all','Todas'],['rapidas','Rápidas · 5–15 min'],['market','Con ficha de Mercadona'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
    const inSlot=short?[0,2]:[1,3];
    const el=open(bar(short?'Desayunos y meriendas':'Comidas y cenas')+`<div class="chooseWhen"><b>${dayNames[active]}</b>${inSlot.map(i=>`<button data-ui="switchSlot" data-v="${i}" aria-pressed="${i===s}">${slots[i]}</button>`).join('')}</div>
     <div class="pickerFind"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar receta o ingrediente" placeholder="Buscar receta…" value="${escape(st.search)}"></label>
@@ -111,8 +111,9 @@ const Planner=(()=>{
      const list=items.filter(r=>{
        const f=st.filter;
        return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.category===f||r.kind.includes(f)):
-        f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
+        f==='rapidas'?!!r.quick:f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!isSandwich(r)&&!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
+     if(st.filter==='rapidas'&&!st.sort)list.sort((a,b)=>a.time-b.time||a.id-b.id);
      if(st.filter==='bocadillo'&&!st.sort)list.sort((a,b)=>Number(b.image>=494)-Number(a.image>=494));
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
      el.querySelector('.pHits').textContent=list.length?(list.length===1?'1 receta':list.length+' recetas')+' · '+(short?'Por toma':'Por ración sin extras')+' · Elige para ver el ajuste':'Prueba con otro ingrediente o filtro.';
@@ -148,7 +149,7 @@ const Planner=(()=>{
  }
  function howTo(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
-   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${ingredients(m)}</ul><b>Preparación para 4 raciones</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}${isSandwich(r)?'':`<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p>`}</details>`;
+   if(r)return `<details class="pBase"><summary>Ingredientes y preparación</summary><p>Ingredientes por ración</p><ul class="pPortions">${ingredients(m)}</ul><b>Preparación para ${r.quick?'1 ración':'4 raciones'}</b>${r.steps.map(t=>`<p>${escape(t)}</p>`).join('')}${r.mode==='fresh'?'':`<p>${escape(r.freeze)}</p><p>${escape(r.finish)}</p>`}</details>`;
    if(!b)return '';
    if(b.batch){
      const rows=m.items.slice(0,baseCount(m)).map(([code,q])=>portionRow(foods.get(code),q*b.batch)).join('');
@@ -530,10 +531,10 @@ const Planner=(()=>{
  }
  function chooseRecipe(){
    const el=open(bar('Elegir receta',true)+`<label class="pFind">${ico('search')}<input type="search" placeholder="Receta o ingrediente" aria-label="Buscar receta"></label>
-   <label class="pField">Mostrar<select><option value="all">Todo el recetario</option><option value="ice">Mi congelador</option><option value="fav">Mis favoritas</option><option value="full">100 % congelables</option><option value="pie">Pasteles</option></select></label><div class="pMatches"></div>`);
+   <label class="pField">Mostrar<select><option value="all">Todo el recetario</option><option value="rapidas">Rápidas · 5–15 min</option><option value="ice">Mi congelador</option><option value="fav">Mis favoritas</option><option value="full">100 % congelables</option><option value="pie">Pasteles</option></select></label><div class="pMatches"></div>`);
    const input=el.querySelector('input'),sel=el.querySelector('select');
    function paint(){
-     const results=order.filter(r=>({all:true,ice:!isSandwich(r)&&db.ice.some(f=>!f.previous&&f.id===r.id),fav:isFav(r.id),full:r.mode==='full',pie:r.pie})[sel.value]&&word(input.value).split(' ').every(k=>r.key.includes(k)));
+     const results=order.filter(r=>({all:true,rapidas:!!r.quick,ice:!isSandwich(r)&&db.ice.some(f=>!f.previous&&f.id===r.id),fav:isFav(r.id),full:r.mode==='full',pie:r.pie})[sel.value]&&word(input.value).split(' ').every(k=>r.key.includes(k)));
      el.querySelector('.pMatches').innerHTML=results.map(r=>`<button data-ui="selectRecipe" data-v="${r.id}"><img src="img/${r.id}.webp" loading="lazy" alt=""><span>${escape(r.name)}<small>${r.kcal} kcal${isSandwich(r)?'':' · '+storageName[r.mode]}</small></span></button>`).join('')||'<p class="pNote">No hay recetas con estos filtros.</p>';
    }
    input.oninput=sel.onchange=paint;paint();

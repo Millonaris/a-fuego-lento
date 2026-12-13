@@ -10,7 +10,7 @@ const Diet = (() => {
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const state=()=>db.diet??={week:Array.from({length:7},()=>[null,null,null,null]),frozen:false,ticked:[]};
  const stock=()=>db.ice.reduce((a,f)=>{
-   if(!f.previous && by(f.id)&&!by(f.id).cold)a[f.id]=(a[f.id]||0)+f.n;
+   if(!f.previous && by(f.id)&&!by(f.id).cold&&(by(f.id).parts||by(f.id).mode==='full'))a[f.id]=(a[f.id]||0)+f.n;
    return a;
  },{});
  function values(meal){

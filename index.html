@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>A fuego lento · Cocina para varios días</title>
-<meta name="description" content="501 recetas para desayunar, merendar o cocinar en tandas y congelar por raciones. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
+<meta name="description" content="513 recetas para desayunar, merendar o cocinar en tandas y congelar por raciones. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="icon" href="olla.svg" type="image/svg+xml">
@@ -57,6 +57,15 @@
  <button type="button" class="railNext" data-ico="next" aria-label="Más categorías"></button>
  <button id="moreTypes" type="button" aria-controls="categories" aria-haspopup="dialog" aria-label="Ver todas las categorías" data-ico="tiles"><span>Categorías</span><b>Más</b></button>
 </div>
+<section id="quickBar" aria-label="Comidas y cenas rápidas" hidden>
+ <p>5–15 min por ración · Hasta 5 ingredientes · 3 pasos</p>
+ <div role="group" aria-label="Tiempo de preparación">
+  <button class="chip" data-quick="">Todas</button>
+  <button class="chip" data-quick="5">≤ 5 min</button>
+  <button class="chip" data-quick="10">≤ 10 min</button>
+  <button class="chip" data-quick="cold">Sin cocinar</button>
+ </div>
+</section>
 <div id="sandwichBar" role="group" aria-label="Elegir bocadillos" hidden>
  <button data-sandwich="" class="chip">Todos</button>
  <button data-sandwich="nuevos" class="chip">Nuevos</button>
@@ -116,8 +125,8 @@
  <div class="offlineBox">
  <h3>Cocina sin conexión</h3>
  <p id="appState" role="status">Comprobando la disponibilidad del recetario…</p>
- <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 36,0 MB</button>
- <progress id="photoProgress" max="518" value="0" aria-label="Fotos guardadas" hidden></progress>
+ <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 37,7 MB</button>
+ <progress id="photoProgress" max="530" value="0" aria-label="Fotos guardadas" hidden></progress>
  <p id="photoStatus" role="status"></p>
  </div>
  <p class="tiny">Favoritas, filtros guardados, compra, congelador, Mi dieta y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>

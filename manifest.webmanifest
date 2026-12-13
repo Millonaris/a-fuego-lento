@@ -16,6 +16,7 @@
     {"src":"icono-adaptable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
   ],
   "shortcuts": [
+    {"name":"Recetas rápidas","url":"./#rapidas"},
     {"name":"Recetas nuevas","url":"./#recientes"},
     {"name":"Mi congelador","url":"./#congelador"},
     {"name":"Lista de la compra","url":"./#compra"}

@@ -553,3 +553,15 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  .filterRail .filtersBtn{padding-inline:6px}
  .filterRail .filtersBtn svg{display:none}
 }
+
+#quickBar{margin-top:16px}
+#quickBar p{font-size:.92rem;margin:0 0 12px;color:var(--muted)}
+#quickBar>div{display:flex;flex-wrap:wrap;gap:6px}
+#quickBar .chip{background:var(--soft);border:1px solid transparent;min-height:42px;font-size:.9rem;font-weight:600}
+#quickBar .active{background:var(--tint);color:var(--red);border-color:#f7b799}
+.jMain .jQuickLink{width:100%;margin-bottom:16px}
+@media(max-width:500px){
+ #quickBar p{font-size:clamp(.72rem,3.16vw,.91rem)}
+ #quickBar>div{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
+ #quickBar .chip{padding:0 3px;font-size:clamp(.72rem,3.34vw,.87rem);min-width:0}
+}
