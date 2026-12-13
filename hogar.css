@@ -1,0 +1,175 @@
+/* Organización personal */
+#personal.homeWide{max-width:1160px;padding-top:26px}
+.jWrap,#actionBox,.jRecipe{font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.jWrap :is(h1,h2,h3,p),#actionBox :is(h2,h3,p){margin:0}
+.jTabs,.jTitle,.jHeading,.jActions,.jTop,.jRow,.jCheck,.jDish>div,.jDish>div>a,.jFace,.jCta,.jSummary>div,.jSummary section,#kStep>div{display:flex;align-items:center;gap:12px}
+.jTabs{margin:auto;justify-content:center;gap:3px;padding:4px;width:max-content;max-width:100%;background:var(--soft);border-radius:40px}
+.jTabs a{font-size:.92rem;font-weight:620;padding:9px 23px;text-decoration:none;border-radius:28px;color:#555854}
+.jTabs [aria-current],.jTabs a:hover{background:#fff;box-shadow:0 1px 5px #17201716;color:var(--ink)}
+.jTitle{margin:28px 0 23px;gap:20px;align-items:baseline}
+.jTitle h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.06em;line-height:1.08}
+.jTitle>span{font-size:1.1rem;color:var(--muted);font-weight:550}
+.jTitle>span:first-letter,.jBox summary:first-letter{text-transform:uppercase}
+.jMain,.jSplit,.jFields{display:grid;grid-template-columns:1.64fr 1fr;gap:32px;align-items:start}
+.jSplit{grid-template-columns:.94fr 1.06fr}
+.jMain>*,.jSplit>*,.jFields>*,.jDish a>div,.jRow>div{min-width:0}
+.jWrap h3,#actionBox h3{font-size:1.22rem;line-height:1.24;letter-spacing:-.034em}
+.jWrap p,#actionBox p{color:var(--muted);font-size:.94rem;margin:11px 0;line-height:1.5}
+.jWrap small,#actionBox small,.jRecipe small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45}
+.jWrap .btn,#actionBox .btn,.jRecipe .btn,.jLinks .btn{font-size:.89rem;min-height:43px;padding:9px 16px;justify-content:center;line-height:1.25}
+.jSummary{padding:24px 28px 20px;border-radius:24px;background:#232622;color:white;font-variant-numeric:tabular-nums}
+.jSummary>div,.jSummary section,.jHeading,.jDish>div,.jTop,.jRow{justify-content:space-between}
+.jSummary strong{font-size:2.1rem;line-height:1.05;letter-spacing:-.045em}
+.jSummary>div span{color:var(--butter);font-size:.92rem;font-weight:600}
+.jSummary small{font-size:.9rem;letter-spacing:0;display:inline;color:#d4d7cf;font-weight:500}
+.jSummary progress,#kStep progress{height:8px;width:100%;margin:16px 0;border-radius:15px;display:block;overflow:hidden;background:#ffffff30;appearance:none;border:0}
+.jSummary progress::-webkit-progress-bar,#kStep progress::-webkit-progress-bar{background:transparent}
+.jSummary progress::-webkit-progress-value,#kStep progress::-webkit-progress-value{background:var(--butter);border-radius:12px}
+.jSummary section>div{color:#d9dad5;font-size:.95rem;flex:1}
+.jSummary section b{display:block;font-size:1.25rem;color:white}
+.jSummary details{margin-top:16px;border-top:1px solid #ffffff25;padding-top:13px;font-size:.9rem}
+.jSummary summary{color:#ffdcbb}
+.jSummary details p{color:white}
+.jWrap summary,#actionBox summary{cursor:pointer;font-weight:620}
+.jHeading{margin:18px 0 9px}
+.jHeading h3{font-size:1.55rem}
+.jBox,.jDish,.jCta{background:white;border:1px solid var(--line);border-radius:21px;padding:23px;margin-bottom:16px}
+.jDish{padding:15px 19px;margin-bottom:12px}
+.jDish>div>a,.jDish .jFace{flex:1;min-width:0;border:0;padding:0;text-align:left;justify-content:flex-start;gap:16px}
+.jDish a:hover h3,.jText:hover,.jRow[href]:hover,.jOption:hover b{color:var(--red)}
+.jDish img,.jRow img,.jCta img{width:98px;height:85px;object-fit:cover;border-radius:14px;flex:none}
+.jDish small,.jCta small,.kitchen #kStep>div span{color:var(--red);font-size:.73rem;letter-spacing:.065em;font-weight:740;text-transform:uppercase}
+.jDish h3{font-size:1.15rem;margin:4px 0}
+.jDish :is(a,.jFace) span{color:#60635c;font-size:.87rem;font-weight:500}
+.jDish.isDone{background:#f6faf4;border-color:#dbe5d7}
+.jDish.isDone small{color:#336643}
+.jDish .jEat{background:var(--soft);border:0}
+.jDish .jEat:hover{background:var(--green);color:white}
+.jDish .jFoot{border-top:1px solid var(--line);margin:12px 0 -7px;align-items:baseline;flex-wrap:wrap;font-size:.87rem;gap:0}
+.jFoot .pPortions{margin:12px 0}
+.jFoot details[open]{width:100%;padding-top:10px}
+.jWrap .btn.jText,#actionBox .btn.jText{min-height:38px;border:0;padding:5px 0;background:none;color:var(--red);font-weight:630}
+.jCta{background:#fff1e8;border:0;gap:15px;font-size:1.21rem;line-height:1.24;text-align:left;letter-spacing:-.034em;font-weight:720;width:100%;padding:15px;color:#4a2316}
+.jCta img{width:82px;height:82px;border-radius:50%}
+.jCta small{margin-bottom:5px}
+.jCta svg,.jRow>svg{flex:none;margin-left:auto}
+.jBox>h3{margin-bottom:12px}
+.jRow{border-bottom:1px solid var(--line);padding:13px 0;font-size:.95rem;line-height:1.3}
+.jRow>div,.jRow>span{flex:1}
+.jRow small{margin-top:4px}
+.jRow img{width:66px;height:61px;border-radius:10px}
+.jRow:last-child{border:0}
+.jRow .btn{flex:none}
+.jOption{width:100%;text-align:left}
+.jRow:hover:not(div){background:var(--soft)}
+.jForm{display:grid;gap:15px}
+.jFields{gap:15px;grid-template-columns:1fr 1fr}
+.jForm label,.kTimer label{display:block;font-weight:620;font-size:.92rem}
+.jWrap input:not([type=checkbox]),.jWrap select,#actionBox input:not([type=checkbox],[type=radio]),#actionBox select{background:#fff;color:var(--ink);border:1px solid #dadcd5;border-radius:12px;width:100%;min-height:46px;padding:10px 12px;min-width:0;font:inherit;font-weight:500;font-size:1rem;margin-top:6px}
+.jWrap .jCheck,#actionBox .jCheck{display:flex;gap:12px;min-height:44px;font-size:.95rem;cursor:pointer}
+.jCheck input{width:19px;height:19px;flex:none;margin:0}
+.jCheck b{white-space:nowrap;margin-left:auto}
+.jCheck input:checked+span{text-decoration:line-through;color:var(--muted)}
+.jActions{flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.jLinks{margin:15px 0 24px}
+.jActions input{max-width:170px}
+.jRecipe{margin:18px 0}
+.jRecipe small{margin-top:7px}
+.jWrap .btn:focus-visible,#actionBox .btn:focus-visible{outline:2px solid var(--accent)}
+.jWrap [role=alert],#actionBox [role=alert]{color:var(--red)}
+.jWrap [role=alert]:empty,#actionBox [role=alert]:empty{display:none}
+.jIntro>img{width:100%;max-height:210px;object-fit:cover;border-radius:14px;margin-bottom:15px}
+.jBatch{padding:10px 0 17px;border-bottom:1px solid var(--line)}
+.jBatch .jRow{border:0;padding:0}
+.jBatch .jActions{gap:18px}
+.costFlag{display:inline-block;margin-top:8px;color:#7a4c26;font-weight:600}
+#refine #extras+h4,#refine #techniques+h4{font-size:.98rem;margin:18px 0 8px}
+#actionBox{width:min(548px,95vw);max-height:91dvh;background:#fff;overscroll-behavior:contain}
+#actionBox.kitchen{width:min(700px,96vw)}
+.jTop{position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--line);padding:14px 23px}
+#actionBox .jTop h2{font-size:1.55rem}
+.jInside{padding:22px 23px 26px}
+.jInside>.jRow:first-child{padding-top:0}
+.jInside h4{margin:16px 0 8px}
+.jPreview,.kTimer{background:var(--soft);border-radius:16px;padding:16px;margin:16px 0}
+#actionBox .jPreview details{padding:8px 0}
+.jPreview p:last-child{margin-bottom:0}
+#actionBox .btn[aria-pressed=true]{background:var(--green);color:white}
+#actionBox .kItems{margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+#kStep progress{flex:1;margin:0;background:#f1eee9}
+#kStep progress::-webkit-progress-value{background:var(--accent)}
+#actionBox #kStep p{font-size:clamp(1.13rem,2.4vw,1.42rem);color:var(--ink);line-height:1.46}
+#kStep a{color:var(--red);text-decoration:underline}
+#kStep .jActions{justify-content:flex-end}
+.kTimer .jActions{margin:0}
+#actionBox .kTimer input{width:75px;margin:0 3px}
+#kLeft{font-size:1.35rem}
+#scanner{width:100%;max-height:360px;border-radius:14px}
+#labels{display:none}
+@media(min-width:761px) and (max-width:1150px){
+ .head nav{gap:16px}
+ .head nav a{font-size:.86rem}
+ .head .brand{font-size:1.2rem}
+}
+@media(max-width:900px){.jMain,.jSplit{grid-template-columns:1fr;gap:12px}.jMain aside{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.jMain aside>*{margin-bottom:0}}
+@media(max-width:760px){
+ .head nav{grid-template-columns:.75fr 1.13fr 1fr 1fr 1.22fr}
+ .head nav a{font-size:clamp(.6rem,2.78vw,.75rem)}
+ #personal.homeWide{padding-top:15px}
+ .jTabs{width:100%;gap:0}
+ .jTabs a{flex:auto;text-align:center;padding:9px 3px;font-size:clamp(.74rem,3.55vw,.91rem)}
+ .jTitle{margin:19px 0 14px;gap:12px}
+ .jTitle h1{font-size:1.88rem}
+ .jTitle span{font-size:.91rem}
+ .jMain aside{display:block}
+ .jMain aside>*{margin-bottom:14px}
+ .jBox,.jDish,.jSummary{border-radius:18px;padding:16px}
+ .jDish{padding:11px 12px}
+ .jSummary>div span{font-size:.8rem}
+ .jSummary strong{font-size:1.66rem}
+ .jSummary section{gap:7px}
+ .jSummary section b{font-size:1rem}
+ .jSummary section>div,.jSummary small{font-size:.8rem}
+ .jSummary progress{margin:12px 0}
+ .jSummary details{margin-top:11px;padding-top:10px;font-size:.84rem}
+ .jHeading{margin:10px 1px 5px}
+ .jHeading h3{font-size:1.28rem}
+ .jDish>div,.jDish>div>a,.jDish .jFace{gap:9px}
+ .jDish img{width:74px;height:78px;border-radius:12px}
+ .jDish h3{font-size:1rem;line-height:1.2}
+ .jDish :is(a,.jFace) span{font-size:.79rem}
+ .jDish small{font-size:.69rem}
+ .jWrap .jDish .btn.jEat{padding:6px;width:39px;height:39px;min-height:39px;flex:none;font-size:0;gap:0}
+ .jDish .jEat svg{width:20px;height:20px}
+ .jDish .jFoot,.jDish .btn.jText{font-size:.8rem}
+ .jDish .jFoot{margin-top:9px}
+ .jDish .jFoot .btn{margin-left:auto}
+ .jWrap p,#actionBox p{font-size:.9rem}
+ #actionBox,#actionBox.kitchen{width:100%;margin:auto 0 0;max-height:94dvh;border-radius:23px 23px 0 0}
+ .jTop{padding:11px 15px}
+ .jInside{padding:16px 16px calc(21px + env(safe-area-inset-bottom))}
+ #actionBox .jTop h2{font-size:1.29rem}
+ .jRecipe .btn,#actionBox .btn,.jWrap .btn{font-size:.85rem;padding:8px 12px}
+ .jRecipe .jActions{gap:6px}
+ .jFields{gap:10px}
+}
+@media(max-width:355px){.jDish img{width:60px;height:70px}.jDish .jFoot,.jDish .btn.jText{font-size:.75rem}.jTabs a{font-size:.7rem}.jSummary section b small{display:block}.jActions input{max-width:140px}}
+@media print{
+ body.printing>*:not(#labels){display:none!important}
+ body.printing #labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+ #labels article{break-inside:avoid;padding:4mm;border:1px dashed #555;font-size:12pt}
+ #labels p{font-size:10pt;margin:1mm 0}
+}
+.kSize{white-space:nowrap;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:6px 0;font-size:.92rem}
+#actionBox .kSize select{flex:none;width:84px;font-size:1rem;font-weight:700;min-height:42px;padding:5px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.jFace{background:transparent}
+.jDish>div>.jFace{min-width:0}
+.jWrap .jDay>.btn{margin-bottom:14px}
+#manualMacros{margin:12px 0}
+#manualMacros summary{font-weight:700;color:var(--red);cursor:pointer}
+#manualMacros .jForm{margin-top:16px}
+#realList:empty,#realMatches:empty{display:none}
+#actionBox .jOption img{background:var(--soft)}
+#actionBox .jOption span{min-width:0}
+#actionBox .kItems .sweetNote{margin:12px 0}
+#personal .jOption:focus-visible,#actionBox :focus-visible{outline-offset:2px}

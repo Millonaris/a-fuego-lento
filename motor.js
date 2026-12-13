@@ -16,6 +16,7 @@ const Diet = (() => {
  function values(meal){
    let a=zero();
    if(!meal)return a;
+   if(meal.actual)return meal.actual.slice();
    if(meal.id){
      const r=by(meal.id);
      a=r.macro.slice();
@@ -233,9 +234,13 @@ const Diet = (() => {
  };
  function reserved(week=state().week){
    const left=stock(),used=new Set();
-   if(state().frozen)week.forEach((day,d)=>day.forEach((m,s)=>{
-     if(m?.id && !Object.keys(m.changes||{}).length && left[m.id]>0){left[m.id]--;used.add(d+'-'+s)}
-   }));
+   // Las reservas empiezan hoy, en el mismo orden que los avisos.
+   if(state().frozen)for(let n=0;n<7;n++){
+    const d=(Agenda.weekIndex()+n)%7;
+    week[d].forEach((m,s)=>{
+     if(!Agenda.used(d,s)&&m?.id && !Object.keys(m.changes||{}).length && left[m.id]>0){left[m.id]--;used.add(d+'-'+s)}
+    });
+   }
    return {left,used};
  }
  const mains=()=>recipes.filter(r=>r.storeReady && r.families.includes('Carne o pescado') && !r.families.includes('Cordero') && r.mode==='full' && r.fat<=16 && r.protein>=30 && r.lean);
@@ -261,13 +266,20 @@ const Diet = (() => {
    return best;
  }
  function generate(indices){
-   const w=state().week;
+   const w=state().week,previousWeek=clone(w);
    for(const i of indices)w[i]=w[i].map(m=>m?.lock?m:null);
    const {left}=reserved(w);
-   const pool=mains(),batch=[];
+   const pool=mains().filter(r=>Agenda.allowed(r.id)),batch=[];
+   const chooseMain=arr=>Agenda.pickMeal(arr,r=>r.id,true);
+   const nameId=b=>b.image??313+b.id;
+   const goodSnacks=snacks.filter(b=>b.storeReady&&Agenda.allowed(nameId(b)));
+   if(pool.length<3||goodSnacks.length<2){
+     state().week=previousWeek;
+     notify('Faltan opciones. Revisa las valoraciones de tus recetas.');return false;
+   }
    for(const all of [pool.filter(r=>/merluza|pescadilla|abadejo/.test(r.products)),pool.filter(r=>r.beans),pool.filter(r=>r.families.includes('Pollo')),pool.filter(r=>r.families.includes('Pavo'))]){
      const opts=all.filter(r=>!batch.includes(r.id));
-     batch.push(pick(opts.length?opts:pool).id);
+     batch.push(chooseMain(opts.length?opts:pool).id);
    }
    const used=new Set(w.flat().map(m=>m?.template));
    for(const d of indices){
@@ -276,9 +288,9 @@ const Diet = (() => {
      const pairs={};
      for(const s of [1,3]){
        if(row[s])continue;
-       const available=state().frozen?Object.keys(left).map(Number).filter(id=>left[id]>0&&by(id).storeReady&&!fixed.has(id)):[];
+       const available=state().frozen?Object.keys(left).map(Number).filter(id=>left[id]>0&&Agenda.allowed(id)&&Agenda.rating(id).thaw!=='bad'&&by(id).storeReady&&!fixed.has(id)):[];
        if(available.length){
-         pairs[s]=available[0];left[pairs[s]]--;
+         pairs[s]=available.sort((a,b)=>Agenda.rank(b,true)-Agenda.rank(a,true))[0];left[pairs[s]]--;
        }else if(indices.length>1){
          const idx=[[0,1],[2,3],[1,2],[3,0],[2,0],[1,3],[0,2]][d][s===1?0:1];
          pairs[s]=[...batch.slice(idx),...batch.slice(0,idx)].find(id=>!fixed.has(id));
@@ -294,17 +306,17 @@ const Diet = (() => {
          let id=pairs[s];
          if(!id){
            const candidates=pool.filter(r=>!taken.has(r.id));
-           id=pick(candidates).id;
+           id=chooseMain(candidates).id;
          }
          taken.add(id);out[s]=plate(id,trial%3===2);
        }
        for(const s of [0,2])if(!out[s]){
-         const options=snacks.filter(b=>b.storeReady&&b.id!==out[2-s]?.template);
+         const options=goodSnacks.filter(b=>b.id!==out[2-s]?.template);
          const rotation=[[106,111,112],[107,108,114],[106,111],[108,113,115],[106,112],[107,114,116],[106,108,115]];
          const preferred=s===0?[105,109,110]:indices.length>1?rotation[d]:[106,107,108,113,114,115,116];
          const favourites=options.filter(b=>preferred.includes(b.id));
-         const available=simple?(trial<12&&s===0&&out[2]?.template!==105?[snacks[105]]:favourites):options.filter(b=>!used.has(b.id));
-         out[s]=breakfast(pick(available).id);
+         const available=simple?(trial<12&&s===0&&options.includes(snacks[105])?[snacks[105]]:favourites):options.filter(b=>!used.has(b.id));
+         out[s]=breakfast(Agenda.pickMeal(available.length?available:options,nameId).id);
        }
        const cost=adjust(out,true,false)+(simple&&out[0].template!==105 ? .9 : 0)+(simple&&out[2].template===w[d-1]?.[2]?.template?1:0);
        if(cost<best){best=cost;winner=out}
@@ -330,7 +342,7 @@ const Diet = (() => {
      item.q+=q;rows.set(key,item);
    }
    for(const d of indices)state().week[d].forEach((m,s)=>{
-     if(!m)return;
+     if(!m||Agenda.used(d,s))return;
      if(m.id){
        const r=by(m.id);
        if(!used.has(d+'-'+s)){
@@ -350,20 +362,8 @@ const Diet = (() => {
        const p=foods.get(code);put(p.name,q,p.unit,code);
      }
    });
-   let price=0,priced=0;
-   for(const row of rows.values()){
-     const p=foods.get(row.code);
-     if(row.breadCount)row.breadLabel=Bread.describe(p,row.breadCount);
-     if(p?.size>0){
-       // El paquete de 1 kg trae 6 bolsas nominales de 167 g. Contamos
-       // las bolsas completas y el resto pesado a granel por separado.
-       const packs=row.breadCount&&p.slicesPerPack?row.breadCount/p.slicesPerPack:
-         p.packUnit?Math.floor(row.q/p.packUnit)/p.packCount+(row.q%p.packUnit)/p.size:row.q/p.size;
-       row.packs=Math.ceil(packs-1e-10);
-       if(p.price>0){row.cost=row.packs*p.price;price+=row.cost;priced++}
-     }
-   }
-   return {rows:[...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),price,priced,batches};
+   const missing=Agenda.balance([...rows.values()]),{cost:price,priced}=Agenda.packs(missing);
+   return {rows:missing.sort((a,b)=>a.name.localeCompare(b.name,'es')),price,priced,batches};
  }
  return {steviaCode,steviaGrams,recipeItemCount,freshParts,state,foods,slots,dayNames,sum,values,round,stock,plate,generate,reserved,shopping,adjust,score,breakfast,snacks,replaceMeal};
 })();

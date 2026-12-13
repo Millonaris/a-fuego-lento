@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(name,'utf8');
 const src=read('recetas.js'),js=read('cocina.js');
-const files=['productos.js','recetas.js','bocados.js','motor.js','fichas.js','dieta.js','cocina.js'];
+const files=['productos.js','recetas.js','bocados.js','motor.js','agenda.js','fichas.js','dieta.js','copias.js','cocina.js'];
 function checkEntrypoint(){
  const declared=[...read('index.html').matchAll(/<script\b[^>]*\bsrc=["'](?:\.\/)?([^"'?]+)(?:\?[^"']*)?["']/gi)].map(m=>m[1]).filter(x=>files.includes(x));
  assert.deepEqual(declared,files,'El HTML debe cargar el catálogo antes de las recetas y del motor');
@@ -35,11 +35,12 @@ function loadKitchen(saved={}){
    for(const listener of clicks)listener({target});
   }
  };
- const localStorage={getItem:()=>JSON.stringify(saved),setItem(){}};
+ const store=new Map([['a-fuego-lento.v1',JSON.stringify(saved)]]);
+ const localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
  const window={addEventListener(){},scrollTo(){}};
  const matchMedia=()=>({matches:false,addEventListener(){}});
  const code=files.map(read).join('\n;\n')+`
- return {ProductCard,document,recipes,order,porPartes,featuredMeals,recentCount,libraryRecentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
+ return {ProductCard,Agenda,Copias,localStorage,document,recipes,order,porPartes,featuredMeals,recentCount,libraryRecentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
   preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
   equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,Bread,

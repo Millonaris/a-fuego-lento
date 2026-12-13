@@ -3,9 +3,9 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'94780227e97d';
+const VERSION=PREFIX+'d51204ef344e';
 const GALLERY=PREFIX+'galeria-8ad0b9a7fe983c8a';
-const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "fichas.js", "dieta.js", "cocina.js", "dieta.css", "interfaz.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
+const files=["./", "productos.js", "recetas.js", "bocados.js", "motor.js", "agenda.js", "fichas.js", "dieta.js", "copias.js", "hogar.js", "cocina.js", "hogar.css", "dieta.css", "interfaz.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
 const images=new Set(Array.from({length:518},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

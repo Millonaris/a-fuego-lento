@@ -238,8 +238,9 @@ const Planner=(()=>{
     <div class="pControls">${btn('new','Generar día','dice','','btn dark')}${btn('week','Generar semana','day')}
     <details class="menuSettings"><summary>${ico('sort')} Preferencias ${ico('down')}</summary><div><label class="pCheck"><input id="pSimple" type="checkbox" ${st.simple!==false?'checked':''}>Priorizar mis básicos</label>
     <label class="pCheck"><input id="pIce" type="checkbox" ${st.frozen?'checked':''}>Usar mi congelador · ${frozen}</label></div></details></div>
-    ${st.frozen?`<p class="pNote">${frozen?'Al generar, se priorizan los táperes con referencias de Mercadona. La compra incluye la parte que falta por preparar. Al usar un táper, descuéntalo en Mi congelador.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
+    ${st.frozen?`<p class="pNote">${frozen?'Al generar, se priorizan los táperes con referencias de Mercadona. La compra incluye la parte que falta por preparar. Confirma el táper en Hoy para descontarlo una sola vez.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
     ${weekNav()}<div class="pWeekLabel"><h3>${dayNames[active]}</h3>${undo?btn('undo','Deshacer último cambio','','','pText'):''}</div>
+    ${active===Agenda.weekIndex()&&Object.keys(Agenda.log()).length?'<p class="pNote">Aquí ves la semana tipo. Consulta lo que has comido y reajusta las tomas pendientes en <a class="pText" href="#hoy">Hoy</a>.</p>':''}
     ${balance()}
     <div class="pCards">${current().map((m,s)=>mealCard(m,s,used)).join('')}</div>
     <button class="snackShelf" data-ui="gallery"><span class="shelfPics"><img src="img/${470}.webp" alt=""><img src="img/${446}.webp" alt=""><img src="img/${488}.webp" alt=""></span><span><b>Desayunos y meriendas</b><small>${snacks.length} recetas · Tostadas francesas, bocadillos y bizcochos</small></span>${ico('next')}</button>
@@ -569,13 +570,13 @@ const Planner=(()=>{
    };
    const prefix=range==='week'?'week:':active+':';
    const tick=row=>prefix+row.key+'|'+row.q;
-   personal.innerHTML=heading('Compra del menú')+`<div class="pControls">${['week','day'].map((r,i)=>btn('range',i?dayNames[active]:'Semana','',''+r,'btn'+(range===r?' dark':''))).join('')}<a class="pText" href="#compra">Compra manual</a></div>
-    ${rows.length?`<div class="pCost"><div><span>Coste parcial de envases</span><strong>${euro(price)}</strong></div><div>${priced} de ${rows.length} alimentos con precio<br>${planned} ${planned===1?'día planificado':'días planificados'}</div></div>
-    <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, sin descontar lo que tengas en casa. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz que cuezas en casa, la compra indica el peso en seco estimado. Los vasitos y el arroz congelado se cuentan tal como se venden.</p>
+   personal.innerHTML=heading('Compra del menú')+`<div class="pControls">${['week','day'].map((r,i)=>btn('range',i?dayNames[active]:'Semana','',''+r,'btn'+(range===r?' dark':''))).join('')}<a class="pText" href="#compra">Compra manual</a><a class="pText" href="#despensa">Despensa</a></div>
+    ${rows.length?`${Hogar.budget(price,priced,rows.length,range)}<div class="pCost"><div><span>Coste parcial de envases</span><strong>${euro(price)}</strong></div><div>${priced} de ${rows.length} alimentos con precio<br>${planned} ${planned===1?'día planificado':'días planificados'}</div></div>
+    <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, después de descontar tu despensa y las tomas registradas en Hoy. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz que cuezas en casa, la compra indica el peso en seco estimado. Los vasitos y el arroz congelado se cuentan tal como se venden.</p>
     ${batches.size?`<details class="pBase"><summary>Qué cocinar · ${batches.size} recetas</summary>${[...batches.entries()].map(([id,n])=>`<div class="pIng"><a href="#receta-${id}" data-batch="${n}">${escape(by(id).name)}</a><b>× ${n}</b></div>`).join('')}</details>`:''}
     <div class="pTop"><h3>Ingredientes</h3>${btn('copyShop','Copiar pendientes','copy')}</div><textarea hidden readonly id="pCopy"></textarea>
     <div class="pBuy">${rows.map((r,i)=>`<div class="pBuyRow">${ProductCard.button(foods.get(r.code)||referenceFor(r.name),r.q)}<label><input type="checkbox" data-shop="${i}" ${state().ticked.includes(tick(r))?'checked':''}><span>${escape(r.name)}<small>${qty(r.q,r.unit)}${info(r)}</small></span></label></div>`).join('')}</div>
-    ${btn('resetShop','Desmarcar todo','','','pText')}<p class="pNote">La lista se actualiza al cambiar el menú. ${state().frozen?'Se omiten los ingredientes ya congelados. Se incluyen las guarniciones y lo que se prepara al servir.':''} Se mantiene separada de la compra manual.</p>`:`<div class="pBase">${planned?'Ya tienes los platos en el congelador.':'Todavía no hay comidas para este periodo.'} <a class="pText" href="#dieta">Volver a Mi dieta</a></div>`}`;
+    ${btn('resetShop','Desmarcar todo','','','pText')}<p class="pNote">La lista se actualiza al cambiar el menú. ${state().frozen?'Se omiten los ingredientes ya congelados. Se incluyen las guarniciones y lo que se prepara al servir.':''} Se mantiene separada de la compra manual.</p>`:`<div class="pBase">${planned?'El menú está cubierto. Revisa tus raciones y tu despensa.':'Todavía no hay comidas para este periodo.'} <a class="pText" href="#dieta">Volver a Mi dieta</a></div>`}`;
    $$('[data-shop]').forEach(x=>x.onchange=()=>{const k=tick(rows[+x.dataset.shop]);state().ticked=state().ticked.filter(s=>s!==k);if(x.checked)state().ticked.push(k);save()});
    const reset=personal.querySelector('[data-ui="resetShop"]');
    if(reset)reset.onclick=()=>{state().ticked=state().ticked.filter(s=>!s.startsWith(prefix));save();basket()};
@@ -758,5 +759,7 @@ const Planner=(()=>{
        modal().close();draft=null;commit();break;
    }
  });
- return {view,tabs,escape,dismiss,current,galleryData,snackDetails,activeDay:()=>dayNames[active]};
+ return {view,tabs,escape,dismiss,current,reconcile,itemList,picture,
+   selectDay:d=>{active=d},invalidate:()=>{undo=null},
+   galleryData,sweetNote,snackDetails,activeDay:()=>dayNames[active]};
 })();

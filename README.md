@@ -1,8 +1,36 @@
 # A fuego lento
 
-[Abre el recetario](https://millonaris.github.io/a-fuego-lento/) y elige qué quieres cocinar según los ingredientes, el tiempo disponible y los objetivos por ración. En el móvil, **Más** despliega las categorías. Abre una receta y cambia las raciones en **Ingredientes** para ajustar las cantidades y la lista de la compra.
+[Abre el recetario](https://millonaris.github.io/a-fuego-lento/#inicio) y elige qué quieres cocinar según los ingredientes, el tiempo disponible y los objetivos por ración. En el móvil, **Más** despliega las categorías. Abre una receta y cambia las raciones en **Ingredientes** para ajustar las cantidades y la lista de la compra.
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
+
+## Organizar el día
+
+[Hoy](https://millonaris.github.io/a-fuego-lento/#hoy) muestra las cuatro tomas, lo que ya has comido y la previsión al completar el día. Usa la marca de verificación para registrar una toma. Si has comido otra cosa, busca los productos y anota las cantidades reales o introduce los cuatro valores nutricionales a mano.
+
+- Revisa los cambios antes de confirmar. Cuando las cuatro tomas están completas, se ajustan las cantidades pendientes que estén libres. Puedes deshacer un registro y recuperar sus existencias. **¿Qué puedo cenar hoy?** propone platos con carne o pescado en función de lo que queda para tu objetivo.
+- **Historial** guarda lo registrado por fecha local. **Mi dieta** sigue siendo una semana tipo. Si has cambiado el menú, vuelve a **Hoy** para comprobar cómo queda con lo que ya has comido. El simulador **Mi día** se guarda por separado.
+- En **Valorar** puedes indicar si repetirías la receta, si lleva demasiado trabajo o qué tal conserva la textura. El menú automático omite las que marcas como «No me gusta». Puedes volver a valorarlas desde la ficha.
+
+## Tandas, cocina y congelador
+
+En [Tandas](https://millonaris.github.io/a-fuego-lento/#lotes), indica el día, los minutos disponibles, el total de raciones y el número de platos. La propuesta estima el tiempo para cocinar un plato tras otro. Puedes revisar la compra conjunta y trasladar una de las semanas sugeridas al menú. Se respetan las tomas fijadas y las registradas. El reparto es orientativo y las semanas se aplican de una en una sobre la misma semana tipo.
+
+**Modo cocina** permite marcar ingredientes, ajustar las raciones de los platos principales, avanzar por pasos e iniciar un temporizador. Mantén el modo abierto para que siga funcionando. En navegadores compatibles, se solicita mantener la pantalla encendida. Los bizcochos se calculan por molde. Tres guisos de ternera incluyen una variante de olla exprés basada en la [guía de Tefal](https://www.tefal.es/Ollas-a-presion/como-usar-una-olla-a-presion). Dos recetas permiten usar la freidora de aire. Sigue el manual de tu modelo para la capacidad, los líquidos y los tiempos. Divide una tanda grande cuando sea necesario.
+
+Cuando termines de cocinar, pulsa **Ya lo he cocinado** y confirma las raciones que vas a guardar. En [Congelador](https://millonaris.github.io/a-fuego-lento/#congelador) puedes imprimir etiquetas. Para preparar los táperes de los próximos seis días, abre **Avisos** e importa el archivo ICS en un calendario local. Los eventos se programan para las 20:00 de la víspera. Los avisos dependen del calendario y de sus permisos. Si cambias el menú, revisa los eventos importados.
+
+## Despensa y presupuesto
+
+En [Despensa](https://millonaris.github.io/a-fuego-lento/#despensa), busca por nombre o código y apunta cuánto queda del producto. En dispositivos compatibles puedes escanear el código con la cámara. La lectura se hace en el dispositivo y busca coincidencias en el catálogo local.
+
+La lista manual y la del menú descuentan por separado las cantidades en casa. Las existencias cambian al confirmar su consumo. El coste por ración usa las cantidades de la receta, y el presupuesto semanal usa envases completos de la compra pendiente. Los precios son orientativos y pueden faltar. El filtro por precio exige que todos los ingredientes tengan un precio disponible.
+
+## Copias locales
+
+Abre [Copias](https://millonaris.github.io/a-fuego-lento/#copias) y pulsa **Descargar copia**. El JSON contiene tus datos personales en texto legible. Guárdalo en privado y transfiérelo directamente al otro dispositivo. Usa **Elegir archivo** para comparar la copia y el estado actual. Al confirmar, los datos se sustituyen y se conserva una copia del estado anterior en ese navegador. No hay cuentas ni sincronización automática entre dispositivos.
+
+La app conserva el último estado de hasta siete días de uso según el espacio disponible. Borrar los datos del sitio elimina estas copias. Guarda también un archivo fuera del navegador.
 
 ## Encontrar una receta
 
@@ -44,7 +72,7 @@ Abre [Mi dieta](https://millonaris.github.io/a-fuego-lento/#dieta) para organiza
 - Usa **Generar semana** para repartir las preparaciones y ajustar las guarniciones compatibles. **Fijar** conserva esa toma al generar otra vez.
 - Pulsa **Sustituir** para ver el efecto de un cambio en toda la jornada. Elige si quieres complementos y pulsa **Usar y ajustar el día**. El ajuste automático espera a que completes el día.
 - Con **Editar** puedes cambiar las cantidades a mano. Al guardar, la toma queda fija y se ajustan las demás que estén libres. Las calorías se leen de cada ficha y pueden diferir de las que calcules a partir de los macronutrientes.
-- **Usar mi congelador** prioriza los táperes con referencias de Mercadona al planificar. Descuenta la ración cuando la uses. Si congelaste solo la salsa, la compra mantiene la pasta necesaria para servir.
+- **Usar mi congelador** prioriza los táperes con referencias de Mercadona al planificar. Confirma en **Hoy** si has usado un táper para descontar una ración de la tanda más antigua. Si congelaste solo la salsa, la compra mantiene la pasta necesaria para servir.
 - **Compra** suma los ingredientes del día o de la semana, calcula envases cuando hay formato y muestra el coste de los productos con precio conocido. La compra manual se guarda aparte. **Qué cocinar** abre las recetas con las raciones de la tanda.
 - **Pasar a Mi día** copia el menú al registro y pide confirmación si ya hay entradas. Los cambios posteriores en el menú se guardan por separado.
 
@@ -86,6 +114,6 @@ Web estática con HTML, CSS y JavaScript, sin compilación. Desde la carpeta de 
 
 Los scripts principales se cargan en este orden para que las recetas puedan resolver sus ingredientes y las fichas estén disponibles al abrir el menú.
 
-`productos.js` → `recetas.js` → `bocados.js` → `motor.js` → `fichas.js` → `dieta.js` → `cocina.js`
+`productos.js` → `recetas.js` → `bocados.js` → `motor.js` → `agenda.js` → `fichas.js` → `dieta.js` → `copias.js` → `hogar.js` → `cocina.js`
 
-Ejecuta `node validar-menu.cjs` para comprobar el catálogo, las listas y el planificador. Ejecuta `node validar.cjs` para comprobar las recetas, las raciones, los filtros y los cálculos de hidratos. Al modificar la aplicación, actualiza la versión de la caché en `sw.js`. Al cambiar las imágenes del recetario, revisa la galería en `app.js` y `sw.js`.
+Ejecuta `node validar-hogar.cjs` para comprobar los registros, el inventario, las preferencias y las copias. Ejecuta `node validar-menu.cjs` para comprobar el catálogo, las listas y el planificador. Ejecuta `node validar.cjs` para comprobar las recetas, las raciones, los filtros y los cálculos de hidratos. Al modificar la aplicación, actualiza la versión de la caché en `sw.js`. Al cambiar las imágenes del recetario, revisa la galería en `app.js` y `sw.js`.

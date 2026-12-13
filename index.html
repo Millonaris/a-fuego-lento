@@ -14,12 +14,16 @@
 <script defer src="actualizar.js"></script>
 <link rel="stylesheet" href="dieta.css">
 <link rel="stylesheet" href="interfaz.css">
+<link rel="stylesheet" href="hogar.css">
 <script defer src="productos.js"></script>
 <script defer src="recetas.js"></script>
 <script defer src="bocados.js"></script>
 <script defer src="motor.js"></script>
+<script defer src="agenda.js"></script>
 <script defer src="fichas.js"></script>
 <script defer src="dieta.js"></script>
+<script defer src="copias.js"></script>
+<script defer src="hogar.js"></script>
 <script defer src="cocina.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -27,6 +31,7 @@
 <header><div class="wrap head">
 <a class="brand" href="#inicio"><img src="olla.svg" alt="" width="45" height="45"><span>A fuego lento</span></a>
 <nav aria-label="Principal">
+<a href="#hoy" data-ico="home">Hoy</a>
 <a href="#inicio" class="selected" data-ico="book">Recetario</a>
 <a href="#dieta" data-ico="day">Mi dieta</a>
 <a href="#favoritas" data-ico="heart">Favoritas</a>
@@ -76,7 +81,7 @@
  <option value="carbsGoal" id="byTarget">Cerca de mi media</option>
  <option value="time">Menos tiempo</option><option value="active">Menos trabajo activo</option>
  <option value="amount">Menos ingredientes</option><option value="fat">Menos grasa</option>
- <option value="kcal">Menos calorías</option><option value="protein">Más proteína</option><option value="az">Nombre A-Z</option>
+ <option value="kcal">Menos calorías</option><option value="protein">Más proteína</option><option value="price">Menor coste por ración</option><option value="az">Nombre A-Z</option>
  </select><b id="sortText" aria-hidden="true"></b><i data-ico="down"></i></label>
  <div role="group" aria-label="Vista de recetas" class="layouts">
   <button type="button" data-layout="grid" data-ico="tiles" aria-label="Vista en cuadrícula" title="Cuadrícula" aria-pressed="true"></button>
@@ -185,6 +190,9 @@
    <details data-group="more"><summary></summary>
    <fieldset data-pane="more"><legend>Otras preferencias</legend>
      <div class="picks" id="extras"></div>
+     <h4>Cómo cocinar</h4><div class="picks" id="techniques"></div>
+     <h4>Para mi semana</h4><div class="picks" id="practical"></div>
+     <p>El precio por ración se estima con los ingredientes de la receta, sin comprar envases completos. Las recetas con datos parciales van al final.</p>
    </fieldset>
    </details>
    <button id="allCriteria" type="button" data-ico="sort">Ver todos los filtros</button><div id="scope" hidden></div>
@@ -195,6 +203,8 @@
   </div>
  </div>
 </dialog>
+<dialog id="actionBox" aria-labelledby="boxTitle"></dialog>
+<div id="labels" hidden></div>
 <dialog id="detail" aria-labelledby="rtitle"><div id="sheet"></div></dialog>
 <dialog id="editMeal" class="dietDialog" aria-labelledby="editTitle"></dialog>
 <dialog id="recipePhoto" aria-label="Foto ampliada de la receta">
