@@ -78,7 +78,8 @@ const conservation=[
  ['','Ver todo','grid',''],
  ['full','100 % congelables','ice','Congela la receta completa. Solo tendrás que descongelar y recalentar. Las guarniciones opcionales van aparte.'],
  ['parts','Por partes','split','Congela la base que indica cada ficha y completa el plato el día que lo comas.'],
- ['cold','Mejor en nevera','fridge','Para cuidar la textura, evita congelar estos platos. Guárdalos a 4 °C o menos y tómalos en 24 horas.']
+ ['cold','Mejor en nevera','fridge','Para cuidar la textura, evita congelar estos platos. Guárdalos a 4 °C o menos y tómalos en 24 horas.'],
+ ['fresh','Al momento','clock','Monta estas recetas al servir para conservar la textura.']
 ];
 function whenServing(id){const t=porPartes[id][1];return t[0].toLowerCase()+t.slice(1)}
 function splitText(r){
@@ -327,11 +328,13 @@ const order=[
 const kind={value:''};
 const storageName={full:'100 % congelable',parts:'Por partes',cold:'Nevera · 24 h'};
 const storageTitle={full:'100 % congelable',parts:'Congelar por partes',cold:'Mejor en la nevera · 24 h'};
-const hashByMode={full:'completas',parts:'por-partes',cold:'nevera'};
+const hashByMode={full:'completas',parts:'por-partes',cold:'nevera',fresh:'al-momento'};
+const collectionPaths={'Desayunos y meriendas':'desayunos','Comidas y cenas':'comidas','Bocadillos':'bocadillos','Tostadas francesas':'tostadas-francesas','Bizcochos':'bizcochos','Nuevas':'recientes','Mundo':'mundo','Pasteles':'pasteles','Invierno':'invierno','Guisos':'guisos'};
+const collectionLinks=[['Desayunos y meriendas',434],['Bocadillos',446],['Tostadas francesas',470],['Bizcochos',482]];
 let showNew=false;
 function setLibraryHash(){
  if(page!=='inicio')return;
- const category=filter==='Nuevas'?'recientes':filter==='Mundo'?'mundo':filter==='Pasteles'?'pasteles':showNew?'nuevos':filter==='Invierno'?'invierno':filter==='Guisos'?'guisos':'';
+ const category=showNew?'nuevos':collectionPaths[filter];
  const target=[category,hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
  history.replaceState(null,'','#'+target);
 }
@@ -346,9 +349,10 @@ function updateBar(list){
   btn.setAttribute('aria-pressed',String(kind.value===key));
   const n=key?list.filter(r=>r.mode===key).length:list.length;
   btn.querySelector('b').textContent=n;btn.disabled=n===0&&key!==kind.value&&key!=='';
+  btn.hidden=key==='fresh'&&btn.disabled;
  }
  const info=$('#methodinfo'),help=conservation.find(row=>row[0]===kind.value)?.[3];
- const extra=filter==='Nuevas'?'Guisos completos para congelar · Valores por ración sin guarnición':filter==='Invierno'?'Guisos de invierno sin aceite añadido. Se congelan completos.':filter==='Guisos'?(showNew?'Selección de 24 guisos sin aceite añadido.':'Guisos sin aceite añadido.'):'';
+ const extra=filter==='Nuevas'?'Platos, desayunos y meriendas añadidos recientemente.':filter==='Invierno'?'Guisos de invierno sin aceite añadido. Se congelan completos.':filter==='Guisos'?(showNew?'Selección de 24 guisos sin aceite añadido.':'Guisos sin aceite añadido.'):'';
  const link=page!=='inicio'?'':filter==='Invierno'?'<a href="#plan-invierno" class="mini">Plan de 3 días</a>':filter==='Guisos'?(showNew?'<a class="mini" href="#guisos">Ver todos los guisos</a>':'<a class="mini" href="#invierno">Ver los '+winterCount+' de invierno</a>'):'';
  info.hidden=(!help&&!extra)||isEdition();
  info.innerHTML='<span>'+(extra?'<strong>'+extra+'</strong> ':'')+(['Invierno','Nuevas'].includes(filter)?'':help||'')+'</span>'+link;
@@ -372,7 +376,7 @@ function notify(s){clearTimeout(timer);let t=$('#toast');t.textContent=s;t.class
 const isFav=id=>db.fav.includes(id);
 function fav(r){return '<button class="round fav '+(isFav(r.id)?'on':'')+'" data-fav="'+r.id+'" aria-label="Favorita, '+r.name+'" aria-pressed="'+isFav(r.id)+'">'+ico('heart')+'</button>'}
 function stats(r,clock=true){
- if(!clock)return `<div class="nutrients"><span><b>${r.kcal}</b> kcal</span><span><b>${r.protein} g</b> proteína</span><span><b>${r.carbs} g</b> hidratos</span><span><b>${gramsText(r.fat)}</b> grasa</span></div>`;
+ if(!clock)return `<div class="nutrients"><span><b>${r.kcal}</b> kcal</span><span><b>${gramsText(r.protein)}</b> proteína</span><span><b>${gramsText(r.carbs)}</b> hidratos</span><span><b>${gramsText(r.fat)}</b> grasa</span></div>`;
  return '<div class="stats"><span>'+ico('clock')+r.time+' min</span><span>'+ico('flame')+r.kcal+' kcal</span><span>'+ico('meat')+r.protein+' g proteína</span></div>';
 }
 let page='inicio',slide=0,filter='Todas',count=4,cur=null;
@@ -380,7 +384,7 @@ const hero=$('#hero'),grid=$('#grid'),query=$('#query'),sort=$('#sort'),personal
 function featured(){
  const [id,lead,tail]=featuredMeals[slide],r=by(id);
  hero.innerHTML=`<img class="heroimg" src="img/${id}.webp" alt="${r.name}" fetchpriority="high"><svg viewBox="0 0 100 100" class="wave" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H63Q13 42 57 100H0Z"/></svg>
- <div class="heroText"><a href="${r.recent?'#recientes':r.pie?'#pasteles':r.winter?'#invierno':r.world?'#mundo':'#completas'}" class="label fresh">${r.recent?ico('ice')+' '+recentCount+' nuevas para congelar':r.pie?ico('bake')+' 12 pasteles de carne':r.winter?ico('pot')+' '+winterCount+' guisos de invierno':r.world?ico('globe')+' 100 recetas del mundo':ico('ice')+' Ver recetas congelables'} ${ico('next')}</a>
+ <div class="heroText"><a href="${r.recent?'#recientes':r.pie?'#pasteles':r.winter?'#invierno':r.world?'#mundo':'#completas'}" class="label fresh">${r.recent?ico('star')+' '+libraryRecentCount+' recetas nuevas':r.pie?ico('bake')+' 12 pasteles de carne':r.winter?ico('pot')+' '+winterCount+' guisos de invierno':r.world?ico('globe')+' 100 recetas del mundo':ico('ice')+' Ver recetas congelables'} ${ico('next')}</a>
  <h1 class="${id!==106?'longer':''}">${lead} <br><em>${tail}</em></h1>${stats(r)}
  <div class="actions"><a href="#receta-${id}" class="btn butter">Ver receta</a>${fav(r)}<a class="preplink" href="${r.winter?'#plan-invierno':'#tandas'}">${ico('day')} Plan de 3 días</a></div></div>
  <div class="pager"><button class="round" data-slide="-1" aria-label="Receta anterior">${ico('next')}</button><button class="round" data-slide="1" aria-label="Siguiente receta">${ico('next')}</button></div>`;
@@ -409,6 +413,8 @@ function edition(){
 zone.onchange=()=>{setCountries();render()};
 country.onchange=()=>render();
 function matches(r){
+ if(filter==='Desayunos y meriendas')return r.snack;
+ if(filter==='Comidas y cenas')return !r.snack;
  if(filter==='Nuevas')return r.recent;
  if(filter==='Mundo')return r.world&&(!zone.value||zone.value===r.zone)&&(!country.value||country.value===r.origin);
  if(filter==='Pasteles')return r.pie&&(!country.value||country.value===r.format);
@@ -419,7 +425,7 @@ function locality(r){
  if(!r.world&&!r.pie)return '';
  return '<span class="origin">'+ico(r.world?'pin':'bake')+(r.world?r.origin:r.format)+'</span>';
 }
-const types=['Todas','Nuevas','Mundo','Pasteles','Invierno','Guisos','Fajitas','Bocadillos','Ensaladas','Tortillas','Pizzas','Horno','Pasta'];
+const types=['Todas','Nuevas','Comidas y cenas','Mundo','Pasteles','Invierno','Guisos','Fajitas','Ensaladas','Tortillas','Pizzas','Horno','Pasta'];
 function expandTypes(open){
  const block=$('#chips'),toggle=$('#moreTypes');
  block.classList.toggle('expanded',open);
@@ -427,8 +433,29 @@ function expandTypes(open){
  toggle.innerHTML=(open?'Menos':'Más tipos')+ico('down');
 }
 $('#moreTypes').onclick=()=>expandTypes(!$('#chips').classList.contains('expanded'));
-function chips(){expandTypes(false);edition();$('#chips').innerHTML=types.map(n=>`<button class="chip ${filter===n?'active':''}" aria-pressed="${filter===n}" data-filter="${n}">${n}</button>`).join('')}
-function card(r){return `<article class="card"><a href="#receta-${r.id}"><div class="picture"><img src="img/${r.id}.webp" loading="lazy" alt=""><span class="mode ${r.mode}">${ico(r.cold?'fridge':r.parts?'split':'ice')}${storageName[r.mode]}</span><span class="time">${ico('clock')}${r.time} min</span></div>${locality(r)}<h3>${r.name}</h3>${pairingNote(r)}${stats(r,false)}${r.parts?'<div class="nextday">'+splitText(r)+'</div>':r.cold?'<div class="nextday fridgeNote">'+enFrio[r.id]+'</div>':''}</a>${fav(r)}</article>`}
+function selectedTypes(){
+ for(const button of $$('#library [data-filter]')){
+   const active=filter===button.dataset.filter;
+   button.classList.toggle('active',active);
+   button.setAttribute('aria-pressed',String(active));
+ }
+}
+function chips(){
+ expandTypes(false);edition();
+ $('#chips').innerHTML=types.map(n=>`<button class="chip" data-filter="${n}">${n}</button>`).join('');
+ selectedTypes();
+}
+function snackCard(r){
+ return `<article class="card"><a href="#receta-${r.id}"><div class="picture">
+  <img src="img/${r.id}.webp" loading="lazy" decoding="async" alt="">
+  <span class="mode ${r.mode}">${ico(r.symbol)}${r.storage}</span>
+  <span class="time">${ico('clock')}${r.time} min</span></div>
+  <span class="origin">${ico('grain')}Desayuno o merienda</span>
+  <h3>${r.name}</h3>
+  <div class="pairNote fixed">${ico(r.batch?'bake':'grain')}${r.batch?'Una de '+r.batch+' porciones':r.basic?'Básico · Sin cocinar':r.kind[0]==='D'?'Dulce · Una ración':'Salado · Una ración'}</div>
+  ${stats(r,false)}</a>${fav(r)}</article>`;
+}
+function card(r){if(r.snack)return snackCard(r);return `<article class="card"><a href="#receta-${r.id}"><div class="picture"><img src="img/${r.id}.webp" loading="lazy" alt=""><span class="mode ${r.mode}">${ico(r.cold?'fridge':r.parts?'split':'ice')}${storageName[r.mode]}</span><span class="time">${ico('clock')}${r.time} min</span></div>${locality(r)}<h3>${r.name}</h3>${pairingNote(r)}${stats(r,false)}${r.parts?'<div class="nextday">'+splitText(r)+'</div>':r.cold?'<div class="nextday fridgeNote">'+enFrio[r.id]+'</div>':''}</a>${fav(r)}</article>`}
 // Índices de ingredientes. Un caldo por sí solo no hace que un plato sea de pollo.
 const proteinFamilies={
  'Carne o pescado':s=>/\b(pollo|pavo|ternera|cordero|cerdo|merluza|abadejo|pescadilla|salmon|atun|bonito|bacalao)\b/.test(s),
@@ -454,10 +481,29 @@ function enrich(r){
  r.noHot=!/\b(chile|aji|cayena|gochugaru|doubanjiang|berbere|chipotle|kimchi|jalapeno|guindilla)\b|curry (rojo|verde|massaman)/.test(r.products);
  r.oven=/\b(horno|hornea\w*|gratina\w*)/.test(norm(r.steps.join(' ')).replaceAll('papel de horno',''));
  r.amount=names.filter(s=>s!=='agua').length;
- r.key+=' '+norm(r.families.filter(f=>f!=='Carne o pescado').join(' '))+(r.veg?' sin carne':'')+(r.oven?' horno':' sin horno')+(r.lean?' sin aceite':'');
+ r.key+=(r.snack?'':' comidas y cenas')+' '+norm(r.families.filter(f=>f!=='Carne o pescado').join(' '))+(r.veg?' sin carne':'')+(r.oven?' horno':' sin horno')+(r.lean?' sin aceite':'');
 }
 recipes.forEach(enrich);
 const word=s=>norm(s).trim().replace(/\s+/g,' ');
+// Las fotos tienen identificadores únicos en la biblioteca. El menú usa el índice de plantilla.
+const snackCards=Planner.galleryData().map(b=>{
+ const [kcal,protein,carbs,fat]=Diet.round(b.macro);
+ const [mode,symbol,storage]={
+   F:['full','ice','100 % congelable'],P:['parts','split','Por partes'],
+   N:['cold','fridge','La víspera'],H:['fresh','clock','Al momento']
+ }[b.kind[1]];
+ const r={...b,snack:true,template:b.id,id:b.image,name:b.title,recent:!!b.family,
+   mode,symbol,storage,active:b.time,steps:[b.prep],options:[],baseCarb:true,kcal,protein,carbs,fat};
+ enrich(r);
+ return r;
+});
+const snackByPhoto=new Map(snackCards.map(r=>[r.id,r]));
+// Alternar platos y tomas ligeras sin modificar el orden usado por el planificador.
+const featuredSnacks=[470,446,482,434,435,436];
+const snackOrder=[...featuredSnacks.map(id=>snackByPhoto.get(id)),...snackCards.filter(r=>!featuredSnacks.includes(r.id))];
+const libraryOrder=snackOrder.flatMap((r,i)=>[...order.slice(2*i,2*i+2),r]).concat(order.slice(2*snackOrder.length));
+const libraryRecentCount=libraryOrder.filter(r=>r.recent).length;
+$('#collectionsBar').innerHTML=collectionLinks.map(([name,id])=>`<button type="button" data-filter="${name}"><img src="img/${id}.webp" alt="" width="58" height="58"><span>${name}</span></button>`).join('');
 const aliases={
   'legumbre':r=>r.beans,'legumbres':r=>r.beans,'pescado':r=>r.families.includes('Pescado')||/anchoa|salsa de pescado/.test(r.products),
   'carne':r=>/\b(pollo|cerdo|ternera|pavo|cordero)\b/.test(r.products),
@@ -468,6 +514,7 @@ const aliases={
 };
 function hasIngredient(r,t,exclude=false){
  const v=word(t);
+ if(/^(fresas?|freson(es)?)$/.test(v))return /\b(fresas?|freson(es)?)\b/.test(r.products);
  if(Object.prototype.hasOwnProperty.call(aliases,v))return aliases[v](r);
  if(!exclude&&['pollo','pavo','ternera','cerdo','cordero'].includes(v))return r.families.some(f=>word(f)===v);
  const singular=v==='champinones'?'champinon':v.replace(/([aeiou])s$/,'$1');
@@ -511,7 +558,7 @@ function satisfies(r,f,b){
 }
 function matching(f){
  const b=balanceLeft();
- return (f.side?order.map(r=>compareDish(r,f)):order).filter(r=>(page!=='favoritas'||isFav(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
+ return (f.side?libraryOrder.map(r=>compareDish(r,f)):libraryOrder).filter(r=>(page!=='favoritas'||isFav(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
 }
 function forMode(list){return kind.value?list.filter(r=>r.mode===kind.value):list}
 const refine=$('#refine'),applyButton=$('#applyCriteria'),strip=$('#selections'),familyBox=$('#families');
@@ -601,6 +648,10 @@ $('#cancelFilters').onclick=()=>refine.close();
 refine.onclose=()=>$('.filtersBtn').setAttribute('aria-expanded','false');
 refine.onclick=e=>{if(e.target===refine)refine.close()};
 applyButton.onclick=()=>{criteria=pending();refine.close();render();$('#library').scrollIntoView({block:'start'})};
+$('#quickToggle').onclick=()=>{
+ const toggler=$('#quickToggle');
+ toggler.setAttribute('aria-expanded',String(toggler.getAttribute('aria-expanded')!=='true'));
+};
 for(const el of $$('[data-fast]'))el.onclick=()=>{
  const k=el.dataset.fast,v=el.dataset.v||true;
  if(criteria[k]===v)delete criteria[k];else criteria[k]=v;
@@ -623,6 +674,7 @@ function updateComparison(list){
  $('#sortText').textContent=sort.selectedOptions[0]?.text||'Recomendadas';
  $('#sideText').textContent=sideChoice.selectedOptions[0]?.text||'Sin extra';
  const text=[];
+ $('#plateBar').classList.toggle('noGarnish',!x&&!!list.length&&list.every(r=>!r.options.length));
  if(x){
    const count=list.filter(r=>r.sideX).length;
    text.push(sideHint(x,criteria.grams));
@@ -711,7 +763,7 @@ function render(){
  pool=list;$('#lottery').disabled=!pool.length;
  activeFilters();
  $('#results').textContent=criteria.day?'Se tienen en cuenta las calorías y la grasa disponibles en Mi día para el plato que ves.':'';
- $('#heading').innerHTML=(page==='favoritas'?'Mis favoritas':filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':'Explora las recetas')+'<span class="resultnum">'+list.length+'</span>';
+ $('#heading').innerHTML=(page==='favoritas'?'Mis favoritas':filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':filter!=='Todas'?filter:'Explora las recetas')+'<span class="resultnum">'+list.length+'</span>';
  grid.innerHTML=list.map(card).join('')||(page==='favoritas'&&!db.fav.length?empty('heart','Guarda tus platos favoritos','Pulsa el corazón de una receta para encontrarla aquí.'):empty('search','Sin coincidencias','Quita un filtro o prueba con otro ingrediente.',true));
 }
 
@@ -720,15 +772,21 @@ function reset(to='inicio'){
  const path=to.split('/');
  kind.value=Object.keys(hashByMode).find(key=>path.includes(hashByMode[key]))||'';
  criteria=blankFilters();query.value='';showNew=path.includes('nuevos');
- filter=path.includes('recientes')?'Nuevas':path.includes('mundo')?'Mundo':path.includes('pasteles')?'Pasteles':path.includes('invierno')?'Invierno':showNew||path.includes('guisos')?'Guisos':'Todas';
+ filter=showNew?'Guisos':Object.keys(collectionPaths).find(k=>path.includes(collectionPaths[k]))||'Todas';
  sort.value='default';chips();render();
 }
 function route(){
  if(refine.open)refine.close();
  const path=location.hash.slice(1)||'inicio';
- if(/^receta-\d+$/.test(path)&&by(+path.slice(7))){recipe(by(+path.slice(7)));return}
+ if(/^receta-\d+$/.test(path)){
+   const id=+path.slice(7),r=by(id)||snackByPhoto.get(id);
+   if(r){
+     if(!hero.innerHTML){featured();chips();render()}
+     recipe(r);return;
+   }
+ }
  const closed=dialog.open;if(closed)dialog.close();
- if((path===page||page==='inicio'&&['recientes','mundo','pasteles','guisos','invierno','nuevos','completas','por-partes','nevera'].includes(path.split('/')[0]))&&closed&&hero.innerHTML){if(page==='inicio'||page==='favoritas')render();else dashboard();return}
+ if((path===page||page==='inicio'&&[...Object.values(collectionPaths),...Object.values(hashByMode),'nuevos'].includes(path.split('/')[0]))&&closed&&hero.innerHTML){if(page==='inicio'||page==='favoritas')render();else dashboard();return}
  if(typeof Planner!=='undefined')Planner.dismiss();
  page=['dieta','productos','cesta','tandas','plan-invierno','dia','favoritas','compra','congelador','guia'].includes(path)?path:'inicio';
  $$('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+(['dia','productos','cesta'].includes(page)?'dieta':page)));
@@ -743,8 +801,15 @@ document.addEventListener('click',e=>{
  if(d.fav){const id=+d.fav;db.fav=isFav(id)?db.fav.filter(x=>x!==id):[...db.fav,id];save();$$('[data-fav="'+id+'"]').forEach(x=>{x.classList.toggle('on',isFav(id));x.setAttribute('aria-pressed',isFav(id))});if((page==='favoritas'||criteria.fav)&&!dialog.open)render()}
  else if(d.slide){slide=(slide+featuredMeals.length+Number(d.slide))%featuredMeals.length;featured();hero.querySelector('[data-slide="'+d.slide+'"]').focus({preventScroll:true})}
  else if('method' in d)pickMethod(d.method);
- else if(d.filter){expandTypes(false);showNew=false;filter=d.filter;
- edition();if((filter==='Nuevas'||filter==='Invierno'||filter==='Mundo'||filter==='Pasteles'&&kind.value==='cold')&&kind.value!=='full')kind.value='';setLibraryHash();$$('.chip').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()}
+ else if(d.filter){
+   expandTypes(false);showNew=false;
+   const shortcut=!!b.closest('#collectionsBar');
+   filter=shortcut&&d.filter===filter?'Todas':d.filter;
+   edition();
+   if(shortcut||kind.value==='fresh'&&filter!=='Todas'&&filter!=='Nuevas'||['Invierno','Mundo'].includes(filter)||filter==='Pasteles'&&kind.value==='cold')kind.value='';
+   setLibraryHash();selectedTypes();render();
+   if(shortcut&&mobileQuery.matches)$('#library').scrollIntoView({block:'start'});
+ }
  else if('reset'in d){reset();setLibraryHash()}
  else act(d,b);
 });
@@ -765,6 +830,17 @@ function ing(){
  total();
 }
 function recipe(r){
+ if(r.snack){
+   cur=null;
+   $('#sheet').innerHTML=`<div class="bar"><button class="round" data-back aria-label="Cerrar receta">${ico('close')}</button>${fav(r)}</div>
+   <button type="button" class="snackCover" data-ui="openPhoto" aria-label="Ampliar foto de ${r.name}" aria-haspopup="dialog">
+    <img class="cover" src="img/${r.id}.webp" alt="${r.name}"><span>${ico('search')}</span>
+   </button>
+   <div class="inset snackInset"><div class="label">${ico('clock')} ${r.time} min · Desayuno o merienda</div>
+    <h2 id="rtitle">${r.name}</h2>${Planner.snackDetails(r.template)}</div>`;
+   if(!dialog.open)dialog.showModal();
+   dialog.scrollTop=0;return;
+ }
  cur=r;count=['tandas','plan-invierno'].includes(page)?2:(db.cart[r.id]||(r.cold?2:4));
  const edit=history.state?.mealIndex;
  const menuPlate=page==='dieta'?Planner.current()[history.state?.dietSlot]:null;

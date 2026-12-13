@@ -66,15 +66,28 @@ const Planner=(()=>{
     <div>${macros(values(m))}<div class="pPair">${btn('browse','Sustituir','exchange',s,'btn dark')}${btn('edit','Editar '+label.toLowerCase(),'sort',s)}</div></div></article>`;
  }
  const snackFamilies={francesa:'Tostadas francesas',bocadillo:'Bocadillos',bizcocho:'Bizcochos'};
+ // La familia de lanzamiento identifica las novedades. Cada tipo incluye también las recetas anteriores.
+ function snackType(b){
+   if(b.family)return b.family;
+   const name=word(b.title);
+   if(/tostadas? francesas?/.test(name))return 'francesa';
+   if(/bizcoch/.test(name))return 'bizcocho';
+   if(b.kind[0]==='S'&&/^(bocadillo|sandwich|bagel|panecillo|pan integral con pavo)/.test(name))return 'bocadillo';
+   return '';
+ }
  const galleryData=()=>[...snacks.filter(b=>b.basic),...snacks.filter(b=>b.family),...snacks.filter(b=>!b.basic&&!b.family)].map(b=>{
-   const m=breakfast(b.id);
-   return {...b,kcal:Math.round(values(m)[0]),macro:values(m),key:word([b.title,snackFamilies[b.family],b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...m.items.map(([c])=>foods.get(c).name)].join(' '))};
+   const m=breakfast(b.id),macro=values(m),category=snackType(b);
+   const ingredients=m.items.map(([c,q])=>[q,foods.get(c).unit,foods.get(c).name]);
+   const group=snackFamilies[category]||'Desayunos y meriendas';
+   return {...b,category,group,ingredients,image:picture(m,0),kcal:Math.round(macro[0]),macro,
+     key:word([b.title,group,'desayunos y meriendas',b.kind[0]==='D'?'dulces':'saladas',b.batch?'sin azúcar añadido sin azúcares añadidos congelable':'',...ingredients.map(a=>a[2])].join(' '))};
  });
+ const initialPicker=()=>({search:'',filter:'all',sort:0,top:0,extras:true});
  let browseState,proposal;
  function browse(s,back=false){
    which=s;
    const short=!(s%2),items=short?galleryData():order;
-   if(!back)browseState={search:'',filter:'all',sort:0,top:0,extras:true};
+   if(!back)browseState=initialPicker();
    const st=browseState;
    const filters=short?[['all','Todas'],['basic','Mis básicos'],['nuevas','Nuevas'],...Object.entries(snackFamilies),['D','Dulces'],['S','Saladas'],['quick','Hasta 10 min'],['N','La víspera'],['F','100 % congelables'],['P','Por partes'],['H','Al momento']]:
      [['all','Todas'],['market','Con ficha de Mercadona'],['new','Nuevas'],['ice','Mi congelador'],['fav','Favoritas'],['full','100 % congelables'],['parts','Por partes'],['pie','Pasteles'],['cold','Nevera']];
@@ -89,7 +102,7 @@ const Planner=(()=>{
      const q=word(st.search).split(' ');
      const list=items.filter(r=>{
        const f=st.filter;
-       return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.family===f||r.kind.includes(f)):
+       return (f==='all'||(short?(f==='basic'?r.basic:f==='nuevas'?!!r.family:f==='quick'?r.time<=10:r.category===f||r.kind.includes(f)):
         f==='market'?r.storeReady:f==='fav'?isFav(r.id):f==='ice'?!!stock()[r.id]:f==='pie'?r.pie:f==='new'?r.recent:r.mode===f))&&q.every(k=>r.key.includes(k));
      });
      if(st.sort)list.sort((a,b)=>[0,a.time-b.time,b.macro[1]-a.macro[1],b.macro[2]-a.macro[2],a.macro[2]-b.macro[2],a.macro[3]-b.macro[3],a.kcal-b.kcal][st.sort]);
@@ -131,6 +144,17 @@ const Planner=(()=>{
  function recipeHead(m){
    const b=snacks[tpl(m)],r=m.id&&by(m.id);
    return `<div class="pLink showRecipe"><button class="recipeZoom" type="button" data-ui="openPhoto" aria-label="Ampliar foto de ${escape(title(m))}" aria-haspopup="dialog" aria-controls="recipePhoto"><img src="img/${picture(m,which)}.webp" alt="${escape(title(m))}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button><div><h3>${escape(title(m))}</h3><span>${ico('clock')}${(b||r).time} min · ${b?snackTags[b.kind[1]]:storageName[r.mode]}</span>${r&&!r.storeReady?'<small>Algún ingrediente sin referencia de tienda confirmada.</small>':''}</div></div>`;
+ }
+ function snackDetails(index){
+   const m=breakfast(index),b=snacks[index];
+   return `<div class="snackDetails">
+    <p class="tiny">Valores por ${b.batch?'porción':'ración'} · ${snackTags[b.kind[1]]}</p>${macros(values(m))}
+    <div class="snackMenu"><b>Mi dieta · ${dayNames[active]}</b>
+     <div class="pPair">${btn('useBreakfast','Desayuno','grain',index)}${btn('useSnack','Merienda','day',index)}</div>
+     <small>Elige una toma para ver el ajuste antes de guardarlo.</small>
+    </div>
+    ${b.batch?'':'<h3>Ingredientes para una ración</h3>'+itemList(m)}
+    ${howTo(m)}</div>`;
  }
  function methodSnack(s){
    which=s;
@@ -645,6 +669,9 @@ const Planner=(()=>{
    const button=e.target.closest('[data-ui]');if(!button)return;
    const {ui,v}=button.dataset,i=+v;
    switch(ui){
+     case 'useBreakfast':case 'useSnack':
+       history.replaceState(null,'','#dieta');route();
+       which=ui==='useBreakfast'?0:2;browseState=initialPicker();preview(i);break;
      case 'gallery':
        if(page!=='dieta'){history.pushState(null,'','#dieta');route()}
        browse(0);break;
@@ -699,5 +726,5 @@ const Planner=(()=>{
        modal().close();draft=null;commit();break;
    }
  });
- return {view,tabs,escape,dismiss,current};
+ return {view,tabs,escape,dismiss,current,galleryData,snackDetails};
 })();

@@ -40,13 +40,14 @@
 <section id="library">
 <div class="line"><h2 id="heading">Explora las recetas</h2>
 <div class="tools"><div class="search"><i data-ico="search"></i><input id="query" type="search" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente"></div><button id="useSaved" class="btn" aria-label="Aplicar mis filtros guardados" title="Aplicar mis filtros guardados" data-ico="bookmark" hidden></button><button class="btn filtersBtn" data-ico="sort" aria-expanded="false" aria-controls="refine" aria-haspopup="dialog" data-filters>Filtros</button></div></div>
+<div id="collectionsBar" role="group" aria-label="Colecciones de recetas"></div>
 <div class="methods" id="methods" role="group" aria-label="Conservación"></div>
 <div class="line menu"><div id="chips" aria-label="Tipo de receta"></div><button id="moreTypes" type="button" aria-controls="chips" aria-expanded="false">Más tipos</button>
 
 </div>
 <div class="fastBar">
- <div class="shortcuts" role="group" aria-label="Filtros rápidos">
-  <button data-ui="gallery" data-ico="grain" class="pSnackHome">Desayunos y meriendas · 165</button>
+ <button id="quickToggle" type="button" aria-expanded="false" aria-controls="quickFilters" data-ico="down">Filtros rápidos</button>
+ <div id="quickFilters" class="shortcuts" role="group" aria-label="Filtros rápidos">
   <button data-fast="market" data-ico="basket">Con ficha de Mercadona</button>
   <button data-fast="fat" data-v="10">Hasta 10 g de grasa</button>
   <button data-fast="protein" data-v="40">40 g o más de proteína</button>
