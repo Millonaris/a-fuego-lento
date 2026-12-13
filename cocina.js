@@ -104,9 +104,40 @@ const sideRows=[
  [2,"rice","Arroz blanco congelado","arroz blanco congelado",167,"Ya está cocido. Pésalo congelado, antes de calentarlo.",[["1 bolsa",167],["2 bolsas",334]]],
  [10,"rice","Arroz blanco en vasito","arroz blanco en vasito",125,"Pésalo ya cocido. Cada vasito Sabroz contiene 125 g.",[["1 vasito",125],["2 vasitos",250]]],
  [1,"rice","Arroz integral en vasito","arroz integral en vasito",125,"Pésalo ya cocido. Cada vasito contiene 125 g. Lleva aceite de girasol y sal.",[["1 vasito",125],["2 vasitos",250]]],
+ [22,"bread","Chapata de cristal","chapata de cristal",71,"Cada chapata pesa unos 71 g. Ajusta el peso si tu pieza es distinta.",[["1 chapata",71],["2 chapatas",142]]],
+ [23,"bread","Pan de cristal redondo","pan de cristal redondo",60,"Cada pan pesa unos 60 g. Ajusta el peso si tu pieza es distinta.",[["1 pan",60],["2 panes",120]]],
+ [12,"bread","Panecillo 100 % integral","panecillo integral",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90]]],
+ [24,"bread","Panecillo 50 % integral con semillas","panecillo 50 % integral con semillas",80,"Cada panecillo pesa unos 80 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",80],["2 panecillos",160]]],
+ [25,"bread","Panecillo 30 % integral","panecillo 30 % integral",70,"Cada panecillo pesa unos 70 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",70],["2 panecillos",140]]],
+ [26,"bread","Pan fino 100 % integral","pan fino 100 % integral",82.5,"Cada pan pesa unos 82,5 g. Ajusta el peso si tu pieza es distinta.",[["1 pan",82.5],["2 panes",165.0]]],
+ [27,"bread","Panecillo blanco","panecillo blanco",45,"Cada panecillo pesa unos 45 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",45],["2 panecillos",90]]],
+ [28,"bread","Pan blanco de bocadillo","pan blanco de bocadillo",130,"Cada pan pesa unos 130 g. Ajusta el peso si tu pieza es distinta.",[["½ pan",65.0],["1 pan",130]]],
+ [29,"bread","Panecillo blanco sin sal añadida","panecillo blanco sin sal añadida",85,"Cada panecillo pesa unos 85 g. Ajusta el peso si tu pieza es distinta.",[["1 panecillo",85],["2 panecillos",170]]],
+ [30,"bread","Barra de pan blanco","barra de pan blanco",62.5,"La barra pesa unos 250 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",62.5],["½ barra",125.0],["1 barra",250]]],
+ [11,"bread","Barra de pan 100 % integral","barra de pan 100 % integral",57.5,"La barra pesa unos 230 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",57.5],["½ barra",115.0],["1 barra",230]]],
+ [31,"bread","Baguette de masa madre","baguette de masa madre",62.5,"La barra pesa unos 250 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",62.5],["½ barra",125.0],["1 barra",250]]],
+ [32,"bread","Barra de espelta integral","barra de espelta integral",62.5,"La barra pesa unos 250 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",62.5],["½ barra",125.0],["1 barra",250]]],
+ [33,"bread","Barra de pan de agua","barra de pan de agua",60.0,"La barra pesa unos 240 g. Puedes pesar solo el trozo que vayas a comer.",[["¼ barra",60.0],["½ barra",120.0],["1 barra",240]]],
+ [34,"bread","Barra de pan de pueblo","barra de pan de pueblo",100.0,"La barra pesa unos 800 g. Puedes pesar solo el trozo que vayas a comer.",[["⅛ barra",100.0],["¼ barra",200.0],["½ barra",400.0]]],
+ [35,"bread","Barra tradicional cortada","barra tradicional cortada",60,"La barra pesa 700 g. Se estiman unos 30 g por rebanada.",[["1 rebanada",30],["2 rebanadas",60],["3 rebanadas",90]]],
+ [36,"tubers","Boniato en tiras","boniato en tiras",150,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [37,"tubers","Patatas para horno y freidora de aire","patatas para horno y freidora de aire",150,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [38,"tubers","Patatas troceadas sin aceite","patatas troceadas sin aceite",150,"Pesa la ración congelada antes de cocinarla. Solo patata. Si añades aceite, anótalo aparte.",[]],
+ [39,"tubers","Patatas prefritas de corte grueso","patatas prefritas de corte grueso",150,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [40,"tubers","Patatas prefritas de corte fino","patatas prefritas de corte fino",150,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [41,"tubers","Patatas prefritas en gajos","patatas prefritas en gajos",150,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [42,"veg","Menestra de verduras","menestra de verduras",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [43,"veg","Parrillada de verduras con patata","parrillada de verduras con patata",200,"Pesa la ración congelada antes de cocinarla. Incluye patata. Si añades aceite, anótalo aparte.",[]],
+ [44,"veg","Salteado de verduras asadas","salteado de verduras asadas",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [45,"veg","Wok de verduras con shiitake","wok de verduras con shiitake",200,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [46,"veg","Salteado de verduras con champiñones","salteado de verduras con champiñones",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [47,"veg","Coliflor, brócoli y zanahoria","coliflor, brócoli y zanahoria",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [48,"veg","Brócoli congelado","brócoli congelado",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [49,"veg","Judías verdes redondas congeladas","judías verdes redondas congeladas",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [50,"veg","Migas de coliflor","migas de coliflor",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
+ [51,"veg","Pisto de verduras congelado","pisto de verduras congelado",200,"Pesa la ración congelada antes de cocinarla. Ya lleva aceite. Si añades aceite, anótalo aparte.",[]],
+ [52,"veg","Espinacas congeladas en porciones","espinacas congeladas en porciones",200,"Pesa la ración congelada antes de cocinarla. Si añades aceite, anótalo aparte.",[]],
  [6,"bread","Pan de molde 100 % integral","pan de molde 100 % integral",58,"Una rebanada pesa unos 29 g.",[["1 rebanada",29],["2 rebanadas",58]]],
- [11,"bread","Barra de pan 100 % integral","barra de pan 100 % integral",60,"La barra entera pesa 230 g. Pesa el trozo que vayas a comer.",[]],
- [12,"bread","Panecillo integral","panecillo integral",45,"Cada panecillo pesa unos 45 g.",[["1 panecillo",45],["2 panecillos",90]]],
  [13,"bread","Pan de molde blanco","pan de molde blanco",57,"Una rebanada pesa unos 28,7 g.",[["1 rebanada",29],["2 rebanadas",57]]],
  [14,"bread","Pan bagel de trigo","pan bagel de trigo",75,"Un bagel pesa 75 g.",[["1 bagel",75]]],
  [15,"bread","Pan de hamburguesa maxi","pan de hamburguesa maxi",75,"Cada panecillo pesa 75 g.",[["1 pan",75]]],
@@ -130,16 +161,21 @@ for(const [x,kind,name,key,g,hint,presets] of sideRows){
  sideTypes[x]=kind;
  sidePresets[x]=presets;
 }
-const sideGroups={rice:'Arroz',bread:'Panes de Mercadona',other:'Otras guarniciones'};
+const sideGroups={
+ rice:'Arroz',rolls:'Panadería · Cristal y panecillos',bars:'Panadería · Barras',
+ bread:'Pan de molde, tostados y otros',tubers:'Congelados · Patatas y boniato',
+ veg:'Congelados · Verduras',other:'Otras guarniciones'
+};
 function sideSelect(choices,active=0,empty=sides[0][0]){
  const option=x=>`<option value="${x}"${x===active?' selected':''}>${x?sides[x][0]:empty}</option>`;
  return option(0)+Object.entries(sideGroups).map(([type,title])=>{
-   const ids=choices.filter(x=>sideTypes[x]===type);
+   const ids=choices.filter(x=>(referenceFor(shortSides[x])?.bakery||sideTypes[x])===type);
    return ids.length?`<optgroup label="${title}">${ids.map(option).join('')}</optgroup>`:'';
  }).join('');
 }
 function expandSides(base){
- return sideRows.map(([x])=>x).filter(x=>base.includes(x)||sideTypes[x]==='bread'&&base.includes(6)||sideTypes[x]==='rice'&&base.includes(2));
+ return sideRows.map(([x])=>x).filter(x=>base.includes(x)||sideTypes[x]==='bread'&&base.includes(6)||
+     sideTypes[x]==='rice'&&base.includes(2)||['tubers','veg'].includes(sideTypes[x])&&base.includes(4));
 }
 // Se minimiza el error relativo de energía e hidratos. Las proteínas y grasas
 // se vuelven a sumar con los datos del nuevo producto al calcular el plato.
@@ -147,17 +183,36 @@ function equivalentSide(from,grams,to){
  if(!to||!sides[to])return 0;
  if(!from||!sides[from]||!(grams>0))return sides[to][1];
  if(from===to)return grams;
+ // Las verduras no sustituyen los hidratos del arroz o del pan. Ofrece una
+ // ración normal y deja que el usuario vea la diferencia antes de guardar.
+ if(sideTypes[to]==='veg')return sideTypes[from]==='veg'?grams:sides[to][1];
+ const limit=sideTypes[to]==='tubers'?300:500;
  const e=sides[to][2]/sides[from][2],h=sides[to][4]/sides[from][4];
- return Math.max(1,Math.min(500,Math.round(grams*(e+h)/(e*e+h*h))));
+ return Math.max(1,Math.min(limit,Math.round(grams*(e+h)/(e*e+h*h))));
 }
 // Se conserva la referencia inicial mientras se prueban alternativas para evitar
 // acumular redondeos. Al escribir un peso, este pasa a ser la nueva referencia.
 function sideReference(x,g){return x&&g>0?{x,g}:null}
+// La equivalencia teórica y la porción que se puede abrir son distintas.
+// Los arroces de casa y los pesos escritos a mano conservan sus gramos.
+function ricePack(x){
+ return sideTypes[x]==='rice'&&sidePresets[x].length ? sidePresets[x][0][1] : 0;
+}
+function wholeRice(x,g){
+ const unit=ricePack(x);
+ if(!unit||g<=0)return g;
+ return g>1.5*unit?2*unit:unit;
+}
+function servingSide(from,g,to){
+ const grams=equivalentSide(from,g,to);
+ return from===to?grams:wholeRice(to,grams);
+}
 function sideHint(x,g){
  if(!x)return '';
  const product=referenceFor(shortSides[x]);
  const yieldText=product.yieldFactor?' Se estiman '+qty(Math.round(g/product.yieldFactor*10)/10,'g')+' en seco por ración.':'';
- return sides[x][6]+yieldText;
+ const source=product.type==='base'?' Nutrientes estimados.':product.type==='secondary'?' Datos de una fuente externa.':'';
+ return sides[x][6]+yieldText+source;
 }
 function sidePurchase(x,g){
  const p=referenceFor(shortSides[x]);
@@ -192,7 +247,7 @@ function fixedText(r){
 function pairing(r,f){
  const x=Number(f.side);
  if(!x||!r.options.includes(x)||!sides[x])return {x:0,g:0};
- return {x,g:Math.max(1,Math.min(500,Math.round(Number(f.grams)||sides[x][1])))};
+ return {x,g:Math.max(1,Math.min(500,Math.round(2*(Number(f.grams)||sides[x][1]))/2))};
 }
 function compareDish(r,f){
  const {x,g}=pairing(r,f);
@@ -581,7 +636,7 @@ sideChoice.onchange=()=>{
  const x=Number(sideChoice.value);
  if(x){
    comparisonRef??=sideReference(criteria.side,criteria.grams);
-   criteria.side=x;criteria.grams=equivalentSide(comparisonRef?.x,comparisonRef?.g,x);
+   criteria.side=x;criteria.grams=servingSide(comparisonRef?.x,comparisonRef?.g,x);
    comparisonRef??=sideReference(x,criteria.grams);
  }
  else{delete criteria.side;delete criteria.grams}
@@ -594,11 +649,11 @@ sideAmount.oninput=()=>{
 };
 sideAmount.onchange=()=>{
  if(!criteria.side)return;
- criteria.grams=Math.max(1,Math.min(500,Math.round(+sideAmount.value||criteria.grams)));
+ criteria.grams=Math.max(1,Math.min(500,Math.round(2*(+sideAmount.value||criteria.grams))/2));
  sideAmount.value=criteria.grams;comparisonRef=sideReference(criteria.side,criteria.grams);render();
 };
 function pairingNote(r){
- const label=r.sideX?'Con '+r.sideG+' g de '+shortSides[r.sideX]:
+ const label=r.sideX?'Con '+qty(r.sideG,'g')+' de '+shortSides[r.sideX]:
   r.baseCarb?fixedText(r):criteria.side?'Sin ese extra':r.options.length===1?'Admite '+shortSides[r.options[0]]:'Admite guarnición';
  return '<div class="pairNote '+(r.sideX?'added':r.baseCarb?'fixed':'')+'">'+ico(r.sideX?'check':r.baseCarb?'bake':'plus')+label+'</div>';
 }
@@ -735,7 +790,7 @@ function recipe(r){
  ${menuPlate?.items?.length||Object.keys(menuPlate?.changes||{}).length||page==='cesta'?'<p class="tiny">Ficha de la receta base. Consulta los cambios de productos y extras en Mi dieta.</p>':''}
  ${legacy?'<p class="legacySide">Conservamos la guarnición que guardaste antes. Elige «Sin guarnición extra» para retirarla de esta ración.</p>':''}
  <div class="line gauge" ${flexible?'':'hidden'}><label>Guarnición opcional<select id="selection">${sideSelect(available,garnish)}</select></label>
- <div id="portion-extra" ${garnish?'':'hidden'}><label for="grams">Gramos por persona</label><div class="stepper"><button data-grams="-5" aria-label="Restar cinco gramos">${ico('minus')}</button><input id="grams" type="number" step="1" min="1" max="500" inputmode="numeric" value="${grams||50}"><button data-grams="5" aria-label="Sumar cinco gramos">${ico('plus')}</button></div></div></div>
+ <div id="portion-extra" ${garnish?'':'hidden'}><label for="grams">Gramos por persona</label><div class="stepper"><button data-grams="-5" aria-label="Restar cinco gramos">${ico('minus')}</button><input id="grams" type="number" step="0.5" min="1" max="500" inputmode="decimal" value="${grams||50}"><button data-grams="5" aria-label="Sumar cinco gramos">${ico('plus')}</button></div></div></div>
  <div id="macros" aria-live="polite"></div><p class="tiny" id="extra"></p>
  <div id="targetBand"></div><div class="dayactions"><button class="btn fit" data-fit></button><button class="btn dark" data-plan>${ico('day')} Añadir a mi día</button></div></div>
  <div class="cols"><aside><h3>Ingredientes</h3><div class="line"><strong>Raciones</strong><div id="portions"></div></div><ul id="foods"></ul><p class="tiny">${r.storeReady?'Toca la cámara para ver el producto de Mercadona y su aporte para las raciones elegidas.':'Algunos ingredientes no tienen una referencia de Mercadona confirmada. Pulsa su icono para consultar la estimación.'}</p><p class="tiny">Prueba antes de añadir sal. Pesos en crudo salvo indicación. Ajusta el tamaño del recipiente y cocina por tandas si hace falta.</p><button class="btn dark" id="addcart" data-addcart></button></aside>
@@ -753,7 +808,7 @@ function recipe(r){
  ing();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
  $('#selection').onchange=e=>{
    garnish=+e.target.value;
-   grams=equivalentSide(recipeRef?.x,recipeRef?.g,garnish);
+   grams=servingSide(recipeRef?.x,recipeRef?.g,garnish);
    recipeRef??=sideReference(garnish,grams);
    $('#portion-extra').hidden=!garnish;$('#grams').value=grams||50;ing();
  };
@@ -771,7 +826,7 @@ let garnish=0,grams=0,recipeRef=null;
 function total(){
  const v=portion(cur,garnish,grams),buy=garnish&&sidePurchase(garnish,grams*count);
  $('#servingStats').innerHTML=stats({...cur,kcal:v[0],protein:v[1]});
- $('#servingCaption').textContent='Tiempo para 4 raciones. Por persona, '+v[2]+' g de hidratos y '+gramsText(v[3])+' de grasa'+(garnish?' con '+grams+' g de '+shortSides[garnish]+'.':cur.baseCarb?'. '+fixedText(cur)+'.':' sin guarnición extra.');
+ $('#servingCaption').textContent='Tiempo para 4 raciones. Por persona, '+v[2]+' g de hidratos y '+gramsText(v[3])+' de grasa'+(garnish?' con '+qty(grams,'g')+' de '+shortSides[garnish]+'.':cur.baseCarb?'. '+fixedText(cur)+'.':' sin guarnición extra.');
  $('#macros').innerHTML=v.map((x,i)=>'<div><b>'+(i?gramsText(x):x)+'</b><span>'+['kcal','Proteína','Hidratos','Grasa'][i]+'</span></div>').join('');
  const a=Math.round(grams*sides[garnish][2]/100),c=Math.round(grams*sides[garnish][4]/100);
  const avg=average();
@@ -903,8 +958,8 @@ function fit(r=cur,x=garnish||preferred[r.id]||6){
  if(!r.options.length||!r.options.includes(x)||!sides[x])return {x:0,g:0};
  if(r===cur&&!garnish&&(r.beans||[80,97,99,105,170,182,206,208,209,271,309].includes(r.id))&&![26,149].includes(r.id))return {x:0,g:0};
  const missing=Math.max(0,db.goal[2]/db.meals-r.macro[2]);
- const cap=sideTypes[x]==='bread'?100:x===8?90:sideTypes[x]==='rice'?250:x===4?350:x===3?110:100;
- return {x,g:Math.min(cap,Math.round(missing*20/sides[x][4])*5)};
+ const cap=ricePack(x)*2||({veg:300,tubers:250,bread:100,rice:x===8?90:250}[sideTypes[x]]??(x===4?350:x===3?110:100));
+ return {x,g:wholeRice(x,Math.min(cap,Math.round(missing*20/sides[x][4])*5))};
 }
 function dayView(){
  for(const entry of db.plan)if(entry.id&&by(entry.id))entry.values=portion(by(entry.id),entry.x||0,entry.g||0);

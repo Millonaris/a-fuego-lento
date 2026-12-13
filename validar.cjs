@@ -13,8 +13,17 @@ function loadKitchen(saved={}){
  const make=()=>({
   value:'',dataset:{},selectedOptions:[],options:[],innerHTML:'',hidden:false,
   classList:{toggle(){},contains(){return false},add(){},remove(){}},
-  showModal(){this.open=true},close(){this.open=false},append(){},add(option){this.options.push(option)},setAttribute(){},addEventListener(){},
-  replaceChildren(){},insertAdjacentHTML(){},querySelector(q){return document.querySelector(q)},querySelectorAll(){return []}
+  showModal(){this.open=true},close(){this.open=false},append(){},add(option){this.options.push(option)},
+  attributes:{},setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return this.attributes[k]},addEventListener(){},focus(){},scrollIntoView(){},
+  replaceChildren(){},insertAdjacentHTML(){},querySelector(q){return document.querySelector(q)},
+  querySelectorAll(q){
+   if(q!=='[data-weight]'&&q!=='[data-shelf]')return [];
+   if(this.buttonsHTML!==this.innerHTML){
+     this.buttonsHTML=this.innerHTML;
+     this.buttons=[...this.innerHTML.matchAll(/data-(weight|shelf)="([^"]+)"/g)].map(([,k,v])=>({...make(),dataset:{[k]:v}}));
+   }
+   return this.buttons.filter(b=>q.slice(6,-1) in b.dataset);
+  }
  });
  const document={
   createElement:make,getElementById(id){return this.querySelector('#'+id)},
@@ -33,7 +42,7 @@ function loadKitchen(saved={}){
  return {ProductCard,document,recipes,order,porPartes,featuredMeals,recentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
   preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,
-  equivalentSide,fit,getFoods,recipe,
+  equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
     filter=category;kind.value=mode;query.value=q;
@@ -48,11 +57,13 @@ function assertNutrients(actual,expected,tag){
  expected.forEach((value,k)=>assert(Math.abs(actual[k]-value)<1e-8,tag+' · nutriente '+k+': '+actual[k]+' ≠ '+value));
 }
 const sideIds=sides=>sides.flatMap((s,i)=>s&&i?[i]:[]);
-module.exports={loadKitchen,checkEntrypoint,assertNutrients,sideIds};
+const ricePacks={1:[125,250],2:[167,334],10:[125,250]};
+module.exports={loadKitchen,checkEntrypoint,assertNutrients,sideIds,ricePacks};
 if(require.main!==module)return;
 const engine=loadKitchen({fav:[257,233,266,289],ice:[{id:257,n:2},{id:233,n:0},{id:289,n:2},{id:266,n:0}]});
 const {recipes,order,porPartes,featuredMeals,recentCount,winterCount,preferred,sides,shortSides,portion,foodIndex,
- referenceFor,ingredientEstimates,shoppingPairs,storeReady,nutrientBase,equivalentSide}=engine;
+ referenceFor,ingredientEstimates,shoppingPairs,storeReady,nutrientBase,equivalentSide,
+ servingSide,sideTypes,sidePresets,sideSelect,sideHint,sideGroups}=engine;
 assert(!/Organiza tu tanda|splitBatch|splitgrid|del reparto|storageBox/.test(js));
 const counts=rs=>rs.reduce((o,r)=>{o[r.mode]=(o[r.mode]||0)+1;return o},{});
 const guisos=recipes.filter(r=>r.stew),nuevos=recipes.filter(r=>r.isNew);
@@ -120,12 +131,37 @@ for(const list of [winter,world,pies]){
 }
 assert(!/c[uúo]+s[c-k][uúo]|kebab|hanut|árabe|marroqu|hummus|shawarma|falafel/i.test(src+js))
 assert(!preferred.includes(5));assert(!sides[5]);
-const extras=sideIds(sides),breads=extras.filter(x=>x>=11),rice=[1,2,8,9,10];
+const extras=sideIds(sides),family=t=>extras.filter(x=>sideTypes[x]===t);
+const breads=family('bread'),rice=family('rice'),veg=family('veg'),tubers=family('tubers');
+const frozenExtras=extras.filter(x=>veg.includes(x)||tubers.includes(x));
 assert.deepEqual(extras,Array.from({length:sides.length-1},(_,i)=>i+1).filter(x=>x!==5));
-assert(breads.length>=11);
+assert.deepEqual(breads,[6,...Array.from({length:25},(_,i)=>11+i)]);
+assert.deepEqual(rice,[1,2,8,9,10]);
+assert.deepEqual(family('other'),[3,4,7]);
+assert.equal(veg.length,11);assert.equal(tubers.length,6);
+assert.deepEqual(frozenExtras,Array.from({length:17},(_,i)=>36+i));
+assert.equal(extras.length,51);
 assert.equal(new Set(extras.map(x=>shortSides[x])).size,extras.length);
 assert.equal(new Set(extras.map(x=>shoppingPairs[shortSides[x]])).size,extras.length);
 const sideProduct=x=>referenceFor(shortSides[x]);
+const bakery=extras.filter(x=>sideProduct(x).bakery);
+assert.equal(bakery.length,16);
+assert(bakery.every(x=>breads.includes(x)));
+assert.equal([...foodIndex.values()].filter(p=>p.bakery).length,16);
+assert.deepEqual(extras.filter(x=>sideProduct(x).frozen),[2,...frozenExtras]);
+assert.deepEqual(Object.keys(sideGroups).sort(),['bars','bread','other','rice','rolls','tubers','veg']);
+const choiceIds=html=>[...html.matchAll(/<option value="(\d+)"/g)].map(m=>+m[1]).sort((a,b)=>a-b);
+const grouped=sideSelect(extras);
+for(const [kind,title] of Object.entries(sideGroups)){
+ const options=grouped.split('<optgroup label="'+title+'">')[1]?.split('</optgroup>')[0];
+ assert(options,kind);
+ assert.deepEqual(choiceIds(options),extras.filter(x=>(sideProduct(x).bakery||sideTypes[x])===kind),kind);
+}
+for(const family of [breads,rice,veg,tubers]){
+ const html=sideSelect(family,family[0]);
+ assert.deepEqual(choiceIds(html),[0,...family]);
+ assert(html.includes('value="'+family[0]+'" selected'));
+}
 assert.equal(sideProduct(2).code,'8480000613028');
 assert.equal(sideProduct(6).code,'8402001024184');
 assert.deepEqual(sideProduct(2).values,[126,2.7,28,0.3]);
@@ -139,6 +175,35 @@ assert.match(sideProduct(9).note,/2[.,]8/);
 assert.equal(sideProduct(9).yieldFactor,2.8);
 assert.equal(sideProduct(9).dryCode,sideProduct(8).code);
 assertNutrients(sideProduct(9).values,sideProduct(8).values.map(v=>v/2.8),'Rendimiento del arroz cocido');
+// Referencias de tienda, kcal por 100 g y peso del envase comprobados al
+// incorporar el surtido. Los índices identifican las guarniciones guardadas.
+const catalogue={
+ rolls:[[22,6459,299,284],[23,5850,228,240],[12,17813,235,495],[24,83284,289,80],[25,21576,273,70],
+        [26,60354,223,165],[27,5841,243,495],[28,17649,263,130],[29,92998,245,85]],
+ bars:[[30,83202.1,267,250],[11,17912.1,238,230],[31,83230,268,250],[32,21596.1,232,250],
+       [33,9660.1,277,240],[34,23086.1,240,800],[35,83560,249,700]],
+ tubers:[[36,15287,163,750],[37,7879,151,750],[38,17581,79,600],[39,61405,116,2000],[40,61421,146,1000],[41,61416,150,750]],
+ veg:[[42,52534,47,1000],[43,61034,55,400],[44,16334,46,450],[45,11617,59,450],[46,61065,31,600],
+      [47,61006,32,1000],[48,61261,29,1000],[49,61282,31,1000],[50,35773,20,450],[51,35653,60,450],[52,61279,27,450]]
+};
+for(const [category,entries] of Object.entries(catalogue))for(const [id,shop,kcal,size] of entries){
+ const product=sideProduct(id),title=shortSides[id];
+ assert.equal(product.bakery||sideTypes[id],category,title);
+ assert(product.link.includes('/product/'+shop+'/'),title);
+ assert.equal(product.values[0],kcal,title);
+ assert.equal(product.size,size,title);
+ if(product.bakery){
+   assert(product.pieces>0&&product.unitWeight>0&&sidePresets[id].length>0,title);
+   assert(Math.abs(product.size-product.pieces*product.unitWeight)<=product.pieces*0.5,title);
+ }else{
+   assert.equal(sides[id][1],category==='veg'?200:150);
+   assert.match(sideHint(id,sides[id][1]),/congelad/i);
+ }
+}
+for(const [side,q] of [[26,82.5],[30,62.5],[11,57.5],[32,62.5]]){
+ assert(sidePresets[side].some(([,g])=>g===q),shortSides[side]);
+ assert.equal(equivalentSide(side,q,side),q);
+}
 for(const i of extras){
  const k=shortSides[i],p=referenceFor(k);
  assert.equal(p,foodIndex.get(shoppingPairs[k]),k);
@@ -146,28 +211,54 @@ for(const i of extras){
  assert(storeReady(p)&&p.front&&p.link,k);
  assert.deepEqual(sides[i].slice(2,6),p.values,k);
  assert(sides[i][1]>0&&sides[i][1]<=500,k);
- if(i>=11)assert.match(p.name,/pan|bagel|barra|molde|chapata|bocadillo|hogaza|tostada/i);
+ if(breads.includes(i))assert.match(p.name,/pan|bagel|barra|molde|chapata|bocadillo|hogaza|tostada|baguette/i);
+ if(frozenExtras.includes(i))assert(p.type==='label'&&p.photo&&p.front!==p.photo&&p.price>0,k);
+ assert(sideHint(i,sides[i][1]).trim(),k);
+ assert(Array.isArray(sidePresets[i]),k);
+ for(const [label,q] of sidePresets[i]){
+   assert(label&&q>0&&q<=500&&Number.isInteger(q*(p.bakery?2:1)),k+' · '+q);
+ }
+ assert.equal(equivalentSide(0,0,i),sides[i][1],k);
+ assert(Number.isInteger(sides[i][1]*(p.bakery?2:1)),k);
  for(const g of [1,37,85,235,500])assert.equal(equivalentSide(i,g,i),g,k);
  assert.equal(equivalentSide(i,100,0),0,k);
  const compatible=recipes.find(r=>r.options.includes(i));
  assert(compatible,k);
- for(const [grams,g] of [[-7,1],[1,1],[500,500],[999,500],[undefined,sides[i][1]]]){
+ for(const [grams,g] of [[-7,1],[1,1],[500,500],[999,500]]){
    assert.deepEqual(engine.pairing(compatible,{side:i,grams}),{x:i,g},k);
  }
+ const fallback=engine.pairing(compatible,{side:i});
+ assert.equal(fallback.x,i);
+ assert([sides[i][1],Math.round(sides[i][1])].includes(fallback.g),k);
  assert.deepEqual(engine.pairing(recipes[226],{side:i,grams:250}),{x:0,g:0},k);
 }
 assert.equal(equivalentSide(2,235,8),85);
 assert.equal(equivalentSide(8,100,9),280);
 assert.equal(equivalentSide(9,280,8),100);
-// La equivalencia de un alimento con más grasa no puede preservar a la vez
-// energía e hidratos. Debe quedar entre ambos cálculos salvo redondeo o tope.
+assert.equal(servingSide(2,334,10),250);
+assert.equal(servingSide(2,235,2),235);
+for(const side of extras){
+ assert.equal(servingSide(0,0,side),sides[side][1]);
+ if(ricePacks[side])assert.deepEqual(sidePresets[side].map(([,q])=>q),ricePacks[side]);
+}
+// Las verduras conservan su porción entre sí. Para los demás cambios se
+// minimiza el error conjunto de energía e hidratos dentro de los límites.
 for(const from of extras)for(const to of extras){
- for(const grams of [80,125,235]){
+ for(const grams of [1,80,125,235,334,500]){
    const g=equivalentSide(from,grams,to),tag=shortSides[from]+' → '+shortSides[to];
    assert(Number.isInteger(g)&&g>0&&g<=500,tag);
+   const serving=servingSide(from,grams,to),packs=ricePacks[to];
+   if(packs&&from!==to){
+     assert(packs.includes(serving),tag);
+     assert.equal(Math.abs(serving-g),Math.min(...packs.map(w=>Math.abs(w-g))),tag);
+   }else assert.equal(serving,g,tag);
+   if(from===to){assert.equal(g,grams,tag);continue}
+   if(veg.includes(to)){assert.equal(g,veg.includes(from)?grams:200,tag);continue}
+   const cap=tubers.includes(to)?300:500;
+   assert(g<=cap,tag);
    const cost=n=>[2,4].reduce((v,k)=>v+(n*sides[to][k]/(grams*sides[from][k])-1)**2,0);
    if(g>1)assert(cost(g)<=cost(g-1)+1e-10,tag);
-   if(g<500)assert(cost(g)<=cost(g+1)+1e-10,tag);
+   if(g<cap)assert(cost(g)<=cost(g+1)+1e-10,tag);
  }
 }
 for(const r of recipes){
@@ -175,17 +266,18 @@ for(const r of recipes){
  assert(r.options.every(x=>x>0&&sides[x]),r.name);
  for(const x of [8,9,10])assert.equal(r.options.includes(x),r.options.includes(2),r.name);
  for(const x of breads)assert.equal(r.options.includes(x),r.options.includes(6),r.name);
+ for(const x of frozenExtras)assert.equal(r.options.includes(x),r.options.includes(4),r.name+' · '+shortSides[x]);
  sides.forEach((s,x)=>{const a=portion(r,x,x?75:0);assert(a.every(n=>isFinite(n)))});
 }
-for(const i of [52,63,64])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),[6,...breads]);
-for(const i of [61,62])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),[1,2,4,6,8,9,10,...breads]);
+for(const i of [52,63,64])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),breads);
+for(const i of [61,62])assert.deepEqual(recipes[i-1].options.slice().sort((a,b)=>a-b),extras.filter(x=>x!==3&&x!==7));
 const originalGoal=engine.db.goal;
 engine.db.goal=[10000,500,2000,300];
 for(const i of extras){
  const r=recipes.find(r=>r.options.includes(i));
  const {x,g}=engine.fit(r,i);
  assert.equal(x,i);
- assert.equal(g,i===8?90:rice.includes(i)?250:i===4?350:i===3?110:100,shortSides[i]);
+ assert.equal(g,i===8?90:i===2?334:veg.includes(i)?300:rice.includes(i)||tubers.includes(i)?250:i===4?350:i===3?110:100,shortSides[i]);
  assert.deepEqual(engine.fit(recipes[226],i),{x:0,g:0});
 }
 engine.db.goal=originalGoal;
@@ -331,7 +423,6 @@ console.log('Platos que se sirven tal cual',prep.length,'· admiten guarnición'
 // Ejercita los manejadores de la lista y de la receta, no solo el conversor.
 const input=id=>engine.document.getElementById(id);
 const chooser=input('compareSide'),amount=input('compareGrams');
-const choiceIds=html=>[...html.matchAll(/<option value="(\d+)"/g)].map(m=>+m[1]).sort((a,b)=>a-b);
 assert.deepEqual(choiceIds(chooser.innerHTML),[0,...extras]);
 chooser.value='2';chooser.onchange();
 amount.value='235';amount.onchange();
@@ -339,7 +430,7 @@ chooser.value='8';chooser.onchange();
 assert.equal(+amount.value,85);
 for(const side of [17,9,10,6,2]){
  chooser.value=String(side);chooser.onchange();
- assert.equal(+amount.value,equivalentSide(2,235,side));
+ assert.equal(+amount.value,servingSide(2,235,side));
 }
 assert.equal(+amount.value,235);
 const dish=recipes[10];
@@ -357,7 +448,7 @@ assert.equal(+gramsField.value,85);
 assert(input('servingCaption').textContent.includes('85 g'));
 for(const side of [17,9,10,6,2]){
  changeSide(side);
- assert.equal(+gramsField.value,equivalentSide(2,235,side));
+ assert.equal(+gramsField.value,servingSide(2,235,side));
 }
 changeSide(9);
 gramsField.value='280';gramsField.oninput({target:gramsField});

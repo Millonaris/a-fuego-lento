@@ -357,3 +357,41 @@
  #editMeal .pBase:has(.sideChoice){padding:12px}
  #editMeal .pBase>.pTop>small{flex:none}
 }
+
+/* Acceso directo a los productos de panadería y del congelador. */
+.sideShelves{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sideShelves button,.shopSections button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.sideShelves button{flex:1;min-width:0;background:#f9f5eb;color:#71491b;border:1px solid #e6dac1;font-weight:650;font-size:.92rem;padding:8px 11px;border-radius:13px}
+.sideShelves [data-shelf=frozen]{color:#145267;background:#edf7f8;border-color:#cfe2e6}
+.sideShelves svg,.shopSections svg{width:18px;height:18px;flex:none}
+.sideShelves button svg:last-child{margin-left:auto;width:15px}
+.sideShelves button[aria-expanded=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px}
+.sideShelves button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#shelfGrid:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:min(46dvh,410px);overflow-y:auto;scrollbar-width:thin;margin-bottom:12px;padding:4px}
+#shelfGrid button{border:1px solid var(--line);border-radius:15px;padding:10px 6px;display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:flex-start;background:white;line-height:1.24;min-width:0;gap:2px;white-space:normal;overflow-wrap:anywhere}
+#shelfGrid img{width:96%;height:78px;object-fit:contain}
+#shelfGrid strong{font-size:.91rem;margin:5px 0 auto;padding-bottom:5px}
+#shelfGrid small{font-size:.8rem;color:var(--muted)}
+#shelfGrid button:hover,#shelfGrid [aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.shopSections{margin:0 0 12px}
+.pFood .catalogPhoto{float:left;object-fit:contain;width:70px;height:78px;margin-right:12px}
+#pDayPreview .swapSummary{margin:16px 0}
+#pDayPreview .swapSummary .pMacros{gap:0}
+#pDayPreview .swapSummary .pMacros b{font-size:clamp(.85rem,2.4vw,1.08rem)}
+#pAmount .sideQuick{margin-bottom:14px}
+@media(max-width:500px){
+ #shelfGrid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shelfGrid img{height:68px}
+ .sideShelves{gap:6px}
+ .sideShelves button{font-size:.84rem;padding:7px 5px;gap:4px}
+ .sideShelves button svg:last-child{display:none}
+ .sideQuick button{overflow-wrap:anywhere}
+ .pFood .catalogPhoto{width:55px;height:67px;margin-right:7px}
+ #pDayPreview .swapSummary{padding:12px}
+}
+@media(max-width:355px){
+ .sideShelves button svg{display:none}
+ .shopSections button{font-size:.78rem}
+ .shopSections button svg{display:none}
+ #pDayPreview .pMacros{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+}

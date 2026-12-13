@@ -1,10 +1,13 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {loadKitchen,checkEntrypoint,assertNutrients,sideIds}=require('./validar.cjs');
+const {loadKitchen,checkEntrypoint,assertNutrients,sideIds,ricePacks}=require('./validar.cjs');
 const api=loadKitchen();
 const {db,Diet:D,ProductCard,document,menuFoods,foodsMarket:foods,recipes,sides,shortSides,shoppingPairs:pairs,referenceFor,storeReady,
-       nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook}=api;
+       nutrientBase,foodIndex,ingredientEstimates,legacyProducts,snackBook,sideTypes,sidePresets,sideHint}=api;
 const week=[0,1,2,3,4,5,6];
 const extras=sideIds(sides);
+function verifyRicePack(m){
+ if(ricePacks[m.x])assert(ricePacks[m.x].includes(m.g),shortSides[m.x]+' · '+m.g+' g');
+}
 const linked=recipes.filter(r=>r.ingredients.some(([,u,k])=>D.foods.get(pairs[k])?.unit===u));
 const ready=recipes.filter(r=>r.storeReady);
 const frontCount=foods.filter(p=>p.front).length;
@@ -62,6 +65,22 @@ for(const [old,c] of Object.entries(legacyProducts)){
  assert(!foodIndex.has(old)&&foodIndex.has(c),'Migración inválida de '+old);
 }
 for(const c of Object.values(menuFoods))assert(foodIndex.has(c),'Producto obsoleto del menú '+c);
+const milk='8480000103635',yogurt='8402001012051',kebab='8480000137784';
+const retiredSnacks=new Set(['8480000212566','8480000109224','8402001019067']);
+assert.equal(menuFoods.milk,milk);
+assert.equal(menuFoods.yogurt,yogurt);
+assert.deepEqual(foodIndex.get(milk).values,[34,3.1,4.7,0.3]);
+assert.deepEqual(foodIndex.get(yogurt).values,[60,5.8,4.7,2]);
+assert.equal(foodIndex.get(milk).unit,'ml');
+assert.equal(foodIndex.get(yogurt).unit,'g');
+function checkSnackItems(items){
+ for(const [code] of items){
+   assert(!retiredSnacks.has(code)&&code!==kebab,code);
+   const product=foodIndex.get(code);
+   if(/^leche\b/i.test(product.name))assert.equal(code,milk,product.name);
+   if(/^yogur\b/i.test(product.name))assert.equal(code,yogurt,product.name);
+ }
+}
 for(const [code,ref] of Object.entries(ingredientEstimates)){
  assert(!foodIndex.has(code)&&code===ref.code);
  assert(['water','pending'].includes(ref.type)&&storeReady(ref)===(ref.type==='water'),ref.name);
@@ -107,6 +126,7 @@ console.log('Crema de cacahuete 35 g',D.round(portion35),'· formato, foto front
 for(const r of recipes){
  const p=D.plate(r.id);
  assert(!p.x||r.options.includes(p.x));
+ verifyRicePack(p);
  if(r.pie)assert.equal(p.x,0);
  const total=r.ingredients.reduce((v,[q,u,n])=>add(v,proportions(referenceFor(n),q/4)),[0,0,0,0]);
  assertNutrients(D.values({id:r.id}),total,r.name);
@@ -126,6 +146,34 @@ assert.equal(peanutBasket.rows[0].q,510);
 assert.equal(peanutBasket.rows[0].packs,2);
 assert.equal(peanutBasket.price,2*peanut.price);
 const sourceCode=x=>pairs[shortSides[x]];
+const chicken=[
+ [kebab,13778,300,[211,21.2,1,14],true],
+ ['8480000868206',86820,300,[73,8.9,7.3,0.6],true],
+ ['8402001043260',19996,240,[166,22,12,3.6],true],
+ ['8480000566522',56652,140,[107,23.4,0.6,1.2],false],
+ ['8480000566614',56661,140,[107,23.4,0.6,1.2],false]
+];
+for(const [code,id,size,v,frozen] of chicken){
+ const product=foodIndex.get(code);
+ assert(product&&product.link.includes('/product/'+id+'/'),code);
+ assert.equal(product.type,'label',code);
+ assert.equal(product.unit,'g',code);
+ assert.equal(product.size,size,code);
+ assert.equal(!!product.frozen,frozen,code);
+ assert.deepEqual(product.values,v,code);
+ assert(product.front&&product.photo&&product.price>0&&!product.onlyRecipe,code);
+ st.week[0]=[null,{items:[[code,size]]},null,null];
+ const basket=D.shopping([0]);
+ assert.equal(basket.rows.length,1);
+ const row=basket.rows[0];
+ assert.deepEqual([row.code,row.q,row.packs,basket.price],[code,size,1,product.price],code);
+}
+assert(!extras.some(x=>sourceCode(x)===kebab));
+assert(!recipes.some(r=>r.ingredients.some(([,u,key])=>pairs[key]===kebab)));
+assert(!Object.values(menuFoods).includes(kebab));
+assertNutrients(D.values({items:[[kebab,150]]}),[316.5,31.8,1.5,21],'Kebab · media bolsa');
+assert.match(foodIndex.get(kebab).note,/menos de 1 g|<\s?1 g/i);
+console.log('Kebab como producto manual y cuatro alternativas con su etiqueta, foto y envase.');
 for(const side of extras){
  const buy=side===9?8:side,g=side===9?280:125;
  const r=recipes.find(r=>r.options.includes(side)&&!r.ingredients.some(([,u,k])=>pairs[k]===sourceCode(buy)));
@@ -141,15 +189,18 @@ for(const side of extras){
  const goal=db.goal;
  function adjusted(target){
    db.goal=target;
-   const day=[D.breakfast(105),{...m,g:100},D.breakfast(106),D.plate(227)];
+   const day=[D.breakfast(105),{...m,g:ricePacks[side]?235:100},D.breakfast(106),D.plate(227)];
    for(const i of [0,2,3])day[i].lock=true;
    const score=D.adjust(day,false);
    assert(Number.isFinite(score));
+   verifyRicePack(day[1]);
    return day[1].g;
  }
  const low=adjusted([1,1,1,1]),high=adjusted([10000,500,2000,300]);
+ if(ricePacks[side])for(const carbs of [180,230,285,340,380])adjusted([2800,180,carbs,80]);
  db.goal=goal;
- const bounds=side===8?[25,100]:[1,2,9,10].includes(side)?[65,280]:side===4?[100,350]:side===7?[30,100]:[30,110];
+ const bounds=sideTypes[side]==='veg'?[100,300]:sideTypes[side]==='tubers'?[75,250]:
+   side===8?[25,100]:side===9?[65,280]:side===4?[100,350]:side===7?[30,100]:ricePacks[side]??[30,110];
  assert.deepEqual([low,high],bounds,shortSides[side]);
 }
 // El arroz en casa comparte el paquete de arroz largo. No duplica el coste,
@@ -168,16 +219,73 @@ const details=field('pSideDetails');
 const camera=details.querySelector('[data-info]');
 const apply=field('editMeal').querySelector('[data-ui="applyMeal"]');
 assert.equal(+camera.dataset.amount,235);
+// Los estantes ofrecen las mismas guarniciones compatibles que el selector.
+const shelfButtons=field('editMeal').querySelectorAll('[data-shelf]'),grid=field('shelfGrid');
+assert.deepEqual(shelfButtons.map(b=>b.dataset.shelf).sort(),['bakery','frozen']);
+for(const tab of shelfButtons){
+ tab.onclick();
+ const bread=tab.dataset.shelf==='bakery';
+ const expected=recipes[10].options.filter(x=>bread?referenceFor(shortSides[x]).bakery:['veg','tubers'].includes(sideTypes[x]));
+ assert.equal(expected.length,bread?16:17);
+ assert.deepEqual([...grid.innerHTML.matchAll(/data-pick-side="(\d+)"/g)].map(m=>+m[1]),expected);
+ for(const x of expected){
+   const p=referenceFor(shortSides[x]);
+   assert(grid.innerHTML.includes('src="'+escAttr(p.front)+'"'),p.name);
+   const kcal=Math.round(p.values[0]*(bread?p.unitWeight:100)/100).toLocaleString('es-ES',{useGrouping:'always'});
+   assert(grid.innerHTML.includes(kcal+' kcal'),p.name);
+ }
+ const pickSide=String(expected[0]);
+ grid.onclick({target:{closest:()=>({dataset:{pickSide}})}});
+ assert(grid.hidden);
+ assert(details.innerHTML.includes('data-info="'+sourceCode(+pickSide)+'"'));
+}
 change(8);assert.equal(+camera.dataset.amount,85);
 assert(details.innerHTML.includes('data-info="'+dry.code+'"'));
 change(6);assert(details.innerHTML.includes('data-weight="29"'));
 change(2);assert.equal(+camera.dataset.amount,235);
 change(10);assert(details.innerHTML.includes('data-weight="125"'));
+for(const x of extras.filter(x=>recipes[10].options.includes(x))){
+ change(x);
+ const p=referenceFor(shortSides[x]),g=api.servingSide(2,235,x);
+ assert.equal(+camera.dataset.amount,g,p.name);
+ assert(details.innerHTML.includes('data-info="'+p.code+'"'),p.name);
+ assert(details.innerHTML.includes('step="'+(p.bakery?'0.5':'1')+'"'),p.name);
+ assert.equal(field('sideHelp').textContent,sideHint(x,g),p.name);
+ const options=details.querySelectorAll('[data-weight]');
+ assert.deepEqual(options.map(b=>+b.dataset.weight),sidePresets[x].map(([,n])=>n),p.name);
+}
 assert.deepEqual(st.week[0][1],serving(2,235));
 click('cancelEdit');
 assert.deepEqual(st.week[0][1],serving(2,235));
-click('edit','1');change(9);
+// El cambio de arroz no puede alterar las dos tomas fijadas. La única libre
+// debe ajustarse antes de guardar y coincidir con la vista previa.
+st.week[0]=[{...D.breakfast(105),lock:true},serving(2,235),D.breakfast(106),{id:10,x:3,g:67,items:[],lock:true}];
+const beforeRice=structuredClone(st.week[0]);
+click('edit','1');
 const q=field('pSideQ');
+q.validity={valid:true};
+details.querySelectorAll('[data-weight]').find(b=>+b.dataset.weight===334).onclick();
+assert.equal(+camera.dataset.amount,334);
+change(10);assert.equal(+camera.dataset.amount,250);
+assert(details.innerHTML.includes('data-info="'+sourceCode(10)+'"'));
+assert.deepEqual(st.week[0],beforeRice);
+const expectedDay=structuredClone(beforeRice);
+expectedDay[1]={...serving(10,250),lock:true};
+const beforeScore=D.score(D.sum(expectedDay));
+D.adjust(expectedDay);
+assert(D.score(D.sum(expectedDay))<beforeScore);
+assert.notDeepEqual(expectedDay[2],beforeRice[2]);
+const previewKcal=D.round(D.sum(expectedDay))[0].toLocaleString('es-ES',{useGrouping:'always'});
+assert(field('pDayPreview').innerHTML.includes(previewKcal+' kcal'));
+click('applyMeal');
+assert.deepEqual(st.week[0],expectedDay);
+for(const i of [0,3])assert.deepEqual(st.week[0][i],beforeRice[i]);
+assert.deepEqual(st.week[0][1],{...serving(10,250),lock:true});
+const riceBasket=D.shopping([0]).rows;
+assert(!riceBasket.some(r=>r.code===sourceCode(2)));
+assert(riceBasket.some(r=>r.code===sourceCode(10)&&r.q===250&&r.packs===1));
+st.week[0]=[null,serving(10,250),null,null];
+click('edit','1');change(9);
 q.validity={valid:false};q.value='501';q.oninput();
 assert(apply.disabled&&camera.disabled);
 q.validity={valid:true};q.value='280';q.oninput();
@@ -188,8 +296,38 @@ change(8);assert.equal(+camera.dataset.amount,100);
 change(9);assert.equal(+camera.dataset.amount,280);
 click('applyMeal');
 assert.deepEqual(st.week[0][1],{...serving(9,280),lock:true});
+for(const [side,g] of [[26,82.5],[30,62.5]]){
+ st.week[0][1]=serving(0,0);
+ click('edit','1');change(side);
+ const button=details.querySelectorAll('[data-weight]').find(b=>+b.dataset.weight===g);
+ assert(button&&typeof button.onclick==='function',shortSides[side]);
+ q.validity={valid:true};button.onclick();
+ assert.equal(+camera.dataset.amount,g);
+ assert(!apply.disabled);
+ click('applyMeal');
+ assert.deepEqual(st.week[0][1],{...serving(side,g),lock:true});
+ const p=referenceFor(shortSides[side]);
+ const row=D.shopping([0]).rows.find(r=>r.code===p.code);
+ assert(row&&row.q===g&&row.packs===1,p.name);
+ assertNutrients(D.values(st.week[0][1]),add(recipes[10].macro,proportions(p,g)),p.name);
+}
 console.log('Edición de guarnición, cantidades, foto, cancelar y guardar comprobados.');
 st.week=blankWeek();st.frozen=true;db.ice=[{id:11,n:14}];
+// La etiqueta del arroz congelado declara 1 kg y seis bolsitas de unos
+// 167 g. Los dos gramos de redondeo no requieren comprar otro paquete.
+const frozenRice=referenceFor(shortSides[2]);
+assert.equal(frozenRice.size,1000);
+for(let d=0;d<3;d++)st.week[d][1]=serving(2,334);
+for(const [extra,packages] of [[0,1],[167,2]]){
+ if(extra)st.week[3][1]=serving(2,extra);
+ const basket=D.shopping(week);
+ assert.equal(basket.rows.length,1);
+ const row=basket.rows[0];
+ assert.equal(row.code,frozenRice.code);
+ assert.equal(row.packs,packages,'Bolsitas de arroz congelado · '+(6+extra/167));
+ assert.equal(basket.price,packages*frozenRice.price);
+}
+st.week=blankWeek();
 st.week[0]=[null,serving(9,280),null,serving(8,100)];
 st.week[1]=[null,serving(9,235),null,serving(9,45)];
 const snapshotRice=structuredClone(st.week);
@@ -218,10 +356,15 @@ for(let j=0;j<20;j++){
    assert(row.length===4 && row.every(m=>m&&(!m.x||recipes[m.id-1].options.includes(m.x))));
    assert(D.sum(row).every(n=>Number.isFinite(n)&&n>0));
    for(const m of row.filter(m=>m.id)){
+     verifyRicePack(m);
      const r=recipes[m.id-1];
      assert(r.storeReady&&r.fat<=16&&r.protein>=30&&r.lean&&r.mode==='full'&&r.families.includes('Carne o pescado')&&!r.families.includes('Cordero'));
    }
-   for(const m of row.filter(m=>m.template!=null))assert(D.snacks[m.template].storeReady);
+   for(const m of row.filter(m=>m.template!=null)){
+     assert(D.snacks[m.template].storeReady);
+     checkSnackItems(m.items);
+   }
+   assert(!row.some(m=>m.items.some(([code])=>code===kebab)));
    const v=D.round(D.sum(row));stats.push(v.map((x,i)=>Math.abs(x-db.goal[i])));
    if(stats.at(-1).some((n,i)=>n>[100,12,20,7][i]))bad++;
  }
@@ -279,6 +422,8 @@ for(let id=0;id<446;id++){
 }
 for(const {id,prep,kind,image} of D.snacks){
  const m=D.breakfast(id);
+ checkSnackItems(m.items);
+ assert(!/leche en polvo|leche semidesnatada|postre proteico|postre lácteo|kéfir/i.test(m.title+' '+prep),id+' · '+m.title);
  assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
  const imageId=image??313+id;
  assert(Number.isInteger(imageId)&&imageId>=313&&imageId<446);
@@ -294,6 +439,8 @@ for(const {id,prep,kind,image} of D.snacks){
  assert(m.items.every(([c,n])=>D.foods.has(c)&&n>0));
  assert(D.values(m).every(v=>v>=0&&Number.isFinite(v)));
 }
+for(const ref of [milk,yogurt])assert(D.snacks.some(s=>D.breakfast(s.id).items.some(([code])=>code===ref)));
+console.log('117 desayunos y meriendas con la leche y el yogur seleccionados, sin las tres referencias retiradas.');
 assert.equal(new Set(D.snacks.map(s=>s.image??313+s.id)).size,D.snacks.length);
 let swaps=0;
 for(const slot of [0,1,2,3]){

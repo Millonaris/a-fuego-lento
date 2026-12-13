@@ -64,6 +64,7 @@ const ProductCard=(()=>{
    box.scrollTop=0;
  }
  document.addEventListener('error',e=>{
+   if(e.target.matches?.('#shelfGrid img,.pFood img')){e.target.hidden=true;return}
    if(e.target.matches?.('.sideThumb img')){e.target.hidden=true;e.target.parentElement.classList.remove('sideThumb');return}
    const fig=e.target.closest?.('.peekPhoto');
    if(fig){fig.querySelector('.peekZoom').hidden=true;fig.querySelector('p').hidden=false}

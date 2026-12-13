@@ -39,7 +39,7 @@ const Diet = (() => {
    ['Pan con crema de cacahuete y plátano',['bread',100,55,145,5],['peanut',30,15,45,5],['banana',120,70,170,10],['quark',250,150,350,25]],
    ['Bocadillo de pavo y nueces de postre',['bread',110,60,155,5],['turkey',80,40,110,10],['quark',175,100,250,25],['walnuts',30,10,45,5],['apple',130,80,180,10]],
    ['Copos de maíz con leche y plátano',['flakes',70,45,95,5],['milk',250,150,350,25],['yogurt',175,125,275,25],['banana',100,70,160,10],['almonds',30,20,45,5]],
-   ['Muesli con manzana y postre proteico',['muesli',70,40,100,5],['yogurt',250,150,325,25],['apple',125,85,195,10],['walnuts',20,10,40,5]],
+   ['Muesli con manzana y yogur griego ligero',['muesli',70,40,100,5],['yogurt',250,150,325,25],['apple',125,85,195,10],['walnuts',20,10,40,5]],
    ['Crema de cacahuete con manzana y cereales',['apple',150,100,200,10],['peanut',30,15,45,5],['yogurt',225,150,300,25],['flakes',55,25,90,5]]
  ];
  const snacks=snackBook.map((entry,i)=>{
@@ -50,7 +50,7 @@ const Diet = (() => {
        const p=foods.get(code);
        if(entry.basic&&code==='8480000103635')return [code,q,200,350,25];
        if(entry.basic&&code===menuFoods.flakes)return [code,q,50,95,5];
-       if(code==='HSN-EVOWHEY-V'||precise||q<15||p.unit==='ud'||/bagel|panecillo|tortilla de trigo/i.test(p.name))return [code,q,q,q,1];
+       if(code==='HSN-EVOWHEY-V'||precise||q<15||p.unit==='ud'||/bagel|panecillo|tortilla de trigo|arroz precocido/i.test(p.name))return [code,q,q,q,1];
        const step=q>=100?10:5, snack=p.cat==='Frutos secos';
        return [code,q,Math.max(step,Math.ceil(q*(snack ? .5 : .7)/step)*step),Math.floor(q*(snack?1.8:1.4)/step)*step,step];
      })]);
@@ -62,15 +62,19 @@ const Diet = (() => {
    return {title:b[0],items:b.slice(1).map(toItem),template:t};
  }
  function bounds(x){
+   if(ricePack(x))return [ricePack(x),2*ricePack(x)];
    if(x===8)return [25,100];
    if(sideTypes[x]==='rice')return [65,280];
    if(x===4)return [100,350];
+   if(sideTypes[x]==='tubers')return [75,250];
+   if(sideTypes[x]==='veg')return [100,300];
    return [30,x===7?100:110];
  }
  function plate(id,variant=false){
    const r=by(id);
    const x=!r.options.length?0:variant?pick(r.autoSides):preferred[id]||r.autoSides[0];
-   return {id,x,g:x?Math.min(bounds(x)[1],Math.max(x===8?25:40,Math.round((db.goal[2]/4-r.macro[2])*20/sides[x][4])*5)):0,items:[]};
+   const grams=x?Math.min(bounds(x)[1],Math.max(x===8?25:40,Math.round((db.goal[2]/4-r.macro[2])*20/sides[x][4])*5)):0;
+   return {id,x,g:wholeRice(x,grams),items:[]};
  }
  const weight=[38,6,9,4];
  const score=v=>v.reduce((s,n,i)=>s+((n-db.goal[i])/weight[i])**2,0);
@@ -81,7 +85,11 @@ const Diet = (() => {
    const knobs=[],options=[];
    for(const m of row){
      if(m.lock)continue;
-     if(m.x)knobs.push({a:m,k:'g',min:bounds(m.x)[0],max:bounds(m.x)[1],step:5,v:sides[m.x].slice(2,6)});
+     if(m.x){
+       const [min,max]=bounds(m.x);
+       m.g=wholeRice(m.x,m.g);
+       knobs.push({a:m,k:'g',min,max,step:ricePack(m.x)||5,v:sides[m.x].slice(2,6)});
+     }
      if(m.extraStart!=null){m.items=m.items.slice(0,m.extraStart);delete m.extraStart}
      if(m.template==null)continue;
      const b=bases[m.template];
@@ -205,9 +213,9 @@ const Diet = (() => {
      const m=day[i];
      if(!m?.id||!m.x||m.lock)continue;
      for(const x of by(m.id).options){
-       if(x===m.x||x===9)continue; // El arroz de casa y el seco compran el mismo grano.
+       if(x===m.x||x===9||['veg','tubers'].includes(sideTypes[x]))continue; // El arroz de casa y el seco compran el mismo grano.
        const [min,max]=bounds(x);
-       const g=Math.min(max,Math.max(min,5*Math.round(equivalentSide(m.x,m.g,x)/5)));
+       const g=wholeRice(x,Math.min(max,Math.max(min,5*Math.round(equivalentSide(m.x,m.g,x)/5))));
        const next=JSON.parse(JSON.stringify(day));
        Object.assign(next[i],{x,g});
        const value=adjust(next);
@@ -305,8 +313,12 @@ const Diet = (() => {
    for(const row of rows.values()){
      const p=foods.get(row.code);
      if(p?.size>0){
-       // Evita contar un segundo envase por residuos de la conversión a peso seco.
-       row.packs=Math.ceil(row.q/p.size-1e-10);if(p.price>0){row.cost=row.packs*p.price;price+=row.cost;priced++}}
+       // El paquete de 1 kg trae 6 bolsas nominales de 167 g. Contamos
+       // las bolsas completas y el resto pesado a granel por separado.
+       const packs=p.packUnit?Math.floor(row.q/p.packUnit)/p.packCount+(row.q%p.packUnit)/p.size:row.q/p.size;
+       row.packs=Math.ceil(packs-1e-10);
+       if(p.price>0){row.cost=row.packs*p.price;price+=row.cost;priced++}
+     }
    }
    return {rows:[...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),price,priced,batches};
  }

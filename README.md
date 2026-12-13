@@ -21,6 +21,7 @@ El filtro **Con ficha de Mercadona** muestra las recetas con referencias identif
 Abre [Mi dieta](https://millonaris.github.io/a-fuego-lento/#dieta) para organizar una semana tipo. En **Objetivos** puedes cambiar las calorías y los macronutrientes de referencia que comparte con **Mi día**. El planificador intenta acercarse al objetivo diario. Cuantas más tomas fijes, menos margen tendrá para ajustar el resto.
 
 - En **Desayunos y meriendas** puedes consultar cantidades, preparación y conservación. **Mis básicos** reúne opciones sin cocinar. Desmarca **Priorizar mis básicos** si quieres más variedad al generar el menú.
+- En **Productos → Mis lácteos** encontrarás la leche desnatada sin lactosa, el yogur griego ligero y el queso fresco batido 0 %. Las recetas de desayuno y merienda usan estas referencias en lugar del postre +Proteínas, la leche semidesnatada o en polvo. Las comidas y cenas conservan sus propios ingredientes.
 - Usa **Generar semana** para repartir las preparaciones y ajustar las guarniciones compatibles. **Fijar** conserva esa toma al generar otra vez.
 - Pulsa **Sustituir** para ver el efecto de un cambio en toda la jornada. Elige si quieres complementos y pulsa **Usar y ajustar el día**. El ajuste automático espera a que completes el día.
 - Con **Editar** puedes cambiar las cantidades a mano. Al guardar, la toma queda fija y se ajustan las demás que estén libres. Las calorías se leen de cada ficha y pueden diferir de las que calcules a partir de los macronutrientes.
@@ -32,14 +33,16 @@ Abre [Mi dieta](https://millonaris.github.io/a-fuego-lento/#dieta) para organiza
 
 Elige **Más hidratos**, **Menos hidratos** o la opción más cercana a la media por comida de **Mi día**. En **Guarnición** puedes ajustar los gramos de arroz, patata cruda, pasta seca, pan o tortillas. Cada tarjeta indica si cuenta el extra. **Solo compatibles** muestra las recetas que lo admiten. Los pasteles de carne se calculan con su cobertura.
 
-### Cambiar de arroz o pan
+### Cambiar la guarnición
 
-En **Mi dieta**, abre **Editar comida** o **Editar cena** y cambia **Guarnición**. Las opciones dependen del plato. El selector propone una cantidad que aproxima las calorías y los hidratos de la anterior, con un máximo de 500 g. Puedes usar los botones de porción o escribir los gramos. El peso introducido se convierte en la nueva referencia. Los nutrientes se calculan con el producto elegido y, al guardar, se ajustan las demás comidas libres del día si ya está completo.
+En **Mi dieta**, abre **Editar comida** o **Editar cena** y cambia **Guarnición**. Las opciones dependen del plato. Puedes tocar una foto en **Panadería** o **Congelados**, seleccionar una porción o escribir los gramos. El selector intenta aproximar las calorías y los hidratos del acompañamiento anterior respetando las porciones de arroz preparado. Si ya hay cuatro comidas, abre **Ver cambios en otras comidas** para revisar el reparto antes de guardar. La toma editada queda fija y se ajustan las que queden libres.
 
-- Para el arroz largo en seco, pesa el grano antes de cocerlo. Es la opción preferente de arroz blanco en menús nuevos. Los menús anteriores conservan el producto y la cantidad que tenían.
+- Para el arroz largo en seco, pesa el grano antes de cocerlo. Es la opción preferente de arroz blanco en menús nuevos.
 - Para el arroz cocido en casa, pesa la ración ya cocida. La compra estima el grano seco usando un [rendimiento de referencia](https://www.knowyourportion.com/es/crudo-y-cocido/arroz-blanco) de 280 g cocidos por 100 g secos. La absorción de agua varía. Para mayor precisión, pesa en seco.
-- El arroz congelado se pesa antes de calentarlo. Los vasitos de arroz blanco e integral se cuentan ya cocidos. Consulta las cantidades y la variedad en la foto de cada producto.
-- En **Panes de Mercadona** puedes elegir entre doce variedades. Las raciones en rebanadas son aproximadas. El peso de la porción siempre se puede corregir.
+- El arroz blanco e integral de vasito se propone en 125 o 250 g. Las bolsas congeladas se cuentan en 167 o 334 g antes de calentar. Al pasar de dos bolsas a dos vasitos, se conservan los 250 g de los vasitos y se compensa la diferencia en las tomas libres. Seis bolsitas cuentan como un paquete de 1 kg en la compra.
+- **Panadería** incluye 16 referencias de cristal, panecillos y barras. Los botones de cuarto de barra, media barra o piezas usan el peso indicado en la ficha. Puedes corregir los gramos según lo que marque la báscula.
+- **Congelados** reúne 6 guarniciones de patata y boniato y 11 de verdura. Pesa la ración congelada. El selector ofrece 200 g al pasar de arroz o pan a verdura y muestra cómo cambian los macros. Las patatas prefritas y el boniato en tiras ya contienen aceite.
+- Usa **Añadir congelado** para combinar varios productos en una comida. Por ejemplo, puedes añadir el relleno de kebab de pollo y elegir media bolsa. La lista de la compra incluye esos productos aunque uses un táper de tu congelador.
 
 ## Instalación y uso sin conexión
 
