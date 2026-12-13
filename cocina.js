@@ -571,8 +571,9 @@ function route(){
  if(/^receta-\d+$/.test(path)&&by(+path.slice(7))){recipe(by(+path.slice(7)));return}
  const closed=dialog.open;if(closed)dialog.close();
  if((path===page||page==='inicio'&&['recientes','mundo','pasteles','guisos','invierno','nuevos','completas','por-partes','nevera'].includes(path.split('/')[0]))&&closed&&hero.innerHTML){if(page==='inicio'||page==='favoritas')render();else dashboard();return}
- page=['tandas','plan-invierno','dia','favoritas','compra','congelador','guia'].includes(path)?path:'inicio';
- $$('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page));
+ if(typeof Planner!=='undefined')Planner.dismiss();
+ page=['dieta','productos','cesta','tandas','plan-invierno','dia','favoritas','compra','congelador','guia'].includes(path)?path:'inicio';
+ $$('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+(['dia','productos','cesta'].includes(page)?'dieta':page)));
  hero.hidden=page!=='inicio';$('#library').hidden=!['inicio','favoritas'].includes(page);personal.hidden=!$('#library').hidden;
  $('#heading').textContent=page==='favoritas'?'Mis favoritas':'Explora las recetas';
  if(!personal.hidden)dashboard();else{featured();reset(path)}
@@ -608,10 +609,13 @@ function ing(){
 function recipe(r){
  cur=r;count=['tandas','plan-invierno'].includes(page)?2:(db.cart[r.id]||(r.cold?2:4));
  const edit=history.state?.mealIndex;
+ const menuPlate=page==='dieta'?Planner.current()[history.state?.dietSlot]:null;
+ if(page==='cesta'&&history.state?.batch)count=+history.state.batch;
+ if(menuPlate)count=1;
  const old=edit!=null&&page==='dia'&&db.plan[edit]?.id===r.id?db.plan[edit]:null;
  const saved=page==='compra'?db.sides[r.id]:null;
  const fromLibrary=page==='inicio'||page==='favoritas';
- const selected=old||saved||pairing(r,fromLibrary?criteria:{});
+ const selected=old||saved||menuPlate||pairing(r,fromLibrary?criteria:{});
  garnish=sides[selected.x]?+selected.x:0;
  grams=garnish?(selected.g||selected.grams||sides[garnish][1]):0;
  const legacy=garnish&&!r.options.includes(garnish);
@@ -626,6 +630,7 @@ function recipe(r){
 
  <div class="build"><div class="line"><h3>Tu plato</h3><span class="tiny">Por ración</span></div>
  <p>${plateIntro(r)}</p>
+ ${menuPlate?.items?.length||Object.keys(menuPlate?.changes||{}).length||page==='cesta'?'<p class="tiny">Ficha de la receta base. Consulta los cambios de productos y extras en Mi dieta.</p>':''}
  ${legacy?'<p class="legacySide">Conservamos la guarnición que guardaste antes. Elige «Sin guarnición extra» para retirarla de esta ración.</p>':''}
  <div class="line gauge" ${flexible?'':'hidden'}><label>Guarnición opcional<select id="selection">${available.map(x=>'<option value="'+x+'" '+(x===garnish?'selected':'')+'>'+sides[x][0]+'</option>').join('')}</select></label>
  <div id="portion-extra" ${garnish?'':'hidden'}><label for="grams">Gramos por persona</label><div class="stepper"><button data-grams="-5" aria-label="Restar cinco gramos">${ico('minus')}</button><input id="grams" type="number" step="1" min="1" max="500" inputmode="numeric" value="${grams||50}"><button data-grams="5" aria-label="Sumar cinco gramos">${ico('plus')}</button></div></div></div>
@@ -652,7 +657,7 @@ function closeR(){if(history.state?.viaRecipe){history.back()}else{location.repl
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#receta-"]');
  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
- e.preventDefault();history.pushState({viaRecipe:true,mealIndex:a.dataset.index},'',a.hash);route();
+ e.preventDefault();history.pushState({viaRecipe:true,mealIndex:a.dataset.index,dietSlot:a.dataset.dietSlot,batch:a.dataset.batch},'',a.hash);route();
 });
 dialog.oncancel=e=>{e.preventDefault();closeR()};dialog.onclick=e=>{if(e.target===dialog)closeR()};
 // Nombre, gramos de ejemplo, kcal, proteínas, hidratos disponibles, grasa y forma de servir.
@@ -742,6 +747,8 @@ function guide(){
 }
 const guideBox=()=>`<div class="guide"><img src="img/0.webp" alt="Tres guisos en táperes"><div><h3>Congela con la salsa</h3><p>Guarda la carne cubierta de jugo y prepara la pasta o la patata en trozos el día que te la comas.</p><a href="#guia" class="btn">${ico('ice')} Guía de congelación</a></div></div>`;
 function dashboard(){
+ personal.classList.toggle('dietWide',['dieta','productos','cesta'].includes(page));
+ if(['dieta','productos','cesta'].includes(page)){Planner.view();return}
  if(page==='plan-invierno'){winterPrep();return}
  if(page==='tandas'){prepView();return}
  if(page==='dia'){dayView();return}
@@ -749,6 +756,7 @@ function dashboard(){
  const frozen=page==='congelador',items=frozen?db.ice:Object.entries(db.cart).map(([id,n])=>({id:+id,n}));
  const n=items.reduce((s,a)=>s+a.n,0);
  personal.innerHTML=`<div class="line"><h2>${frozen?'Mi congelador':'Lista de la compra'}</h2>${n?'<span class="batch">'+n+(n===1?' ración':' raciones')+'</span>':''}</div>`;
+ if(!frozen)personal.innerHTML+='<div class="pCross"><span>¿Vas a cocinar el menú de Mi dieta?</span><a class="btn" href="#cesta">'+ico('basket')+'Compra del menú</a></div>';
  if(items.length){
  personal.innerHTML+='<p class="intro">'+(frozen?'Las tandas más antiguas aparecen primero. Resta una ración cuando saques un táper.':'Ajusta las raciones de cada receta. Los ingredientes comunes se suman automáticamente.')+'</p>';
  personal.innerHTML+=items.map(({id,n,date,previous},i)=>`<div class="row"><a href="#receta-${id}"><img src="img/${id}.webp" alt=""><div>${by(id).name}${previous?'<small class="part-tag">Tanda anterior · La receta ha cambiado. Revisa la etiqueta del táper.</small>':by(id).parts?'<small class="part-tag">'+(frozen?'Congelado · '+porPartes[id][0]+'<br>':'')+'Al servir, '+whenServing(id)+'</small>':''}${!date&&db.sides[id]?.x?'<small>'+sides[db.sides[id].x][0]+' · '+db.sides[id].grams+' g por ración</small>':''}</div></a>${date?'<span>'+new Date(date).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})+'</span>':''}${frozen?stepper(n,'change',99,0).replaceAll('data-change','data-i="'+i+'" data-change'):stepper(n,'cartchange').replaceAll('data-cartchange','data-id="'+id+'" data-cartchange')+'<button class="round" data-remove="'+id+'" aria-label="Quitar de la compra">'+ico('close')+'</button>'}</div>`).join('');
@@ -804,7 +812,7 @@ function dayView(){
  const fmt=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
  const fields=(v,slug)=>names.map((n,i)=>'<label>'+n+(i?' (g)':' (kcal)')+'<input autocomplete="off" type="number" step="1" min="'+(slug==='goal'?1:0)+'" max="20000" required name="v'+i+'" value="'+(v[i]??'')+'" inputmode="numeric"></label>').join('');
  personal.innerHTML=`
- <div class="line"><h2>Mi día</h2><button class="btn" data-settings>${ico('sort')} Objetivos</button></div>
+ ${Planner.tabs()}<div class="line"><h2>Mi día</h2><button class="btn" data-settings>${ico('sort')} Objetivos</button></div>
  <p class="intro">Combina una ración de cada receta que elijas con el resto de tus comidas. Este menú se guarda hasta que lo cambies.</p>
  <form hidden class="edit" id="goals"><h3>Objetivos diarios</h3><div class="fields">${fields(db.goal,'goal')}</div><div class="line"><label>Comidas al día <select name="meals">${[2,3,4,5,6].map(n=>'<option '+(db.meals===n?'selected':'')+'>'+n+'</option>').join('')}</select></label><button class="btn dark" type="submit">Guardar objetivos</button></div></form>
  <div class="balance"><h3>Tu menú y tu objetivo</h3><div class="meters">${sums.map((n,i)=>{
@@ -812,8 +820,8 @@ function dayView(){
  return '<div><span>'+names[i]+'</span><div><b>'+fmt(n)+'</b> / '+fmt(db.goal[i])+unit+'</div><progress aria-label="'+names[i]+'" max="'+db.goal[i]+'" value="'+Math.min(db.goal[i],n)+'"></progress><small>'+(delta===0?'Objetivo alcanzado':fmt(Math.abs(delta))+unit+(delta<0?' por encima':' por cubrir'))+'</small></div>';
  }).join('')}</div>
  <div class="ref"><b>Media si repartes el día en ${db.meals} comidas</b><p>${brief(average())}</p><small>Es una referencia flexible. Puedes repartirlo de otra manera.</small></div></div>
- <div class="line subhead"><h3>Comidas previstas</h3><a class="btn" href="#inicio">${ico('plus')} Elegir receta</a></div>
- ${db.plan.map(({id,x,g,values,title},i)=>`<div class="row planrow">${id?`<a href="#receta-${id}" data-index="${i}"><img src="img/${id}.webp" alt=""><div>${by(id).name}<small>${x?'Con '+g+' g de '+shortSides[x]:'Sin guarnición extra'}</small><small>${brief(values)}</small></div></a>`:`<div class="manual"><b>${title}</b><small>${brief(values)}</small></div>`}<button class="round" data-drop="${i}" aria-label="Quitar comida ${i+1}">${ico('close')}</button></div>`).join('')||
+ <div class="line subhead pManual"><h3>Comidas previstas</h3><a class="btn" href="#productos">${ico('plus')} Producto</a><a class="btn" href="#inicio">Receta</a></div>
+ ${db.plan.map(({id,x,g,values,title},i)=>`<div class="row planrow">${id?`<a href="#receta-${id}" data-index="${i}"><img src="img/${id}.webp" alt=""><div>${by(id).name}<small>${x?'Con '+g+' g de '+shortSides[x]:'Sin guarnición extra'}</small><small>${brief(values)}</small></div></a>`:`<div class="manual"><b>${Planner.escape(title)}</b><small>${brief(values)}</small></div>`}<button class="round" data-drop="${i}" aria-label="Quitar comida ${i+1}">${ico('close')}</button></div>`).join('')||
  '<div class="demo"><div><b>¿Por dónde empezar?</b><p>Prueba un día con boloñesa de pollo y pasta, y estofado de pavo con arroz. Puedes ajustar la guarnición al abrir cada plato.</p></div><button class="btn" data-demo>Probar ejemplo</button></div>'}
  <details class="edit manualadd"><summary>Añadir otra comida a mano</summary>
  <form id="other"><label>Comida<select name="title"><option>Desayuno</option><option>Media mañana</option><option>Comida</option><option>Merienda</option><option>Cena</option><option>Otro alimento</option></select></label><div class="fields">${fields([],'manual')}</div><button class="btn dark">Añadir al día</button></form></details>

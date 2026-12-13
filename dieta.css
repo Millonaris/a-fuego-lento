@@ -1,0 +1,126 @@
+/* Menú y productos */
+#personal.dietWide{max-width:1050px}
+.pTabs,.pTop,.pTitle,.pWeekLabel,.pCross,.pCost,.pControls,.pIng,.pInline,.pRefs{display:flex;align-items:center;gap:12px}
+.pTop,.pWeekLabel,.pTitle,.pCross,.pCost,.pIng{justify-content:space-between}
+.pTabs{width:fit-content;padding:4px;border-radius:28px;background:#ecefe7;gap:3px;margin:0 0 26px}
+.pTabs a{border-radius:24px;padding:8px 19px;font-weight:650;font-size:.95rem;min-height:42px}
+.pTabs a[aria-current]{background:white;box-shadow:0 1px 5px #1d382d1a}
+#personal .pTitle h2,.dietDialog h2,#personal .pTop h3,#personal .pWeekLabel h3{margin:0}
+.pLead,.pNote,.pHits{color:var(--muted);margin:10px 0 18px}
+.pNote,.pHits{font-size:.92rem;line-height:1.55}
+.pNote a,.pText{font-weight:680;display:inline;color:#225839;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9aae99;text-align:left}
+.pText{min-height:40px;font-size:.91rem}
+.pText:hover{color:var(--red)}
+.pControls,.pInline,.pRefs,.pManual,.pCross{flex-wrap:wrap}
+.pControls{margin:18px 0}
+.pControls .pCheck{margin-left:auto}
+.pCheck,.pBuy label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.pCheck{font-weight:600;min-height:42px}
+.pBuy input,.pCheck input{accent-color:var(--green);width:21px;height:21px;flex-shrink:0;margin:0}
+.pWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:22px 0}
+.pWeek button{display:flex;flex-direction:column;gap:3px;border-radius:15px;border:1px solid var(--line);background:#fff;min-height:73px;padding:7px 1px;font-weight:650}
+.pWeek button:hover{border-color:var(--green)}
+.pWeek small{font-weight:500;font-size:.83rem;color:var(--muted)}
+.pWeek b{display:none}
+.pWeek button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.pWeek button[aria-pressed=true] small{color:var(--butter)}
+.pWeekLabel{margin:20px 0 12px;min-height:40px}
+.pSummary{margin-bottom:20px}
+.pSummary .meters{gap:20px}
+.pCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pMeal,.pFood,.pBase,.pCross{border-radius:22px;border:1px solid var(--line);background:white;min-width:0}
+.pMeal,.pBase,.pCross{padding:20px 24px}
+.pMeal{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.pMeal .label{font-size:.83rem;letter-spacing:.085em}
+.pMeal .pTop{margin-bottom:13px}
+.pMeal>div:last-child{margin-top:auto}
+.pMeal .btn,.dietDialog .pIng+.btn{width:100%}
+.pEmpty{align-items:center;justify-content:center;min-height:175px;background:none;border-style:dashed}
+.pLock{font-weight:640;font-size:.9rem;gap:5px;border-radius:24px;padding:7px 13px;min-height:40px;border:1px solid var(--line)}
+.pLock[aria-pressed=true]{background:#ffedc4;border-color:#efcf8b;color:#684510}
+.pLock svg,.pLink svg{width:17px}
+#personal .pMeal h3{font-size:clamp(1.38rem,2.4vw,1.66rem);margin:0;line-height:1.14;text-wrap:pretty}
+.pLink{display:flex;align-items:center;gap:16px;justify-content:flex-start}
+.pLink img{width:32%;aspect-ratio:1.28;object-fit:cover;border-radius:13px}
+.pLink span{color:#2d5a58;font-size:.86rem;display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:620}
+.pMeal ul{list-style:none;padding:0;margin:16px 0}
+.pMeal li{display:flex;justify-content:space-between;align-items:baseline;color:#40584b;gap:10px;padding-block:4px}
+.pMeal li b{font-weight:650;color:var(--ink);white-space:nowrap}
+.pMacros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;text-align:center;padding:13px 0;background:#f3f5ef;border-radius:14px;margin:0 0 16px}
+.pMacros span{font-size:.82rem;font-weight:500;color:#536559}
+.pMacros span+span{border-left:1px solid #d5dccf}
+.pMacros b{font-size:1.01rem;display:block;font-weight:740;color:var(--green)}
+.pBottom,.pCross{margin:24px 0}
+.pCross{background:var(--pale)}
+.pFilters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:22px 0 12px}
+.pFind,.pSelect{display:flex;align-items:center;padding:0 14px;gap:7px;min-height:48px;background:white;border-radius:14px;border:1px solid #ced4ca;position:relative;min-width:0}
+.pFind input,.pSelect select{width:100%;height:46px;border:0;background:none;min-width:0;outline:none}
+.pSelect select{appearance:none;padding:0 26px 0 0;text-overflow:ellipsis;font-weight:600}
+.pSelect svg{position:absolute;right:10px;pointer-events:none}
+.pFind:focus-within,.pSelect:focus-within{outline:2px solid #42785c}
+.pResults,.pBuy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pFood{padding:18px 20px;align-items:stretch;position:relative;text-align:left;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.pFood:hover{border-color:var(--green);color:var(--green)}
+.pFood>div:first-child{padding-right:33px;overflow-wrap:anywhere}
+.pFood strong{display:block;font-size:1.08rem;line-height:1.3;margin:4px 0}
+.pMeta,.pFood small,.pMatches small,.pIng small,.pBuy small{font-size:.87rem;color:var(--muted);display:block}
+.pMeta{font-weight:620;color:#47644e}
+.pOpen{position:absolute;background:var(--pale);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;right:15px;top:15px}
+.pFood .pMacros{margin:0}
+.pResults [data-more]{grid-column:1/-1;justify-self:center}
+.dietDialog{padding:26px;width:min(94%,610px);overscroll-behavior:contain}
+.dietDialog h2{font-size:clamp(1.55rem,4vw,2rem);line-height:1.14}
+.dietDialog .pTop{margin-bottom:16px}
+.dietDialog .pResults{grid-template-columns:minmax(0,1fr)}
+.dietDialog .pFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dietDialog .pFind{grid-column:1/-1}
+.dietDialog .pBase{margin:15px 0;padding:16px}
+.dietDialog .pControls:last-child{margin:15px 0 0}
+.dietDialog .round{flex:none}
+.pField{display:grid;gap:6px;font-weight:650;margin:16px 0}
+.pField input,.pField select,#pCopy{width:100%;min-width:0;max-width:100%;padding:11px 14px;border:1px solid #c8d2c8;border-radius:12px;background:white;font-size:1rem}
+.pField select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23193f31' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:38px;text-overflow:ellipsis}
+.pBase summary{font-weight:670;cursor:pointer;padding:7px 0}
+.pBase,.pCost,.pBuy{margin:18px 0}
+.pIng,.pMatches button{padding:13px 0;border-top:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.pIng>.pText,.pIng>b{flex:none}
+.pIng .pText{font-size:.88rem}
+.pIng a{justify-content:flex-start}
+.pIng .pInline{gap:14px}
+.pMatches button{display:flex;justify-content:flex-start;font-weight:650;width:100%;gap:16px}
+.pMatches img{width:78px;border-radius:12px;aspect-ratio:1.25;object-fit:cover}
+.pMatches small,.pIng small,.pBuy small{font-weight:450;margin-top:4px}
+.pCost{background:var(--green);color:white;padding:22px 26px;border-radius:18px;flex-wrap:wrap}
+.pCost strong{display:block;font:540 2rem Fra,serif;color:var(--butter)}
+.pBuy label{padding:14px 0;border-bottom:1px solid var(--line);font-weight:630;overflow-wrap:anywhere}
+.pBuy input:checked+span{text-decoration:line-through;color:var(--muted)}
+.pBuy input{margin-right:5px}
+#pCopy{height:150px}
+#toast{min-width:0;width:max-content;max-width:92%}
+@media(max-width:850px){
+ .pCards,.pResults,.pBuy{grid-template-columns:minmax(0,1fr)}
+ .pWeek button span{display:none}.pWeek button b{display:block}
+ .pFilters{grid-template-columns:1fr 1fr}.pFilters .pFind{grid-column:1/-1}
+ .pControls .pCheck{margin-left:0}
+}
+@media(max-width:650px){
+ .pTabs{width:100%;gap:0;margin-bottom:21px}.pTabs a{padding:7px 0;flex:auto;font-size:.87rem}
+ .pWeek{gap:4px;margin:14px 0}.pWeek button{border-radius:12px;min-height:49px}.pWeek small{font-size:0}.pWeek small:before{content:'';display:block;height:4px;width:8px;border-radius:6px;background:#c4cbbd}.pWeek [data-filled="true"] small:before{background:#437556}.pWeek button[aria-pressed=true] small:before{background:var(--butter)}
+ .pWeekLabel{margin:6px 0}.pTitle .btn,.pControls .btn,.pTop .btn,.pManual .btn{font-size:.89rem;gap:6px;padding:0 12px}
+ .pMeal,.pBase,.pFood,.pCost{padding:16px}.pControls{gap:8px}.pControls .pCheck{width:100%}
+ .pSummary{padding:18px}.pSummary .meters{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.pSummary .meters b{font-size:1.42rem}
+ .pSummary progress{margin:8px 0 4px}.pSummary .meters div{font-size:.83rem}.pSummary .meters small{font-size:.81rem}
+ .pMacros b{font-size:.94rem}.pMacros span{font-size:.78rem}.pFilters{gap:7px}.pSelect{padding:0 10px}.pSelect svg{right:6px}
+ .pTop,.pCross{gap:8px}.pInline,.pRefs{gap:10px}.pManual h3{width:100%}.pManual{justify-content:flex-start}
+ .dietDialog{padding:18px;max-height:92dvh;border-radius:20px}
+ .dietDialog .pSelect{grid-column:1/-1}.pMeal .pTop{margin-bottom:10px}
+ .pMeal .label{font-size:.8rem}
+ .pTitle h2{font-size:1.86rem}
+ .pBuy{gap:0}
+}
+@media(max-width:380px){
+ .pControls>.btn{flex-grow:1}.pTitle .btn{padding:0 10px}.pTitle .btn svg,.pTop .btn svg{display:none}
+ .pFood,.pMeal,.pSummary,.dietDialog{padding:13px}.pMacros b{font-size:.86rem}
+ .pFilters .pSelect{grid-column:1/-1}
+ .pSummary .meters{gap:10px}.pSummary .meters b{font-size:1.23rem}
+}

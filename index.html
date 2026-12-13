@@ -13,6 +13,10 @@
 <link rel="stylesheet" href="estilo.css">
 <script defer src="actualizar.js"></script>
 <script defer src="recetas.js"></script>
+<link rel="stylesheet" href="dieta.css">
+<script defer src="productos.js"></script>
+<script defer src="motor.js"></script>
+<script defer src="dieta.js"></script>
 <script defer src="cocina.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -21,7 +25,7 @@
 <a class="brand" href="#inicio"><img src="olla.svg" alt="" width="45" height="45">A fuego <em>lento</em></a>
 <nav aria-label="Principal">
 <a href="#inicio" class="selected" data-ico="book">Recetario</a>
-<a href="#dia" data-ico="day">Mi día</a>
+<a href="#dieta" data-ico="day">Mi dieta</a>
 <a href="#favoritas" data-ico="heart">Favoritas</a>
 <a href="#congelador" data-ico="ice">Mi congelador</a>
 <a href="#compra" data-ico="basket" class="navcart">Compra</a>
@@ -90,7 +94,7 @@
  <progress id="photoProgress" max="265" value="0" aria-label="Fotos guardadas" hidden></progress>
  <p id="photoStatus" role="status"></p>
  </div>
- <p class="tiny">Favoritas, filtros guardados, compra, congelador y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>
+ <p class="tiny">Favoritas, filtros guardados, compra, congelador, Mi dieta y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>
 </dialog>
 <dialog id="refine" aria-labelledby="refineTitle">
  <div class="filterInner">
@@ -138,5 +142,7 @@
  </div>
 </dialog>
 <dialog id="detail" aria-labelledby="rtitle"><div id="sheet"></div></dialog>
+<dialog id="editMeal" class="dietDialog" aria-labelledby="editTitle"></dialog>
+<dialog id="foodBox" class="dietDialog" aria-labelledby="foodTitle"></dialog>
 <div id="toast" role="status"></div>
 </body></html>

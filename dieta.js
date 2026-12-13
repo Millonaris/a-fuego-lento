@@ -1,0 +1,285 @@
+'use strict';
+const Planner=(()=>{
+ const {state,foods,slots,dayNames,sum,values,round,stock,plate,generate,reserved,shopping}=Diet;
+ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:'always'});
+ const euro=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+ const qtyText=(n,p)=>n.toLocaleString('es-ES',{maximumFractionDigits:2})+' '+p.unit;
+ const mrk=p=>p.type==='base'?'Estimación':p.type==='label'?'Etiqueta transcrita':'Open Food Facts';
+ const products=foodsMarket;
+ const today=(new Date().getDay()+6)%7,weekDays=dayNames.map((_,i)=>i);
+ let active=today,which=1,draft=null,undo=null,range='week',mode=null,filterCat='',phrase='',orderBy='',limit=36;
+ const current=()=>state().week[active];
+ const allDays=()=>state().week.flat().filter(Boolean);
+ const tabList={dieta:'Menú',productos:'Productos',cesta:'Compra',dia:'Mi día'};
+ const tabs=()=>'<div class="pTabs" role="navigation" aria-label="Mi dieta">'+Object.entries(tabList).map(([k,t])=>`<a href="#${k}" ${page===k?'aria-current="page"':''}>${t}</a>`).join('')+'</div>';
+ const heading=(t,a='')=>tabs()+`<div class="pTitle"><h2>${t}</h2>${a}</div>`;
+ const btn=(action,text,icon='',v='',cls='btn')=>`<button type="button" class="${cls}" data-ui="${action}" data-v="${escape(v)}">${icon?ico(icon):''}${text}</button>`;
+ const xBtn=(a,n,v='')=>`<button type="button" class="round" data-ui="${a}" data-v="${v}" aria-label="${escape(n)}">${ico('close')}</button>`;
+ const macros=v=>`<div class="pMacros">${round(v).map((n,i)=>`<span><b>${fmt(n)}${i?' g':''}</b>${i?names[i]:'kcal'}</span>`).join('')}</div>`;
+ const title=m=>m.id?by(m.id).name:m.title||'Comida personalizada';
+ function weekNav(){
+   return '<div class="pWeek" aria-label="Selecciona un día">'+dayNames.map((n,i)=>`<button type="button" data-ui="day" data-filled="${state().week[i].some(Boolean)}" data-v="${i}" aria-pressed="${active===i}" aria-label="${n}"><span>${n}</span><b>${['L','M','X','J','V','S','D'][i]}</b><small>${state().week[i].some(Boolean)?fmt(Math.round(sum(state().week[i])[0]))+' kcal':'Sin menú'}</small></button>`).join('')+'</div>';
+ }
+ function balance(){
+   const totals=round(sum(current()));
+   return `<div class="balance pSummary"><div class="meters">${totals.map((q,i)=>{
+     const diff=dec(db.goal[i]-q),u=i?' g':' kcal';
+     return `<div><span>${names[i]}</span><div><b>${fmt(q)}</b> / ${fmt(db.goal[i])}${u}</div><progress aria-label="${names[i]}" value="${Math.min(q,db.goal[i])}" max="${db.goal[i]}"></progress><small>${diff===0?'En el objetivo':fmt(Math.abs(diff))+u+(diff>0?' por cubrir':' por encima')}</small></div>`;
+   }).join('')}</div></div>`;
+ }
+ function mealCard(m,s,used){
+   const label=slots[s],r=m?.id&&by(m.id);
+   if(!m)return `<article class="pMeal pEmpty"><h3>${label}</h3>${btn('edit','Elegir '+label.toLowerCase(),'plus',s)}</article>`;
+   const locked=m.lock;
+   const tags=used.has(active+'-'+s)?(r.parts?'Base congelada':'De tu congelador'):r?storageName[r.mode]:'';
+   return `<article class="pMeal"><div class="pTop"><span class="label">${ico(['grain','pot','grain','bake'][s])}${label}</span>
+    <button class="pLock" data-ui="lock" data-v="${s}" aria-pressed="${!!locked}" aria-label="${locked?'Desfijar':'Fijar'} ${label.toLowerCase()}">${ico('pin')}${locked?'Fijada':'Fijar'}</button></div>
+    ${r?`<a href="#receta-${r.id}" data-diet-slot="${s}" class="pLink"><img src="img/${r.id}.webp" alt=""><div><h3>${escape(r.name)}</h3><span>${ico(used.has(active+'-'+s)?'ice':'book')}${tags}</span></div></a>`:`<h3>${escape(title(m))}</h3>`}
+    <ul>${r?`<li>${Object.keys(m.changes||{}).length?'Receta adaptada':'Receta base'}<b>1 ración</b></li>`:''}${m.x?`<li>${sides[m.x][0]}<b>${m.g} g</b></li>`:''}${m.items.map(([code,q])=>`<li>${escape(foods.get(code).name)}<b>${qtyText(q,foods.get(code))}</b></li>`).join('')}</ul>
+    <div>${macros(values(m))}${btn('edit','Editar '+label.toLowerCase(),'sort',s)}</div></article>`;
+ }
+ function menu(){
+   const st=state(),filled=allDays().length,used=reserved().used;
+   const frozen=Object.values(stock()).reduce((a,b)=>a+b,0);
+   personal.innerHTML=heading('Mi dieta',btn('goals','Objetivos','sort'))+`
+    <p class="pLead">Organiza una semana de cuatro comidas al día. Fija las que quieras repetir antes de generar otro menú.</p>
+    <div class="pControls">${btn('new','Generar día','dice','','btn dark')}${btn('week','Generar semana','day')}
+    <label class="pCheck"><input id="pIce" type="checkbox" ${st.frozen?'checked':''}>Usar mi congelador · ${frozen}</label></div>
+    ${st.frozen?`<p class="pNote">${frozen?'Se priorizan los táperes al generar. La compra incluye la parte que falta por preparar. Al usar un táper, descuéntalo en Mi congelador.':'Anota tus raciones congeladas en Mi congelador. Mientras tanto se usarán las del recetario.'}</p>`:''}
+    ${weekNav()}<div class="pWeekLabel"><h3>${dayNames[active]}</h3>${undo?btn('undo','Deshacer último cambio','','','pText'):''}</div>
+    ${balance()}
+    <div class="pCards">${current().map((m,s)=>mealCard(m,s,used)).join('')}</div>
+    <div class="pControls pBottom">${btn('use','Pasar a Mi día','check','','btn dark')}<a class="btn" href="#cesta">${ico('basket')} Compra del menú</a>${filled?btn('clear','Vaciar día','','','pText'):''}</div>
+    <p class="pNote">Es una semana tipo. Los objetivos son editables y las cantidades orientativas. Los totales se redondean después de sumar. Las recetas usan los valores del recetario salvo que cambies un ingrediente. El menú y el registro de Mi día se guardan por separado en este navegador.</p>`;
+   $('#pIce').onchange=e=>{st.frozen=e.target.checked;save();menu()};
+ }
+ const credits=()=>`<p class="pNote">Datos de <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts y sus colaboradores</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. Las fichas incluyen la fuente disponible. El surtido y la composición pueden cambiar. Comprueba el envase. Precios orientativos de Mercadona del 13/12/2026, sin código postal.</p>`;
+ const cats=[...new Set(products.map(p=>p.cat))].sort((a,b)=>a.localeCompare(b,'es'));
+ const catalogControls=()=>`<div class="pFilters"><label class="pFind">${ico('search')}<input type="search" aria-label="Buscar producto o código de barras" placeholder="Producto o código de barras" value="${escape(phrase)}"></label><label class="pSelect"><select aria-label="Categoría de producto"><option value="">Todas las categorías</option>${cats.map(c=>`<option ${filterCat===c?'selected':''}>${escape(c)}</option>`).join('')}</select>${ico('down')}</label>
+ <label class="pSelect"><select aria-label="Ordenar productos">${['Recomendados','Más proteína','Más hidratos','Menos hidratos','Menos grasa','Menos calorías','Nombre A-Z'].map((t,i)=>`<option value="${i}" ${+orderBy===i?'selected':''}>${t}</option>`).join('')}</select>${ico('down')}</label></div><div class="pHits" aria-live="polite"></div><div class="pResults"></div>`;
+ function catalog(root,onChoose){
+   const [q,c,o]=root.querySelectorAll('.pFilters input,.pFilters select');
+   function redraw(){
+     const parts=word(phrase).split(' ').map(t=>t.length>4?t.replace(/s$/,''):t);
+     const list=products.filter(p=>(!filterCat||p.cat===filterCat)&&parts.every(v=>norm(p.name+' '+p.cat+' '+p.code+' '+(p.type==='base'?'':'Hacendado')+' '+(p.name.includes('Nuez')?'nueces':'')).includes(v))&&(!onChoose.unit||p.unit===onChoose.unit));
+     const sort=[null,[1,-1],[2,-1],[2,1],[3,1],[0,1]][+orderBy];
+     if(sort)list.sort((a,b)=>sort[1]*(a.values[sort[0]]-b.values[sort[0]]));
+     if(+orderBy===6)list.sort((a,b)=>a.name.localeCompare(b.name,'es'));
+     root.querySelector('.pHits').textContent=list.length?(list.length===1?'1 producto':list.length+' productos')+' · por 100 g, 100 ml o unidad':'Sin coincidencias. Prueba otro término o categoría.';
+     const res=root.querySelector('.pResults');
+     res.innerHTML=list.slice(0,limit).map(p=>`<button class="pFood" data-code="${p.code}"><div><span class="pMeta">${escape(p.cat)} · ${mrk(p)}</span><strong>${escape(p.name)}</strong><small>${p.size?fmt(p.size)+' '+p.unit:'Formato sin confirmar'}${p.price?' · '+euro(p.price):''}</small></div>${macros(p.values)}<span class="pOpen">${ico('plus')}</span></button>`).join('')+(limit<list.length?'<button class="btn" data-more>Mostrar más</button>':'');
+     res.onclick=e=>{
+       const b=e.target.closest('button');
+       if(b?.dataset.code)onChoose(foods.get(b.dataset.code));
+       if(b?.hasAttribute('data-more')){limit+=36;redraw()}
+     };
+   }
+   q.oninput=()=>{phrase=q.value;limit=36;redraw()};
+   c.onchange=()=>{filterCat=c.value;limit=36;redraw()};
+   o.onchange=()=>{orderBy=o.value;limit=36;redraw()};
+   redraw();
+ }
+ function shop(){
+   personal.innerHTML=heading('Productos de Mercadona')+`<p class="pLead">Consulta los macros por cantidad y añade un alimento a tu menú o a Mi día.</p>${catalogControls()}${credits()}`;
+   catalog(personal,p=>portionBox(p));
+ }
+ const ref=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
+ function productInfo(p){
+   return `<div class="pNote"><strong>${mrk(p)}</strong> · ${p.unit==='ud'?'por unidad':'por 100 '+p.unit}${p.code.length===13?' · '+p.code:''}
+   ${p.note?'<p>'+escape(p.note)+'</p>':''}${p.type==='base'?'<p>Macros orientativos del alimento. El peso comestible puede ser menor que el peso de compra.</p>':''}
+   ${p.type==='off'?'<p>Datos colaborativos. Revisa la variedad y la base de peso en el envase antes de usarlos.</p>':''}
+   <div class="pRefs">${ref(p.source,'Ver fuente')}${ref(p.photo,'Ver etiqueta')}${ref(p.link,'Ver en Mercadona')}</div></div>`;
+ }
+ function portionBox(p){
+
+   const box=$('#foodBox'),base=p.unit==='ud'?1:100;
+   const before=mode?.index!=null&&mode.kind==='item'?draft.items[mode.index]:null;
+   const q=before?(before[0]===p.code?before[1]:Math.max(1,Math.min(p.unit==='ud'?12:2500,Math.round(before[1]*foods.get(before[0]).values[0]*base/((foods.get(before[0]).unit==='ud'?1:100)*p.values[0]))))):base;
+   const initial=mode?.kind==='ingredient'?by(draft.id).ingredients[mode.index][0]/4:q;
+   box.innerHTML=`<div class="pTop"><div class="label">${escape(p.cat)}</div>${xBtn('foodClose','Cerrar producto')}</div>
+   <h2 id="foodTitle">${escape(p.name)}</h2>
+   <p class="pLead">${p.size?'Formato de '+fmt(p.size)+' '+p.unit:''}${p.price?' · '+euro(p.price):''}</p>
+   <form id="pAmount"><label class="pField">Cantidad (${p.unit})<input type="number" step="any" min="0.01" max="${p.unit==='ud'?24:5000}" required inputmode="decimal" value="${initial}" ${mode?.kind==='ingredient'?'readonly':''}></label>
+   ${before&&before[0]!==p.code?'<p class="pNote">Cantidad orientada a conservar las calorías. Revisa los gramos y los demás macros.</p>':''}
+   <div id="pMeasure" aria-live="polite">${macros(p.values.map(v=>v*initial/base))}</div>
+   ${productInfo(p)}
+   ${!mode?`<label class="pField">Añadir a<select name="where"><option value="day">Mi día · registro</option>${slots.map((t,i)=>`<option value="${i}">${dayNames[active]} · ${t}</option>`).join('')}</select></label>`:''}
+   <button class="btn dark" type="submit">${ico('check')}${mode?'Usar en esta comida':'Añadir'}</button></form>`;
+   const form=$('#pAmount'),input=form.querySelector('input');
+   input.oninput=()=>{$('#pMeasure').innerHTML=input.validity.valid?macros(p.values.map(v=>v*+input.value/base)):''};
+   form.onsubmit=e=>{
+     e.preventDefault();const n=+input.value;
+     box.close();
+     if(mode){
+       if(mode.kind==='ingredient'){draft.changes??={};draft.changes[mode.index]=p.code}
+       else{if(before)draft.items[mode.index]=[p.code,n];else draft.items.push([p.code,n]);delete draft.template;if(!draft.id)draft.title='Selección de productos'}
+       mode=null;edit();return;
+     }
+     const where=form.elements.where.value;
+     if(where==='day'){
+       db.plan.push({title:p.name+' · '+qtyText(n,p),values:round(p.values.map(v=>v*n/base))});
+       save();location.hash='dia';notify('Producto añadido a Mi día');
+     }else{
+       checkpoint();const m=current()[+where]??={title:'Selección de productos',items:[]};
+       m.items.push([p.code,n]);delete m.template;m.lock=true;
+       save();location.hash='dieta';notify('Comida actualizada y fijada');
+     }
+   };
+   if(!box.open)box.showModal();
+   box.scrollTop=0;
+ }
+ const modal=()=>$('#editMeal');
+ function open(content){
+   const el=modal();el.innerHTML=content;if(!el.open)el.showModal();el.scrollTop=0;return el;
+ }
+ const bar=(t,back=false)=>`<div class="pTop"><h2 id="editTitle">${escape(t)}</h2>${xBtn(back?'backEdit':'cancelEdit',back?'Volver a la comida':'Cerrar')}</div>`;
+ function edit(){
+   mode=null;
+   const r=draft.id?by(draft.id):null;
+   const el=open(bar(slots[which])+`<p class="pLead">${dayNames[active]} · ${escape(title(draft))}</p>
+   <div id="pMealTotal" aria-live="polite">${macros(values(draft))}</div>
+   <div class="pControls">${btn('chooseRecipe',r?'Cambiar receta':'Elegir receta','book')}${r?btn('noRecipe','Quitar receta','','','pText'):''}</div>
+   ${r?`<div class="pBase"><div class="pTop"><strong>${escape(r.name)}</strong><small>1 ración</small></div>
+     ${r.options.length?`<label class="pField">Guarnición<select id="pSide">${[0,...r.options].map(x=>`<option value="${x}" ${draft.x===x?'selected':''}>${sides[x][0]}</option>`).join('')}</select></label>
+     ${draft.x?`<label class="pField">Gramos de guarnición<input type="number" step="1" inputmode="numeric" min="1" max="500" required id="pSideQ" value="${draft.g}"></label>`:''}`:'<p class="pNote">Plato completo, sin guarnición adicional.</p>'}
+     <details id="pIngredients"><summary>Ingredientes de la receta · adaptar productos</summary><p class="pNote">Para usar la etiqueta de un producto, elige la misma variedad, unidad y preparación. Se mantiene la cantidad de la receta. Los demás ingredientes conservan su valor original.</p>
+     ${r.ingredients.map(([q,u,k],i)=>{
+       const code=draft.changes?.[i],match=foods.get(shoppingPairs[k]);
+       return `<div class="pIng"><div>${escape(k)} · ${qty(q/4,u)}
+       ${code?`<small>Usando ${escape(foods.get(code).name)}</small>`:match?`<small>Para la compra · ${escape(match.name)}</small>`:''}</div>${['g','ml'].includes(u)&&k!=='agua'?btn(code?'restore':'ingredient',code?'Restaurar':'Cambiar','',i,'pText'):''}</div>`;
+     }).join('')}</details></div>`:''}
+   ${draft.items.map(([code,n],i)=>{const p=foods.get(code);return `<div class="pIng"><div><strong>${escape(p.name)}</strong><small>${qtyText(n,p)} · ${Math.round(p.values[0]*n/(p.unit==='ud'?1:100))} kcal</small><div class="pInline">${btn('quantity','Cantidad y ficha','',i,'pText')}${btn('swap','Sustituir','',i,'pText')}</div></div>${xBtn('removeItem','Quitar '+p.name,i)}</div>`}).join('')}
+   ${btn('addItem','Añadir producto','plus')}
+   <p class="pNote">Al guardar se fija esta comida. Puedes volver a generar el día para ajustar el resto.</p>
+   <div class="pControls">${btn('applyMeal','Guardar comida','check','','btn dark')}${current()[which]?btn('dropMeal','Vaciar comida','','','pText'):''}</div>`);
+   const side=el.querySelector('#pSide');
+   if(side)side.onchange=()=>{draft.x=+side.value;draft.g=sides[draft.x][1];edit()};
+   const amount=el.querySelector('#pSideQ');
+   if(amount)amount.oninput=()=>{
+     if(amount.validity.valid){draft.g=+amount.value;$('#pMealTotal').innerHTML=macros(values(draft))}
+     el.querySelector('[data-ui="applyMeal"]').disabled=!amount.validity.valid;
+   };
+   el.querySelector('[data-ui="applyMeal"]').disabled=!r&&!draft.items.length;
+ }
+ function chooseRecipe(){
+   const el=open(bar('Elegir receta',true)+`<label class="pFind">${ico('search')}<input type="search" placeholder="Receta o ingrediente" aria-label="Buscar receta"></label>
+   <label class="pField">Mostrar<select><option value="all">Todo el recetario</option><option value="ice">Mi congelador</option><option value="fav">Mis favoritas</option><option value="full">100 % congelables</option><option value="pie">Pasteles</option></select></label><div class="pMatches"></div>`);
+   const input=el.querySelector('input'),sel=el.querySelector('select');
+   function paint(){
+     const results=order.filter(r=>({all:true,ice:db.ice.some(f=>!f.previous&&f.id===r.id),fav:isFav(r.id),full:r.mode==='full',pie:r.pie})[sel.value]&&word(input.value).split(' ').every(k=>r.key.includes(k)));
+     el.querySelector('.pMatches').innerHTML=results.map(r=>`<button data-ui="selectRecipe" data-v="${r.id}"><img src="img/${r.id}.webp" loading="lazy" alt=""><span>${escape(r.name)}<small>${r.kcal} kcal · ${storageName[r.mode]}</small></span></button>`).join('')||'<p class="pNote">No hay recetas con estos filtros.</p>';
+   }
+   input.oninput=sel.onchange=paint;paint();
+ }
+ function chooseFood(kind,index){
+   mode={kind,index};
+   const code=kind==='ingredient'?shoppingPairs[by(draft.id).ingredients[index][2]]:index!=null?draft.items[index][0]:null;
+   phrase='';filterCat=foods.get(code)?.cat||'';orderBy='';limit=36;
+   const el=open(bar('Elegir producto',true)+catalogControls());
+   const fn=p=>portionBox(p);
+   if(kind==='ingredient')fn.unit=by(draft.id).ingredients[index][1];
+   catalog(el,fn);
+ }
+ function goals(){
+   const el=open(bar('Objetivos diarios')+`<p class="pLead">Compartidos con Mi día. Los cambios se aplican al volver a generar el menú.</p><form class="pGoals">
+   ${names.map((n,i)=>`<label class="pField">${n} (${i?'g':'kcal'})<input name="goal${i}" type="number" required min="1" max="20000" step="1" inputmode="numeric" value="${db.goal[i]}"></label>`).join('')}
+   <p class="pNote" id="pEnergy"></p><button class="btn dark">Guardar objetivos</button></form>`);
+   const form=el.querySelector('form');
+   const vals=()=>Array.from(form.querySelectorAll('input'),i=>+i.value);
+   function check(){const [k,p,c,f]=vals();$('#pEnergy').textContent='Esos macros equivalen a unas '+fmt(4*p+4*c+9*f)+' kcal. El menú usa cuatro comidas y busca la combinación más cercana a tus objetivos.'}
+   form.oninput=check;check();form.onsubmit=e=>{e.preventDefault();db.goal=vals();save();el.close();menu();notify('Objetivos guardados')};
+ }
+ function basket(){
+   const indices=range==='week'?weekDays:[active],{rows,price,priced,batches}=shopping(indices);
+   const planned=indices.filter(d=>state().week[d].some(Boolean)).length;
+   const info=row=>row.packs?' · '+row.packs+(row.packs===1?' envase':' envases')+' de '+fmt(foods.get(row.code).size)+' '+row.unit+(row.cost?' · '+euro(row.cost):''):'';
+   const prefix=range==='week'?'week:':active+':';
+   const tick=row=>prefix+row.key+'|'+row.q;
+   personal.innerHTML=heading('Compra del menú')+`<div class="pControls">${['week','day'].map((r,i)=>btn('range',i?dayNames[active]:'Semana','',''+r,'btn'+(range===r?' dark':''))).join('')}<a class="pText" href="#compra">Compra manual</a></div>
+    ${rows.length?`<div class="pCost"><div><span>Coste parcial de envases</span><strong>${euro(price)}</strong></div><div>${priced} de ${rows.length} alimentos con precio<br>${planned} ${planned===1?'día planificado':'días planificados'}</div></div>
+    <p class="pNote">Precios orientativos del 13/12/2026. El total incluye envases completos con precio conocido, sin descontar lo que tengas en casa. Los pesos de frescos son aproximados. Revisa mermas y pesos escurridos. Para el arroz cocido se indica la cantidad que se sirve.</p>
+    ${batches.size?`<details class="pBase"><summary>Qué cocinar · ${batches.size} recetas</summary>${[...batches.entries()].map(([id,n])=>`<div class="pIng"><a href="#receta-${id}" data-batch="${n}">${escape(by(id).name)}</a><b>× ${n}</b></div>`).join('')}</details>`:''}
+    <div class="pTop"><h3>Ingredientes</h3>${btn('copyShop','Copiar pendientes','copy')}</div><textarea hidden readonly id="pCopy"></textarea>
+    <div class="pBuy">${rows.map((r,i)=>`<label><input type="checkbox" data-shop="${i}" ${state().ticked.includes(tick(r))?'checked':''}><span>${escape(r.name)}<small>${qty(r.q,r.unit)}${info(r)}</small></span></label>`).join('')}</div>
+    ${btn('resetShop','Desmarcar todo','','','pText')}<p class="pNote">La lista se actualiza al cambiar el menú. ${state().frozen?'Se omiten los ingredientes ya congelados. Se incluyen las guarniciones y lo que se prepara al servir.':''} Se mantiene separada de la compra manual.</p>`:`<div class="pBase">${planned?'Ya tienes los platos en el congelador.':'Todavía no hay comidas para este periodo.'} <a class="pText" href="#dieta">Volver a Mi dieta</a></div>`}`;
+   $$('[data-shop]').forEach(x=>x.onchange=()=>{const k=tick(rows[+x.dataset.shop]);state().ticked=state().ticked.filter(s=>s!==k);if(x.checked)state().ticked.push(k);save()});
+   const reset=personal.querySelector('[data-ui="resetShop"]');
+   if(reset)reset.onclick=()=>{state().ticked=state().ticked.filter(s=>!s.startsWith(prefix));save();basket()};
+   const copy=personal.querySelector('[data-ui="copyShop"]');
+   if(copy)copy.onclick=async()=>{
+     const txt=rows.filter(r=>!state().ticked.includes(tick(r))).map(r=>r.name+' · '+qty(r.q,r.unit)+info(r)).join('\n');
+     if(!txt){notify('Todo marcado');return}
+     try{await navigator.clipboard.writeText(txt);notify('Compra copiada')}
+     catch{const a=$('#pCopy');a.hidden=false;a.value=txt;a.select();notify('Selecciona el texto y cópialo')}
+   };
+ }
+ function checkpoint(){undo={week:clone(state().week),active}}
+ function commit(){save();menu()}
+ function transfer(){
+   // Redondear de forma acumulada mantiene el mismo total en la ficha y en Mi día.
+   const entries=current().flatMap((m,i)=>{
+     if(!m)return [];
+     const desc=[title(m),m.x?m.g+' g de '+shortSides[m.x]:'',...m.items.map(([c,n])=>foods.get(c).name+' '+qtyText(n,foods.get(c)))].filter(Boolean).join(' · ');
+     const end=round(sum(current().slice(0,i+1))),start=round(sum(current().slice(0,i)));
+     return [{title:slots[i]+' · '+desc,values:end.map((x,j)=>dec(x-start[j]))}];
+   });
+   if(!entries.length){notify('Elige al menos una comida');return}
+   if(db.plan.length&&!confirm('¿Sustituir las '+db.plan.length+' entradas de Mi día por el menú de '+dayNames[active].toLowerCase()+'?'))return;
+   db.plan=entries;save();location.hash='dia';
+ }
+ function reconcile(){
+   let changed=false;
+   for(const row of state().week)for(const m of row){
+     if(!m)continue;
+     const valid=m.items.filter(([code])=>foods.has(code));
+     if(valid.length!==m.items.length){changed=true;m.items=valid;delete m.template}
+     for(const [i,c] of Object.entries(m.changes||{}))if(!foods.has(c)){delete m.changes[i];changed=true}
+   }
+   if(changed){save();notify('Productos retirados del catálogo. Revisa las comidas.')}
+ }
+ function view(){
+   reconcile();
+   if(page==='productos'){shop();return}
+   if(page==='cesta'){basket();return}
+   if(!state().started){state().started=true;if(!allDays().length)generate([active]);save()}
+   menu();
+ }
+ function dismiss(){for(const el of [modal(),$('#foodBox')])if(el?.open)el.close();mode=draft=null}
+ document.addEventListener('click',e=>{
+   const button=e.target.closest('[data-ui]');if(!button)return;
+   const {ui,v}=button.dataset,i=+v;
+   switch(ui){
+     case 'day':active=i;menu();break;
+     case 'goals':goals();break;
+     case 'week':case 'new':{
+       const indices=ui==='week'?weekDays:[active];
+       if(indices.every(d=>state().week[d].every(m=>m?.lock))){notify('Desfija una comida para cambiarla');break}
+       checkpoint();generate(indices);commit();notify(ui==='week'?'Semana preparada':'Día actualizado');break;
+     }
+     case 'undo':if(undo){active=undo.active;state().week=undo.week;undo=null;commit()}break;
+     case 'use':transfer();break;
+     case 'clear':checkpoint();state().week[active]=[null,null,null,null];commit();break;
+     case 'range':range=v;basket();break;
+     case 'lock':checkpoint();current()[i].lock=!current()[i].lock;commit();break;
+     case 'edit':which=i;draft=clone(current()[which]||{items:[],title:'Selección de productos'});edit();break;
+     case 'cancelEdit':modal().close();draft=null;break;
+     case 'backEdit':edit();break;
+     case 'foodClose':$('#foodBox').close();break;
+     case 'chooseRecipe':chooseRecipe();break;
+     case 'selectRecipe':
+       if(!draft.id&&draft.items.length&&!confirm('¿Sustituir los productos de esta comida por la receta?'))break;
+       draft={...plate(i),items:draft.id?draft.items:[]};edit();break;
+     case 'noRecipe':draft={title:'Selección de productos',items:draft.items};edit();break;
+     case 'removeItem':draft.items.splice(i,1);delete draft.template;if(!draft.id)draft.title='Selección de productos';edit();break;
+     case 'ingredient':chooseFood('ingredient',i);break;
+     case 'restore':delete draft.changes[i];edit();$('#pIngredients').open=true;break;
+     case 'swap':chooseFood('item',i);break;
+     case 'quantity':mode={kind:'item',index:i};portionBox(foods.get(draft.items[i][0]));break;
+     case 'addItem':chooseFood('item',null);break;
+     case 'applyMeal':case 'dropMeal':
+       checkpoint();current()[which]=ui==='dropMeal'?null:{...draft,lock:true};modal().close();draft=null;commit();break;
+   }
+ });
+ return {view,tabs,escape,dismiss,current};
+})();
