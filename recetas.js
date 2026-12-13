@@ -25054,5 +25054,3970 @@ const recipes = [
     "freeze": "Coloca el abadejo entre dos capas de cebolla y tomate para que conserve el jugo. Reparte en recipientes bajos, refrigera enseguida y congela en cuanto esté frío.",
     "finish": "Calienta la ración descongelada con tapa a fuego medio-bajo 6–8 minutos. Baña el abadejo con la salsa de tomate caliente sin deshacer las piezas y retira en cuanto el centro alcance 75 °C.",
     "side": "Un poco de maíz dulce cocido contrasta con la acidez del tomate."
+  },
+  {
+    "id": 265,
+    "name": "Pollo al Jerez con cebollitas y zanahoria",
+    "desc": "Una salsa oscura de cebolla y Jerez envuelve los dados de pechuga. Las cebollitas se cuecen enteras para que conserven su dulzor.",
+    "time": 52,
+    "active": 17,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        240,
+        "g",
+        "cebollitas perla peladas",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        320,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        200,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        120,
+        "ml",
+        "vino de Jerez seco",
+        115,
+        0,
+        1.5,
+        0
+      ],
+      [
+        25,
+        "g",
+        "tomate concentrado",
+        82,
+        4.3,
+        14.8,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "tomillo seco",
+        3,
+        0.1,
+        0.3,
+        0.1
+      ],
+      [
+        480,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y ponla en una cazuela con el tomate concentrado y parte del caldo. Tapa y deja que se ablande a fuego medio durante 9 minutos.",
+      "Vierte el Jerez y cuece destapado 5 minutos. Aparta del fuego, añade el resto del caldo y tritura hasta obtener una salsa lisa.",
+      "Pela la zanahoria y córtala en rodajas de 1 cm. Añádela con el tomillo y las cebollitas enteras. Tapa y deja que hierva suavemente 12 minutos.",
+      "Corta el pollo en dados de 3 cm. Sumérgelos en la salsa y cuece a fuego bajo 12–15 minutos. Comprueba que las cebollitas estén tiernas y el centro del pollo alcance 75 °C."
+    ],
+    "freeze": "Deja las cebollitas enteras y moja bien la pechuga con la salsa. Reparte en recipientes bajos, enfría enseguida y congela en frío.",
+    "finish": "Calienta la ración descongelada en un cazo tapado 7–9 minutos a fuego medio-bajo. Mueve el cazo en círculos para no romper las cebollitas. Comprueba que el pollo llegue a 75 °C en el centro.",
+    "side": "Pan de pueblo tostado para recoger la salsa de Jerez."
+  },
+  {
+    "id": 266,
+    "name": "Albóndigas de pollo con calabaza y salvia",
+    "desc": "La avena mantiene jugosas las albóndigas. La calabaza se tritura con salvia y se remata con pipas tostadas.",
+    "time": 44,
+    "active": 22,
+    "ingredients": [
+      [
+        740,
+        "g",
+        "pechuga de pollo picada",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        40,
+        "g",
+        "copos de avena finos",
+        370,
+        13,
+        59,
+        7
+      ],
+      [
+        560,
+        "g",
+        "calabaza pelada",
+        26,
+        1,
+        6,
+        0.1
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "salvia seca",
+        2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        24,
+        "g",
+        "pipas de calabaza peladas y tostadas sin sal",
+        574,
+        29.8,
+        8.2,
+        49
+      ],
+      [
+        580,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y el ajo. Corta la calabaza en dados pequeños y ponla en una cazuela ancha con la cebolla, el ajo, la salvia y casi todo el caldo. Tapa y cuece 16–18 minutos.",
+      "Mientras tanto, humedece la avena con el caldo frío reservado. Déjala reposar 5 minutos, mézclala con el pollo picado y forma bolas de 3 cm con las manos húmedas.",
+      "Cuando la calabaza se aplaste con el tenedor, aparta del fuego y tritura. Si la crema queda demasiado densa, aligérala con agua caliente.",
+      "Vuelve a calentar la salsa y coloca las albóndigas en una capa. Tapa y cuece a fuego suave 14–16 minutos. Gíralas a mitad de cocción y comprueba que la mayor alcance 75 °C en el centro.",
+      "Machaca ligeramente las pipas tostadas y repártelas sobre la salsa antes de apagar el fuego."
+    ],
+    "freeze": "Reparte las albóndigas y las pipas con una cuchara. Deja cada bola cubierta de crema para que no se reseque. Enfría las raciones en recipientes bajos y congélalas en cuanto estén frías.",
+    "finish": "Pon la ración descongelada en un cazo con un chorrito de agua. Tapa, calienta a fuego bajo 8–10 minutos y gira las albóndigas en la crema hasta que alcancen 75 °C por dentro.",
+    "side": "Arroz integral cocido, con un poco de crema de calabaza por encima."
+  },
+  {
+    "id": 267,
+    "name": "Pollo en salsa de nueces y apionabo",
+    "desc": "El apionabo da una crema delicada con un punto de nuez. Parte de las nueces se tritura y el resto queda en trocitos.",
+    "time": 40,
+    "active": 16,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        400,
+        "g",
+        "apionabo pelado",
+        42,
+        1.5,
+        7.4,
+        0.3
+      ],
+      [
+        180,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        32,
+        "g",
+        "nueces peladas",
+        654,
+        15.2,
+        7,
+        65.2
+      ],
+      [
+        10,
+        "g",
+        "cebollino fresco",
+        30,
+        3.3,
+        1.9,
+        0.7
+      ],
+      [
+        0.5,
+        "cdita",
+        "pimienta negra molida",
+        6,
+        0.2,
+        0.9,
+        0.1
+      ],
+      [
+        620,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Lava el puerro entre las capas y córtalo en aros finos. Trocea el apionabo en dados de 1 cm. Cuece ambas verduras en el caldo, tapadas, 15–17 minutos a fuego medio.",
+      "Tuesta las nueces en una sartén seca a fuego bajo 2 minutos, moviéndolas a menudo. Pícalas en trozos gruesos.",
+      "Retira la cazuela del fuego. Añade la pimienta y la mayor parte de las nueces. Tritura hasta que desaparezcan las fibras del puerro.",
+      "Corta el pollo en dados de 2 cm y añádelo a la crema caliente. Cuece a fuego suave 10–12 minutos, removiendo desde el fondo. Cuando alcance 75 °C en el centro, incorpora el cebollino picado y las nueces reservadas."
+    ],
+    "freeze": "Deja la salsa un poco fluida para que siga cremosa al enfriarse. Reparte el pollo con su salsa en táperes bajos, enfría pronto y congela en frío.",
+    "finish": "Calienta la ración descongelada 6–8 minutos en un cazo a fuego medio-bajo. Mezcla la crema con una espátula para ligar la nuez de nuevo y comprueba que la pechuga alcance 75 °C en el centro.",
+    "side": "Unas tostadas de centeno en tiras para mojar en la crema."
+  },
+  {
+    "id": 268,
+    "name": "Pollo a la cerveza negra con dos coles",
+    "desc": "La cerveza negra aporta notas tostadas. El repollo y la lombarda se ablandan en su jugo con un toque de mostaza.",
+    "time": 52,
+    "active": 16,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        300,
+        "g",
+        "repollo limpio",
+        25,
+        1.3,
+        3.3,
+        0.1
+      ],
+      [
+        280,
+        "g",
+        "col lombarda",
+        31,
+        1.4,
+        5.3,
+        0.2
+      ],
+      [
+        200,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        240,
+        "ml",
+        "cerveza negra tipo stout",
+        43,
+        0.4,
+        3.4,
+        0
+      ],
+      [
+        20,
+        "g",
+        "mostaza de Dijon",
+        150,
+        7,
+        6,
+        10
+      ],
+      [
+        15,
+        "ml",
+        "vinagre de manzana",
+        21,
+        0,
+        0.9,
+        0
+      ],
+      [
+        360,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Corta la cebolla en tiras y la lombarda en cintas de 1 cm. Ponlas en la cazuela con el vinagre y parte del caldo. Tapa y cocina 8 minutos a fuego medio.",
+      "Vierte la cerveza poco a poco. Cuando baje la espuma, cuece 6 minutos con la cazuela abierta para suavizar su sabor.",
+      "Corta el repollo en tiras anchas. Disuelve la mostaza en el resto del caldo y añade ambas cosas a la cazuela. Tapa y cuece a fuego medio-bajo 12 minutos.",
+      "Abre huecos entre las coles y reparte el pollo en dados de 3 cm. Deja cocer tapado otros 12–15 minutos. Cuando la carne llegue a 75 °C en el centro y las coles estén tiernas, ajusta la sal."
+    ],
+    "freeze": "Distribuye la lombarda y el repollo sin escurrirlos. Deja el pollo debajo de las coles y cubierto de jugo. Enfría rápidamente y congela las porciones frías.",
+    "finish": "Vuelca la ración descongelada en un cazo, tapa y calienta 7–9 minutos a fuego medio. Levanta las coles desde el fondo para repartir el calor y comprueba que el centro del pollo alcance 75 °C.",
+    "side": "Pan integral con semillas, ligeramente tostado."
+  },
+  {
+    "id": 269,
+    "name": "Pollo con hinojo y alcaparras al limón",
+    "desc": "Los gajos de hinojo conservan su forma al cocerse unidos por la base. El limón y las alcaparras alegran la salsa ligera de perejil.",
+    "time": 32,
+    "active": 13,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        480,
+        "g",
+        "bulbo de hinojo",
+        31,
+        1.2,
+        4.2,
+        0.2
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        36,
+        "g",
+        "alcaparras escurridas",
+        23,
+        2.4,
+        1.7,
+        0.9
+      ],
+      [
+        40,
+        "ml",
+        "zumo de limón",
+        22,
+        0.4,
+        6.6,
+        0.2
+      ],
+      [
+        14,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        12,
+        "g",
+        "almidón de maíz",
+        381,
+        0.3,
+        91.3,
+        0.1
+      ],
+      [
+        520,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Retira los tallos duros del hinojo. Corta el bulbo en gajos de 1 cm dejando algo de la base para que no se deshagan. Ralla la cebolla.",
+      "Reserva un poco de caldo frío y calienta el resto con el hinojo y la cebolla. Tapa y deja hervir suavemente durante 10 minutos.",
+      "Añade el pollo en dados de 2 cm y las alcaparras enjuagadas. Tapa y cocina 10–12 minutos, hasta que el pollo alcance 75 °C en el centro.",
+      "Disuelve el almidón en el caldo frío. Viértelo en hilo mientras mueves la cazuela y deja burbujear 1 minuto. Apaga el fuego e incorpora el zumo de limón y el perejil picado."
+    ],
+    "freeze": "Coloca los gajos de hinojo en plano y cúbrelos con el pollo y toda la salsa. Enfría en recipientes bajos y congela una vez fríos.",
+    "finish": "Calienta la ración descongelada tapada 6–8 minutos a fuego suave. Mueve el cazo de vez en cuando para ligar la salsa de limón sin deshacer los gajos. Comprueba que el pollo alcance 75 °C en el centro.",
+    "side": "Arroz blanco cocido al que puedes añadir algo de la salsa de limón."
+  },
+  {
+    "id": 270,
+    "name": "Pollo deshilachado con tomate y aceitunas al Jerez",
+    "desc": "El pollo se deshilacha en hebras gruesas que se impregnan de tomate al Jerez. Las aceitunas negras y las alcaparras dan el punto salado.",
+    "time": 48,
+    "active": 17,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        650,
+        "g",
+        "tomate troceado en conserva con su jugo",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        100,
+        "g",
+        "aceitunas negras sin hueso escurridas",
+        116,
+        0.8,
+        4.4,
+        10.9
+      ],
+      [
+        30,
+        "g",
+        "alcaparras escurridas",
+        23,
+        2.4,
+        1.7,
+        0.9
+      ],
+      [
+        100,
+        "ml",
+        "vino de Jerez seco",
+        115,
+        0,
+        1.5,
+        0
+      ],
+      [
+        12,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        12,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        300,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pon el ajo picado y el Jerez en una cazuela. Deja hervir a fuego medio 4 minutos, añade el tomate con su jugo y el caldo y cocina 8 minutos sin tapar.",
+      "Corta las pechugas a lo largo en piezas de unos 3 cm de grosor. Sumérgelas en la salsa y cuece tapadas a fuego suave 16–20 minutos. Comprueba que el centro alcance 75 °C.",
+      "Saca el pollo a una fuente limpia. Mientras reposa, añade las aceitunas en rodajas y las alcaparras enjuagadas a la salsa. Reduce a fuego medio 5 minutos.",
+      "Separa la pechuga con dos tenedores siguiendo la fibra. Devuelve las hebras y sus jugos a la cazuela, mezcla con el perejil picado y cuece 2 minutos más."
+    ],
+    "freeze": "Mezcla antes de llenar cada táper para que todas las hebras queden impregnadas. Deja el tomate jugoso, enfría rápidamente y congela en porciones frías.",
+    "finish": "Pon la ración descongelada en un cazo tapado a fuego medio-bajo 6–8 minutos. Separa las hebras con una espátula y añade agua si el tomate se concentra demasiado. Comprueba 75 °C en el centro.",
+    "side": "Pan integral tostado sobre el que repartir el pollo deshilachado."
+  },
+  {
+    "id": 271,
+    "name": "Pavo con castañas y berza",
+    "desc": "Una parte de las castañas se deshace en el caldo de cebolla. El resto queda entero junto a la berza y el contramuslo de pavo.",
+    "time": 55,
+    "active": 16,
+    "ingredients": [
+      [
+        640,
+        "g",
+        "contramuslo de pavo sin piel ni hueso",
+        135,
+        20,
+        0,
+        6.1
+      ],
+      [
+        280,
+        "g",
+        "castañas cocidas y peladas",
+        172,
+        2.8,
+        34,
+        1.5
+      ],
+      [
+        300,
+        "g",
+        "hojas de berza sin nervios gruesos",
+        32,
+        3,
+        1.4,
+        0.6
+      ],
+      [
+        220,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        12,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        0.5,
+        "cdita",
+        "pimienta negra molida",
+        6,
+        0.2,
+        0.9,
+        0.1
+      ],
+      [
+        760,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Ralla la cebolla y pica el ajo. Ponlos con un fondo de caldo y la pimienta en una cazuela honda. Tapa y deja que se ablanden 8 minutos.",
+      "Corta el contramuslo en trozos de 3 cm. Añádelo con el resto del caldo y lleva a ebullición. Baja el fuego y cocina a borbotones suaves 15 minutos.",
+      "Lava la berza y córtala en tiras cortas. Aplasta parte de las castañas cocidas con un poco del caldo y mezcla el puré con el guiso. Incorpora la berza y cuece tapado 12 minutos.",
+      "Añade las castañas enteras y deja cocer otros 6–8 minutos. Comprueba que la berza esté tierna y la pieza mayor de pavo alcance 75 °C en el centro."
+    ],
+    "freeze": "Deja el caldo algo suelto porque la castaña seguirá absorbiendo líquido. Reparte las castañas enteras sin aplastarlas, enfría rápido en táperes bajos y congela en frío.",
+    "finish": "Calienta la ración descongelada con un poco de agua, tapada a fuego medio-bajo 8–10 minutos. Despega la crema de castañas del fondo y comprueba 75 °C en el centro del pavo.",
+    "side": "Una rebanada de pan de centeno tostado para acompañar la berza."
+  },
+  {
+    "id": 272,
+    "name": "Pavo con piquillos y aceitunas verdes",
+    "desc": "Los piquillos dan a la salsa de tomate un dulzor ahumado. Unas tiras de pimiento y rodajas de aceituna quedan entre los dados de pavo.",
+    "time": 29,
+    "active": 12,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        320,
+        "g",
+        "pimientos del piquillo al natural escurridos",
+        30,
+        1,
+        4.5,
+        0.4
+      ],
+      [
+        90,
+        "g",
+        "aceitunas verdes sin hueso escurridas",
+        145,
+        1,
+        0.5,
+        15.3
+      ],
+      [
+        400,
+        "g",
+        "tomate triturado",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        12,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "pimentón dulce ahumado",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        280,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Corta parte de los piquillos en tiras anchas. Tritura los demás con el ajo pelado, el pimentón y el caldo.",
+      "Vierte la mezcla en una cazuela ancha con el tomate. Deja cocer a fuego medio 9–10 minutos con la tapa entreabierta. Remueve para que la salsa se reduzca por igual.",
+      "Añade la pechuga de pavo en dados de 2 cm y deja hervir suavemente 8 minutos. Corta las aceitunas en rodajas.",
+      "Incorpora las aceitunas y las tiras de piquillo. Cocina otros 4–5 minutos y comprueba que la carne alcance 75 °C en el centro antes de probar de sal."
+    ],
+    "freeze": "Reserva salsa para cubrir las tiras de piquillo y los dados de pechuga en cada porción. Enfría enseguida y congela cuando el guiso esté frío.",
+    "finish": "Pon la ración descongelada en una cazuela pequeña y calienta tapada 6–8 minutos a fuego medio-bajo. Mezcla levantando las tiras de piquillo con suavidad hasta que el pavo alcance 75 °C por dentro.",
+    "side": "Arroz blanco cocido, servido junto al tomate con aceitunas."
+  },
+  {
+    "id": 273,
+    "name": "Albóndigas de pavo al vino tinto",
+    "desc": "El vino tinto se reduce con cebolla y zanahoria antes de triturarlo. Las albóndigas se cuecen directamente en esta salsa con cebollitas.",
+    "time": 56,
+    "active": 23,
+    "ingredients": [
+      [
+        740,
+        "g",
+        "pechuga de pavo picada",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        44,
+        "g",
+        "copos de avena finos",
+        370,
+        13,
+        59,
+        7
+      ],
+      [
+        220,
+        "ml",
+        "vino tinto seco",
+        76,
+        0,
+        1,
+        0
+      ],
+      [
+        240,
+        "g",
+        "cebollitas perla peladas",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        220,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        120,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        16,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        440,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Ralla la cebolla y la zanahoria. Ponlas en una cazuela ancha con parte del caldo. Tapa y cocina a fuego medio 8 minutos. Vierte el vino y deja hervir destapado 8 minutos.",
+      "Mezcla la avena con un poco del caldo frío y la mitad del perejil picado. Deja reposar 5 minutos. Añade el pavo picado y forma bolas de 3 cm sin prensarlas demasiado.",
+      "Vierte el resto del caldo en la cazuela y tritura fuera del fuego. Añade las cebollitas enteras y cuece tapado 9–10 minutos a fuego medio.",
+      "Desliza las albóndigas en la salsa. Baja el fuego y cocina 15–17 minutos con la tapa entreabierta, girándolas cuando hayan cuajado. Comprueba que alcancen 75 °C en el centro y añade el perejil restante."
+    ],
+    "freeze": "Acomoda las albóndigas en una capa con las cebollitas en los huecos. Cúbrelas de salsa, enfría rápidamente y congela por raciones una vez frías.",
+    "finish": "Calienta la ración descongelada tapada 8–10 minutos a fuego suave. Baña las albóndigas con la salsa mientras las giras y comprueba que la mayor llegue a 75 °C en el centro.",
+    "side": "Una porción de arroz integral cocido para recoger la salsa de cebolla."
+  },
+  {
+    "id": 274,
+    "name": "Pavo con judías verdes en salsa de almendra",
+    "desc": "Las almendras tostadas se trituran con el blanco del puerro. Las judías verdes se añaden al final para que conserven algo de firmeza.",
+    "time": 36,
+    "active": 16,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        420,
+        "g",
+        "judías verdes redondas frescas",
+        31,
+        1.8,
+        4.3,
+        0.2
+      ],
+      [
+        56,
+        "g",
+        "almendra laminada",
+        579,
+        21.2,
+        9.1,
+        50
+      ],
+      [
+        200,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        580,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Tuesta la almendra laminada en seco a fuego bajo 2–3 minutos, removiendo a menudo. Pásala a un plato en cuanto se dore.",
+      "Lava el puerro y córtalo en aros finos. Cuécelo con el ajo y el caldo en una cazuela tapada 10–12 minutos. Aparta del fuego. Reserva parte de la almendra y tritura el resto con el puerro, el ajo y el caldo.",
+      "Pon la crema al fuego e incorpora el pavo en dados de 2 cm. Tapa y deja cocer a fuego bajo 4 minutos.",
+      "Despunta las judías y córtalas en tramos de 3 cm. Añádelas al guiso y cuece 9–10 minutos, removiendo el fondo. Cuando las judías estén tiernas y el centro del pavo alcance 75 °C, reparte la almendra reservada."
+    ],
+    "freeze": "Retira la cazuela en cuanto las judías estén tiernas para que no se deshagan al recalentar. Enfría las porciones cubiertas de crema en recipientes bajos y congela en frío.",
+    "finish": "Calienta la ración descongelada en un cazo a fuego bajo 7–9 minutos. Si la almendra se separa, añade un hilo de agua y mezcla con suavidad. Comprueba 75 °C en el centro del pavo.",
+    "side": "Un poco de pan de trigo tostado para mojar en la crema de almendra."
+  },
+  {
+    "id": 275,
+    "name": "Pavo a la mandarina con zanahorias",
+    "desc": "La mandarina da brillo a la salsa de jengibre y soja. Se añaden los bastones de zanahoria antes que la pechuga para que se hagan a la vez.",
+    "time": 29,
+    "active": 14,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        380,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        260,
+        "ml",
+        "zumo de mandarina",
+        43,
+        0.5,
+        9.9,
+        0.2
+      ],
+      [
+        1,
+        "cdita",
+        "ralladura de mandarina",
+        2,
+        0,
+        0.3,
+        0
+      ],
+      [
+        18,
+        "g",
+        "sésamo tostado",
+        573,
+        17.7,
+        11.7,
+        49.7
+      ],
+      [
+        14,
+        "g",
+        "jengibre fresco",
+        80,
+        1.8,
+        15.8,
+        0.8
+      ],
+      [
+        24,
+        "ml",
+        "salsa de soja reducida en sal",
+        57,
+        6.6,
+        7.4,
+        0
+      ],
+      [
+        12,
+        "g",
+        "almidón de maíz",
+        381,
+        0.3,
+        91.3,
+        0.1
+      ],
+      [
+        300,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pela la zanahoria y córtala en bastones de medio centímetro de grosor. Ralla el jengibre y reserva un poco del caldo frío para disolver el almidón.",
+      "Pon los bastones, el resto del caldo y el jengibre en una cazuela tapada. Cocina a fuego medio 7 minutos. Mientras tanto, corta el pavo en dados de 2 cm.",
+      "Incorpora el zumo de mandarina, la soja y el pavo. Cuando se recupere el hervor, baja el fuego y cuece 10–12 minutos hasta que el centro de los dados alcance 75 °C.",
+      "Mezcla el almidón con el caldo frío y viértelo poco a poco, removiendo. Deja hervir 1 minuto y añade la ralladura de mandarina y el sésamo tostado."
+    ],
+    "freeze": "Evita reducir la salsa una vez que tenga brillo. Reparte el sésamo con el jugo de mandarina entre los táperes, enfría deprisa y congela una vez fríos.",
+    "finish": "Calienta la ración descongelada tapada 6–8 minutos a fuego suave. Si la salsa parece gelatinosa, añade un poco de agua y remueve mientras se calienta. Comprueba que el pavo alcance 75 °C en el centro.",
+    "side": "Arroz de grano largo cocido al vapor."
+  },
+  {
+    "id": 276,
+    "name": "Pavo con acelgas y salsa de maíz",
+    "desc": "El maíz triturado forma una crema dorada que se mete entre las hebras de pavo. Las pencas de acelga se cuecen antes que las hojas.",
+    "time": 48,
+    "active": 19,
+    "ingredients": [
+      [
+        700,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        420,
+        "g",
+        "acelgas frescas",
+        19,
+        1.8,
+        2.1,
+        0.2
+      ],
+      [
+        420,
+        "g",
+        "maíz dulce cocido y escurrido",
+        86,
+        3.2,
+        16.3,
+        1.2
+      ],
+      [
+        180,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        0.5,
+        "cdita",
+        "cúrcuma molida",
+        9,
+        0.3,
+        1.3,
+        0.1
+      ],
+      [
+        500,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Lava las acelgas, separa las pencas y corta las hojas en cintas. Pica la cebolla y el ajo. Cuécelos tapados con el caldo, la cúrcuma y la mayor parte del maíz 10 minutos.",
+      "Aparta la cazuela y tritura hasta obtener una crema fina. Corta la pechuga a lo largo en piezas de 3 cm de grosor y añádela a la crema con las pencas en trozos pequeños.",
+      "Tapa y cocina a fuego bajo 16–20 minutos. Remueve el fondo de vez en cuando y añade un poco de agua si hace falta. Cuando el pavo alcance 75 °C en el centro, pásalo a un plato limpio.",
+      "Incorpora las hojas de acelga y los granos de maíz reservados. Cuece 5 minutos mientras deshilachas la carne. Devuelve las hebras y sus jugos a la crema, mezcla y calienta 2 minutos más."
+    ],
+    "freeze": "Deja las hebras algo gruesas y sumérgelas en la crema de maíz para que no se sequen. Enfría enseguida en recipientes bajos y congela las porciones frías.",
+    "finish": "Calienta la ración descongelada en un cazo a fuego medio-bajo 7–9 minutos. Añade un chorrito de agua y separa las hebras de pavo con una espátula. Comprueba 75 °C en todo el guiso.",
+    "side": "Tortillas de maíz calientes para recoger el pavo y las acelgas."
+  },
+  {
+    "id": 277,
+    "name": "Lentejas con pollo y puerro al azafrán",
+    "desc": "El puerro se cuece con el pollo para dar cuerpo al caldo de azafrán. Las pardinas y los guisantes se añaden al final.",
+    "time": 40,
+    "active": 15,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "lentejas pardinas cocidas y escurridas",
+        116,
+        9,
+        12.2,
+        0.4
+      ],
+      [
+        420,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        250,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        220,
+        "g",
+        "guisantes congelados",
+        77,
+        5.2,
+        9.1,
+        0.4
+      ],
+      [
+        1,
+        "ud",
+        "sobre de azafrán en hebras (0,1 g)",
+        0.3,
+        0,
+        0.1,
+        0
+      ],
+      [
+        780,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Calienta el caldo y aparta un poco en una taza. Desmenuza las hebras de azafrán sobre ese caldo, tapa la taza y deja que se infusionen.",
+      "Lava bien el puerro y córtalo en aros gruesos. Parte las pechugas a lo largo en tiras de unos 3 cm de grosor. Cuécelas en el caldo con el puerro 16–20 minutos a fuego bajo, con la cazuela tapada.",
+      "Comprueba que el pollo llegue a 75 °C en el centro y pásalo a un plato limpio. Incorpora las lentejas escurridas, los guisantes congelados y el caldo de azafrán a la cazuela.",
+      "Deja hervir suavemente 7–8 minutos mientras separas la carne en hebras gruesas. Devuelve el pollo con su jugo y calienta 2 minutos más. Prueba de sal."
+    ],
+    "freeze": "Mezcla las hebras con las lentejas antes de repartir el guiso. Reserva caldo de azafrán para cubrir cada porción, enfría rápido en táperes bajos y congela en frío.",
+    "finish": "Calienta la ración descongelada en una cazuela tapada 6–8 minutos a fuego medio. Remueve con cuidado desde abajo para conservar los aros de puerro. Comprueba 75 °C en el centro del guiso.",
+    "side": "Una rebanada de pan rústico tostada con ajo."
+  },
+  {
+    "id": 278,
+    "name": "Lentejas con pavo, berenjena y albahaca",
+    "desc": "La berenjena se ablanda con los jugos del tomate. El pavo picado queda repartido entre las lentejas y las hojas de albahaca.",
+    "time": 35,
+    "active": 14,
+    "ingredients": [
+      [
+        700,
+        "g",
+        "lentejas pardinas cocidas y escurridas",
+        116,
+        9,
+        12.2,
+        0.4
+      ],
+      [
+        420,
+        "g",
+        "pechuga de pavo picada",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        450,
+        "g",
+        "berenjena",
+        25,
+        1,
+        2.9,
+        0.2
+      ],
+      [
+        400,
+        "g",
+        "tomate troceado en conserva con su jugo",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        16,
+        "g",
+        "albahaca fresca",
+        23,
+        3.2,
+        1,
+        0.6
+      ],
+      [
+        440,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Lava la berenjena y córtala con piel en dados de 2 cm. Ponlos con el ajo picado y parte del caldo en una cazuela ancha. Tapa y deja cocer a fuego medio 9 minutos.",
+      "Añade el tomate con su jugo y el resto del caldo. Cuando hierva, incorpora la pechuga de pavo picada en porciones pequeñas y sepárala con una espátula.",
+      "Cuece a fuego medio-bajo 10 minutos con la tapa entreabierta. Incorpora las lentejas y deja que se calienten suavemente otros 6 minutos.",
+      "Comprueba que la carne alcance 75 °C por dentro y la berenjena esté tierna. Apaga el fuego, rasga la albahaca con las manos y mézclala con las lentejas."
+    ],
+    "freeze": "Reparte el guiso con una cuchara ancha para conservar los dados de berenjena. Enfría enseguida y congela cada ración fría con su salsa de tomate.",
+    "finish": "Pon la ración descongelada en un cazo tapado a fuego medio-bajo 6–8 minutos. Si las lentejas han absorbido el tomate, agrega agua y mezcla con suavidad hasta alcanzar 75 °C en el centro.",
+    "side": "Pan integral con la miga tostada para acompañar el tomate."
+  },
+  {
+    "id": 279,
+    "name": "Lentejas rojas con pollo al hinojo",
+    "desc": "Las lentejas rojas espesan el caldo hasta formar una crema. El hinojo queda en láminas y el limón realza el sabor de las espinacas.",
+    "time": 36,
+    "active": 14,
+    "ingredients": [
+      [
+        300,
+        "g",
+        "lentejas rojas peladas en seco",
+        352,
+        24.6,
+        52.7,
+        1.1
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        350,
+        "g",
+        "bulbo de hinojo",
+        31,
+        1.2,
+        4.2,
+        0.2
+      ],
+      [
+        220,
+        "g",
+        "espinacas frescas",
+        23,
+        2.9,
+        1.4,
+        0.4
+      ],
+      [
+        0.5,
+        "cdita",
+        "cúrcuma molida",
+        9,
+        0.3,
+        1.3,
+        0.1
+      ],
+      [
+        24,
+        "ml",
+        "zumo de limón",
+        22,
+        0.4,
+        6.6,
+        0.2
+      ],
+      [
+        1200,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Enjuaga las lentejas en un colador fino. Retira los tallos y la base dura del hinojo y corta el bulbo en láminas de medio centímetro.",
+      "Pon a calentar el caldo con el hinojo, la cúrcuma y las lentejas. Cuando empiece a hervir, retira la espuma y cocina a fuego medio-bajo 10 minutos con la tapa entreabierta.",
+      "Añade el pollo en dados de 2 cm y cuece otros 10–12 minutos. Pasa una espátula por el fondo a menudo y vierte agua caliente si las lentejas se espesan demasiado.",
+      "Incorpora las espinacas lavadas y cuece 3 minutos. Comprueba que el centro del pollo alcance 75 °C y las lentejas se deshagan al aplastarlas. Apaga y mezcla con el zumo de limón."
+    ],
+    "freeze": "Al enfriarse, la lenteja roja absorbe bastante caldo. Déjala más fluida de lo que te gustaría en el plato. Enfría en recipientes bajos y congela las porciones frías.",
+    "finish": "Mezcla la ración descongelada con un poco de agua antes de ponerla al fuego. Calienta 7–9 minutos a fuego suave, removiendo desde el fondo hasta que el pollo alcance 75 °C en el centro.",
+    "side": "Arroz blanco cocido para servir junto a la crema de lentejas."
+  },
+  {
+    "id": 280,
+    "name": "Lentejas con albondiguillas de pollo al Jerez",
+    "desc": "Unas albondiguillas pequeñas se cuecen entre setas de ostra y zanahoria. El Jerez perfuma el caldo de las pardinas.",
+    "time": 43,
+    "active": 22,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "lentejas pardinas cocidas y escurridas",
+        116,
+        9,
+        12.2,
+        0.4
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pollo picada",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        28,
+        "g",
+        "copos de avena finos",
+        370,
+        13,
+        59,
+        7
+      ],
+      [
+        300,
+        "g",
+        "setas de ostra",
+        33,
+        3.3,
+        3.8,
+        0.4
+      ],
+      [
+        220,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        80,
+        "ml",
+        "vino de Jerez seco",
+        115,
+        0,
+        1.5,
+        0
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        660,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Mezcla los copos de avena con un poco de caldo frío y deja reposar 5 minutos. Pica la cebolla y corta la zanahoria en dados de 1 cm.",
+      "Pon la cebolla y la zanahoria en una cazuela con un fondo de caldo. Tapa y cuece 8 minutos. Añade las setas en tiras y el Jerez. Cocina destapado a fuego medio 6 minutos.",
+      "Mezcla la avena hidratada con el pollo picado. Con las manos húmedas forma albondiguillas de unos 2,5 cm.",
+      "Vierte el resto del caldo en la cazuela y, cuando hierva, baja el fuego e incorpora las albondiguillas. Cuece tapado 9 minutos sin remover.",
+      "Añade las pardinas escurridas y mueve la cazuela en círculos. Cuece 6–7 minutos más, hasta que el centro de la albondiguilla mayor alcance 75 °C."
+    ],
+    "freeze": "Reparte primero las albondiguillas y las setas. Añade las pardinas y el caldo hasta cubrirlas, enfría rápidamente en táperes bajos y congela en frío.",
+    "finish": "Calienta la ración descongelada 7–9 minutos en un cazo tapado a fuego medio-bajo. Gira las albondiguillas con una cuchara para que el centro de todas alcance 75 °C.",
+    "side": "Unas tiras de pan de centeno tostado para mojar en el caldo."
+  },
+  {
+    "id": 281,
+    "name": "Garbanzos con pollo y alcachofas a la naranja",
+    "desc": "La naranja suaviza el ligero amargor de la alcachofa. Unos garbanzos triturados ligan el caldo de ajo y pimentón.",
+    "time": 34,
+    "active": 12,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        360,
+        "g",
+        "corazones de alcachofa congelados en cuartos",
+        47,
+        3.3,
+        5.1,
+        0.2
+      ],
+      [
+        140,
+        "ml",
+        "zumo de naranja",
+        45,
+        0.7,
+        10.2,
+        0.2
+      ],
+      [
+        1,
+        "cdita",
+        "ralladura de naranja",
+        2,
+        0,
+        0.3,
+        0
+      ],
+      [
+        1,
+        "cdita",
+        "pimentón dulce",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        540,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Enjuaga y escurre los garbanzos. Tritura una parte con el ajo pelado, el pimentón y un poco de caldo hasta conseguir una crema fina.",
+      "Calienta el resto del caldo en una cazuela. Añade las alcachofas congeladas y cuece 5 minutos desde que vuelva el hervor.",
+      "Corta el pollo en dados de 2 cm. Añádelo junto con la crema de garbanzos y el zumo de naranja. Tapa y cocina a fuego suave 7 minutos.",
+      "Incorpora los garbanzos enteros y cuece otros 6–7 minutos. Comprueba que la alcachofa se atraviese con facilidad y el pollo alcance 75 °C en el centro. Añade la ralladura de naranja al apagar el fuego."
+    ],
+    "freeze": "Deja los cuartos de alcachofa enteros y apóyalos sobre los garbanzos sin apretarlos. Cubre con el caldo, enfría pronto y congela el guiso por raciones una vez frío.",
+    "finish": "Calienta la ración descongelada a fuego medio-bajo 7–9 minutos con tapa. Balancea el cazo para soltar la salsa sin romper la alcachofa y comprueba que el pollo llegue a 75 °C en el centro.",
+    "side": "Un poco de arroz integral cocido, servido aparte."
+  },
+  {
+    "id": 282,
+    "name": "Garbanzos con pavo y crema de castañas",
+    "desc": "Las castañas se trituran con el blanco del puerro. Otras quedan en mitades junto a los garbanzos y la pechuga de pavo.",
+    "time": 36,
+    "active": 14,
+    "ingredients": [
+      [
+        700,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        200,
+        "g",
+        "castañas cocidas y peladas",
+        172,
+        2.8,
+        34,
+        1.5
+      ],
+      [
+        280,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        0.5,
+        "cdita",
+        "pimienta negra molida",
+        6,
+        0.2,
+        0.9,
+        0.1
+      ],
+      [
+        720,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Abre el puerro a lo largo y enjuaga entre las capas. Pica la parte blanca y corta la parte verde tierna en aros finos. Parte las castañas por la mitad.",
+      "Pon en la cazuela el blanco del puerro, la pimienta, la mayor parte de las castañas y el caldo. Cocina tapado 12 minutos a fuego medio. Aparta y tritura hasta obtener una crema ligera.",
+      "Vuelve a calentar la crema y añade el pavo en dados de 2 cm y los aros verdes de puerro. Cuece suavemente 7 minutos, removiendo el fondo.",
+      "Incorpora los garbanzos y las castañas reservadas. Deja cocer a fuego bajo otros 6–8 minutos, hasta que la pechuga alcance 75 °C en el centro. Aligera con agua si la crema queda demasiado espesa."
+    ],
+    "freeze": "Deja espacio para añadir crema a cada táper una vez repartidos los garbanzos. Enfría enseguida y congela las porciones frías con las mitades de castaña bien cubiertas.",
+    "finish": "Vierte un poco de agua en el fondo del cazo y añade la ración descongelada. Calienta 7–9 minutos a fuego bajo, mezclando a menudo para que la castaña no se agarre. Comprueba 75 °C en el centro del pavo.",
+    "side": "Una tostada fina de pan integral para acompañar la crema."
+  },
+  {
+    "id": 283,
+    "name": "Garbanzos con albóndigas de pollo en salsa verde",
+    "desc": "Una salsa de guisantes y perejil cubre los garbanzos y las albóndigas. El ajo cocido aporta sabor sin dominar el guiso.",
+    "time": 40,
+    "active": 22,
+    "ingredients": [
+      [
+        640,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pollo picada",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        28,
+        "g",
+        "copos de avena finos",
+        370,
+        13,
+        59,
+        7
+      ],
+      [
+        340,
+        "g",
+        "guisantes congelados",
+        77,
+        5.2,
+        9.1,
+        0.4
+      ],
+      [
+        24,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        680,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Humedece la avena con un poco de caldo frío y deja que se hidrate 5 minutos. Pica el perejil lavado y mezcla parte con el pollo y la avena. Forma bolas de 3 cm con las manos húmedas.",
+      "Calienta el resto del caldo con el ajo laminado. Añade los guisantes congelados y cuece 7–8 minutos desde que vuelva el hervor. Aparta algunos guisantes con una espumadera.",
+      "Retira la cazuela del fuego, añade el perejil restante y tritura. Calienta de nuevo la salsa, incorpora las albóndigas y cuece 9 minutos a fuego bajo con la tapa puesta.",
+      "Da la vuelta a las albóndigas y añade los garbanzos escurridos y los guisantes enteros. Cocina otros 7–8 minutos. Comprueba que la albóndiga más grande alcance 75 °C en el centro."
+    ],
+    "freeze": "Reparte las albóndigas y los garbanzos con abundante salsa. Enfría enseguida en recipientes bajos para evitar que los guisantes sigan cociéndose y congela en frío.",
+    "finish": "Calienta la ración descongelada en un cazo tapado 8–10 minutos a fuego medio-bajo. Gira las albóndigas a media cocción y evita que la salsa verde hierva con fuerza. Comprueba 75 °C en el centro de las albóndigas.",
+    "side": "Pan de hogaza tostado para aprovechar la salsa de guisantes."
+  },
+  {
+    "id": 284,
+    "name": "Garbanzos con pavo al choricero",
+    "desc": "La pulpa de pimiento choricero da al guiso un rojo intenso. Las hebras de pavo se mezclan con el repollo tierno y los garbanzos.",
+    "time": 50,
+    "active": 17,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        350,
+        "g",
+        "repollo limpio",
+        25,
+        1.3,
+        3.3,
+        0.1
+      ],
+      [
+        65,
+        "g",
+        "pulpa de pimiento choricero",
+        38,
+        1.6,
+        5.3,
+        0.6
+      ],
+      [
+        40,
+        "g",
+        "tomate concentrado",
+        82,
+        4.3,
+        14.8,
+        0.5
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        12,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        680,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y el ajo. Ponlos con el tomate concentrado y parte del caldo en una cazuela tapada. Cocina a fuego medio 9 minutos.",
+      "Añade la pulpa de choricero y el resto del caldo. Aparta del fuego y tritura. Corta el repollo en tiras cortas y la pechuga a lo largo en piezas de unos 3 cm de grosor.",
+      "Vuelve a calentar la salsa, añade la carne y el repollo y tapa la cazuela. Cuece a fuego suave 18–22 minutos. Cuando el pavo alcance 75 °C en el centro, pásalo a una fuente limpia.",
+      "Incorpora los garbanzos y deja que se calienten 6 minutos. Mientras tanto, deshilacha el pavo con dos tenedores. Mezcla las hebras y sus jugos con el guiso y deja burbujear 2 minutos más."
+    ],
+    "freeze": "Alterna hebras de pavo y garbanzos en cada recipiente para que la carne no quede expuesta al aire. Cubre con la salsa de choricero, enfría rápido y congela las porciones frías.",
+    "finish": "Calienta la ración descongelada 7–9 minutos en un cazo tapado a fuego medio. Separa las hebras del repollo y del pavo con una cuchara para que toda la ración alcance 75 °C.",
+    "side": "Un poco de pan integral con la corteza crujiente."
+  },
+  {
+    "id": 285,
+    "name": "Alubias blancas con pollo y calabacín al eneldo",
+    "desc": "Las alubias blancas dan al caldo de limón una textura cremosa. Las medias lunas de calabacín y el eneldo se incorporan al final.",
+    "time": 30,
+    "active": 13,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "alubias blancas cocidas y escurridas",
+        139,
+        9.7,
+        18.8,
+        0.4
+      ],
+      [
+        420,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        400,
+        "g",
+        "calabacín",
+        17,
+        1.2,
+        2.1,
+        0.3
+      ],
+      [
+        14,
+        "g",
+        "eneldo fresco",
+        43,
+        3.5,
+        4.9,
+        1.1
+      ],
+      [
+        36,
+        "ml",
+        "zumo de limón",
+        22,
+        0.4,
+        6.6,
+        0.2
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        620,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Ralla la cebolla y ponla con el caldo en una cazuela. Deja cocer tapada 8 minutos a fuego medio. Escurre las alubias y tritura una parte con un poco del caldo caliente en un vaso alto.",
+      "Añade a la cazuela la crema de alubias y el pollo en dados de 2 cm. Cocina a fuego suave 7 minutos mientras lavas el calabacín y lo cortas con piel en medias lunas de 1 cm.",
+      "Incorpora el calabacín y las alubias restantes. Tapa y deja cocer 6–7 minutos, hasta que el calabacín esté hecho pero mantenga su forma y el pollo alcance 75 °C en el centro.",
+      "Pica el eneldo, apaga el fuego e incorpora el zumo de limón y la hierba picada. Mueve la cazuela con suavidad para repartir el aliño."
+    ],
+    "freeze": "Extiende el guiso en recipientes bajos en cuanto esté listo para cortar la cocción del calabacín. Cubre las alubias con su crema y congela tras enfriar rápidamente.",
+    "finish": "Calienta la ración descongelada 6–8 minutos en un cazo tapado a fuego medio-bajo. Mueve el recipiente en lugar de aplastar las medias lunas con la cuchara. Comprueba que el pollo llegue a 75 °C en el centro.",
+    "side": "Unos bastones de pan integral tostado para acompañar el caldo."
+  },
+  {
+    "id": 286,
+    "name": "Judiones con pavo y salsa de boniato",
+    "desc": "La parte rallada del boniato da cuerpo a la salsa de salvia. Los dados quedan enteros entre los judiones y el pavo.",
+    "time": 40,
+    "active": 15,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "judiones de la Granja cocidos y escurridos",
+        74,
+        5.1,
+        9.9,
+        0.4
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        380,
+        "g",
+        "boniato pelado",
+        86,
+        1.6,
+        17.1,
+        0.1
+      ],
+      [
+        1,
+        "cdita",
+        "salvia seca",
+        2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        740,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y ralla una parte del boniato. Corta el resto en dados de 2 cm.",
+      "Pon en la cazuela la cebolla, el boniato rallado, la salvia y el caldo. Cocina tapado 10 minutos a fuego medio. Aparta del fuego y tritura.",
+      "Incorpora los dados de boniato a la crema y cuece 5 minutos. Añade el pavo en trozos de 2 cm y deja hervir suavemente otros 8 minutos. Vigila el fondo y agrega agua si la crema se concentra.",
+      "Desliza los judiones escurridos en la cazuela y calienta 6–7 minutos a fuego bajo. Comprueba que el boniato esté tierno y el pavo alcance 75 °C en el centro."
+    ],
+    "freeze": "Reparte los judiones con un cucharón ancho para que la piel no se abra. Cubre con crema de boniato, enfría enseguida en recipientes bajos y congela las porciones frías.",
+    "finish": "Pon la ración descongelada en un cazo con un chorrito de agua y tapa. Calienta 7–9 minutos a fuego bajo, balanceando el cazo para que se suelte el boniato. Comprueba 75 °C en el centro del pavo.",
+    "side": "Una rebanada de pan de centeno tostada."
+  },
+  {
+    "id": 287,
+    "name": "Alubias pintas con pollo y puerro a la sidra",
+    "desc": "La sidra natural equilibra el dulzor del puerro y los gajos de manzana. Unas pintas machacadas espesan el caldo de pollo.",
+    "time": 38,
+    "active": 15,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "judías pintas cocidas y escurridas",
+        143,
+        9,
+        17.2,
+        0.7
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pollo sin piel",
+        120,
+        22.5,
+        0,
+        2.6
+      ],
+      [
+        240,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        280,
+        "g",
+        "manzana Golden pelada y sin corazón",
+        52,
+        0.3,
+        11.5,
+        0.2
+      ],
+      [
+        180,
+        "ml",
+        "sidra natural seca",
+        42,
+        0,
+        1.9,
+        0
+      ],
+      [
+        540,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Lava el puerro y córtalo en rodajas de 1 cm. Ponlo en la cazuela con un fondo de caldo. Tapa y deja que se ablande 7 minutos a fuego medio.",
+      "Vierte la sidra y deja hervir 5 minutos sin tapa. Aplasta parte de las pintas escurridas con un tenedor y mézclalas con el resto del caldo.",
+      "Añade la mezcla a la cazuela. Cuando empiece a hervir, incorpora el pollo en dados de 2 cm. Baja el fuego y deja cocer 7 minutos.",
+      "Corta la manzana en gajos gruesos. Añádelos con las pintas enteras, tapa y cocina 6–8 minutos más. Apaga en cuanto la manzana esté tierna y la pechuga alcance 75 °C en el centro."
+    ],
+    "freeze": "Acomoda la manzana encima de las pintas y vierte el caldo por encima para conservar los gajos enteros. Enfría rápidamente y congela en cuanto las raciones estén frías.",
+    "finish": "Calienta la ración descongelada 7–9 minutos en un cazo tapado a fuego medio-bajo. Mueve el cazo con suavidad para evitar que los gajos se deshagan. Comprueba que el pollo alcance 75 °C en el centro.",
+    "side": "Pan de espelta tostado para recoger el caldo de sidra."
+  },
+  {
+    "id": 288,
+    "name": "Carillas con pavo y pimientos al romero",
+    "desc": "Las carillas se guisan en tomate troceado con romero. El pimiento amarillo se corta en tiras anchas para que siga jugoso.",
+    "time": 35,
+    "active": 13,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "alubias carillas cocidas y escurridas",
+        116,
+        7.7,
+        14.3,
+        0.5
+      ],
+      [
+        440,
+        "g",
+        "pechuga de pavo fresca",
+        114,
+        23.7,
+        0,
+        1.5
+      ],
+      [
+        320,
+        "g",
+        "pimiento amarillo",
+        27,
+        1,
+        5.4,
+        0.2
+      ],
+      [
+        460,
+        "g",
+        "tomate troceado en conserva con su jugo",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        1,
+        "cdita",
+        "romero seco",
+        3,
+        0.1,
+        0.2,
+        0.2
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        410,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Lava el pimiento, retira las semillas y córtalo en tiras de 1,5 cm de ancho. Lamina el ajo y ponlo con el pimiento y parte del caldo en la cazuela. Tapa y cocina 7 minutos a fuego medio.",
+      "Frota el romero entre los dedos y añádelo con el tomate y su jugo. Incorpora el resto del caldo y deja burbujear 6 minutos sin la tapa.",
+      "Corta la pechuga de pavo en dados de 2 cm y repártelos entre las tiras de pimiento. Tapa y deja cocer a fuego suave 7 minutos.",
+      "Añade las carillas escurridas y cocina otros 6 minutos. Aplasta algunas contra la pared de la cazuela para espesar la salsa y comprueba que la carne alcance 75 °C en el centro."
+    ],
+    "freeze": "Deja el tomate con jugo suficiente para cubrir las carillas y las tiras de pimiento. Reparte en táperes bajos, enfría pronto y congela las porciones frías.",
+    "finish": "Calienta la ración descongelada tapada 6–8 minutos a fuego medio. Añade agua si las carillas han absorbido el jugo del tomate y mueve la cazuela hasta que el pavo llegue a 75 °C en el centro.",
+    "side": "Arroz integral cocido, con unas cucharadas de salsa de tomate del propio guiso."
+  },
+  {
+    "id": 289,
+    "name": "Merluza en crema de puerro, limón y eneldo",
+    "desc": "El puerro se cuece hasta quedar suave y se bate con su propio caldo. El limón y el eneldo perfuman la salsa blanca que cubre los lomos.",
+    "time": 35,
+    "active": 14,
+    "ingredients": [
+      [
+        920,
+        "g",
+        "filetes de merluza congelados al natural",
+        95,
+        16,
+        0.5,
+        3.1
+      ],
+      [
+        420,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        140,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        6,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        480,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ],
+      [
+        30,
+        "ml",
+        "zumo de limón",
+        22,
+        0.4,
+        6.6,
+        0.2
+      ],
+      [
+        10,
+        "g",
+        "eneldo fresco",
+        43,
+        3.5,
+        4.9,
+        1.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Abre los puerros a lo largo y enjuaga entre las capas. Corta la parte blanca en rodajas finas y pica la cebolla y el ajo.",
+      "En una cazuela ancha pon el puerro, el ajo y la cebolla con el caldo. Tapa y deja hervir suavemente 14–16 minutos. Cuando el puerro se rompa al presionarlo, bate fuera del fuego hasta que la crema quede fina.",
+      "Mezcla con la crema el zumo y la mitad del eneldo picado. Corta la merluza en trozos anchos, colócalos en la salsa caliente y báñalos con una cuchara.",
+      "Cuece con tapa a fuego bajo 6–9 minutos según el grosor. Añade el resto del eneldo y mueve la cazuela en círculos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Extiende una capa de crema bajo cada pieza y otra por encima para proteger las lascas. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta la merluza tapada 6–9 minutos a fuego bajo. Si la crema queda muy espesa, vierte una cucharada de agua por el borde y ladea el cazo. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Acompaña con arroz largo cocido aparte para recoger la crema de puerro."
+  },
+  {
+    "id": 290,
+    "name": "Bacalao con garbanzos y acelgas al humo",
+    "desc": "Las pencas de acelga aportan textura y las hojas se funden con el caldo de pimentón ahumado. Unos garbanzos machacados ligan el potaje.",
+    "time": 40,
+    "active": 17,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "lomo de bacalao fresco sin piel ni espinas",
+        82,
+        17.8,
+        0,
+        0.7
+      ],
+      [
+        520,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        340,
+        "g",
+        "acelgas frescas",
+        19,
+        1.8,
+        2.1,
+        0.2
+      ],
+      [
+        180,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1.5,
+        "cdita",
+        "pimentón dulce ahumado",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        680,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Palpa el bacalao para quitar las espinas. Si lo compras congelado al natural, descongélalo la víspera en la nevera siguiendo el envase y pésalo escurrido. Resérvalo en frío. El tiempo de descongelación va aparte.",
+      "Lava las acelgas, corta las pencas en trozos de 1 cm y las hojas en tiras. Pica la cebolla y el ajo. Aclara los garbanzos y déjalos escurrir.",
+      "Cuece las pencas, la cebolla y el ajo en el caldo con tapa durante 12 minutos. Disuelve el pimentón en un cucharón del caldo caliente y aplasta en él una cuarta parte de los garbanzos.",
+      "Devuelve esta pasta a la olla junto con el resto de garbanzos y las hojas. Guisa 5 minutos a fuego medio, removiendo desde el fondo.",
+      "Parte el bacalao en dados grandes. Abre huecos entre los garbanzos y encaja las piezas. Cubre con el caldo y cocina tapado a fuego suave 6–9 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Reparte primero los garbanzos y las acelgas y asienta el bacalao encima con suficiente caldo. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta el potaje tapado 7–10 minutos a fuego medio-bajo. Levanta los garbanzos del fondo con una espátula sin romper el bacalao. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Puedes servirlo tal cual o mojar una rebanada de pan rústico en el caldo."
+  },
+  {
+    "id": 291,
+    "name": "Abadejo con hinojo, tomate y naranja",
+    "desc": "Las láminas de hinojo se ablandan en una salsa de tomate con naranja. La ralladura refuerza el aroma cítrico sin aguar los jugos.",
+    "time": 35,
+    "active": 13,
+    "ingredients": [
+      [
+        880,
+        "g",
+        "filetes de abadejo de Alaska congelados al natural",
+        71,
+        17,
+        0,
+        0.4
+      ],
+      [
+        340,
+        "g",
+        "bulbo de hinojo",
+        31,
+        1.2,
+        4.2,
+        0.2
+      ],
+      [
+        480,
+        "g",
+        "tomate triturado",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        120,
+        "ml",
+        "zumo de naranja",
+        45,
+        0.7,
+        10.2,
+        0.2
+      ],
+      [
+        1,
+        "cdita",
+        "ralladura de naranja",
+        2,
+        0,
+        0.3,
+        0
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        180,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Retira el corazón duro del hinojo y corta el bulbo a lo ancho en láminas finas. Aplasta el ajo. Pon ambos en una sartén honda con el caldo y cocina tapado 8 minutos desde que hierva.",
+      "Añade el tomate y el zumo de naranja. Cuece destapado a fuego medio 9–11 minutos, hasta que el hinojo esté tierno y la salsa cubra el dorso de la cuchara.",
+      "Parte los filetes en dos o tres tramos y coloca los trozos de mayor grosor en el centro de la sartén. Reparte por encima el hinojo y la ralladura, solo de la parte naranja de la piel.",
+      "Tapa y mantén un hervor muy suave 5–8 minutos. Baña el abadejo con el jugo sin darle la vuelta. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Intercala el hinojo entre las piezas de pescado y cúbrelas con la salsa de tomate y naranja. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Templa la salsa en un cazo a fuego bajo y calienta todo tapado entre 6 y 9 minutos. Baña con el jugo las puntas del abadejo que queden al aire. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Una guarnición de arroz integral cocido al momento le da un punto firme."
+  },
+  {
+    "id": 292,
+    "name": "Merluza con lenteja roja, jengibre y brócoli",
+    "desc": "La lenteja roja se deshace hasta formar una salsa dorada. Los arbolitos de brócoli, que entran al final, quedan enteros entre los trozos de pescado.",
+    "time": 40,
+    "active": 15,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "filetes de merluza congelados al natural",
+        95,
+        16,
+        0.5,
+        3.1
+      ],
+      [
+        200,
+        "g",
+        "lentejas rojas peladas en seco",
+        352,
+        24.6,
+        52.7,
+        1.1
+      ],
+      [
+        280,
+        "g",
+        "brócoli limpio",
+        34,
+        2.8,
+        4,
+        0.4
+      ],
+      [
+        140,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        16,
+        "g",
+        "jengibre fresco",
+        80,
+        1.8,
+        15.8,
+        0.8
+      ],
+      [
+        1,
+        "cdita",
+        "cúrcuma molida",
+        9,
+        0.3,
+        1.3,
+        0.1
+      ],
+      [
+        900,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Aclara las lentejas en un colador. Pica la cebolla, ralla el jengibre pelado y divide el brócoli en ramitos pequeños. Pela el tallo y pícalo fino.",
+      "Pon la cebolla, el tallo, las lentejas, el jengibre y la cúrcuma en el caldo. Cuando hierva, baja el fuego y deja cocer 15–18 minutos con la tapa entreabierta. Remueve con frecuencia, sobre todo al final.",
+      "Aplasta las lentejas con una cuchara para que liguen la salsa. Si el surco que deja la cuchara tarda en cerrarse, añade un poco de agua caliente. Corta la merluza en tacos de unos 3 cm.",
+      "Pon los tacos con los ramitos en la cazuela, hundiéndolos ligeramente en la crema. Tapa y deja a fuego bajo 6–9 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Deja la salsa de lentejas algo fluida porque espesa en frío. Reserva brócoli y merluza en cada porción y báñalos con la crema. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Añade un chorrito de agua y calienta tapado 7–9 minutos a fuego medio-bajo. Despega la lenteja del fondo con una espátula ancha. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Prueba con un poco de arroz basmati recién hecho si quieres aumentar los hidratos."
+  },
+  {
+    "id": 293,
+    "name": "Bacalao en salsa de calabaza asada y salvia",
+    "desc": "El horno concentra la calabaza y suaviza el ajo. La crema de salvia envuelve el bacalao y deja a la vista los ramitos de coliflor.",
+    "time": 55,
+    "active": 17,
+    "ingredients": [
+      [
+        840,
+        "g",
+        "lomo de bacalao fresco sin piel ni espinas",
+        82,
+        17.8,
+        0,
+        0.7
+      ],
+      [
+        640,
+        "g",
+        "calabaza pelada",
+        26,
+        1,
+        6,
+        0.1
+      ],
+      [
+        340,
+        "g",
+        "coliflor limpia",
+        25,
+        1.9,
+        3,
+        0.3
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "salvia seca",
+        2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        420,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Palpa el bacalao para quitar las espinas. Si lo compras congelado al natural, descongélalo la víspera en la nevera siguiendo el envase y pésalo escurrido. Resérvalo en frío. El tiempo de descongelación va aparte.",
+      "Calienta el horno a 210 °C. Trocea la calabaza en cubos de 2 cm y extiéndelos en una bandeja con papel de horno. Envuelve el ajo sin pelar en otro trozo de papel de horno bien cerrado.",
+      "Hornea el ajo y la calabaza 24–28 minutos, girando la calabaza a media cocción. Divide la coliflor en ramitos de 2 cm y cocina en el caldo hirviendo 4 minutos. Retira los ramitos y guarda el líquido.",
+      "Exprime la pulpa de ajo y bátela con la calabaza, la salvia desmenuzada y el caldo. Pasa a una cazuela amplia y calienta hasta que aparezcan burbujas pequeñas.",
+      "Introduce el bacalao en porciones de grosor parecido y coloca la coliflor alrededor. Tapa y guisa 7–10 minutos a fuego suave. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Distribuye los ramitos entre las porciones de bacalao y cubre todo con crema de calabaza. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta a fuego bajo con tapa 7–10 minutos. Si la crema se ha separado, recoge un poco con un cucharón y bátela con un tenedor antes de volver a verterla. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Unas tostadas de pan integral quedan bien con el dulzor de la calabaza."
+  },
+  {
+    "id": 294,
+    "name": "Pescadilla en pepitoria de zanahoria y almendra",
+    "desc": "La almendra triturada con zanahoria da cuerpo a esta versión de la pepitoria. El perejil fresco salpica de verde la salsa dorada.",
+    "time": 35,
+    "active": 15,
+    "ingredients": [
+      [
+        880,
+        "g",
+        "filetes de pescadilla congelados al natural",
+        69,
+        16,
+        0,
+        0.6
+      ],
+      [
+        380,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        48,
+        "g",
+        "almendra cruda pelada",
+        579,
+        21.2,
+        9.1,
+        50
+      ],
+      [
+        140,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        12,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        520,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ],
+      [
+        10,
+        "ud",
+        "hebras de azafrán",
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Tuesta las almendras en una sartén seca a fuego medio 2–3 minutos, agitándolas hasta que desprendan aroma. Aparta y deja templar. Infusiona el azafrán en un poco de caldo caliente.",
+      "Pela las zanahorias y córtalas en rodajas de 3 mm. Ponlas en una cazuela con el caldo restante, la cebolla picada y el ajo. Cuece tapado 13–15 minutos, hasta que las rodajas se rompan al aplastarlas.",
+      "Añade el azafrán con su líquido y las almendras. Tritura bien, devuelve la salsa al fuego y extiende la pescadilla cortada en piezas anchas. Dobla las puntas finas para igualar los grosores.",
+      "Baña con la salsa y guisa tapado 5–8 minutos a fuego lento. Espolvorea el perejil lavado y picado en el último minuto. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Evita apilar los filetes. Cubre de salsa los extremos finos y reparte toda la almendra del fondo. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Aligera la salsa con una cucharada de agua y calienta a fuego suave 6–8 minutos, con la tapa puesta y balanceando el cazo para que no se pegue. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Sirve con arroz blanco que puedas mezclar con la salsa de almendra."
+  },
+  {
+    "id": 295,
+    "name": "Lentejas pardinas con merluza y tomillo",
+    "desc": "Los dados de tomate se cuecen con aros de puerro y tomillo. La pardina conserva su piel fina alrededor de las lascas de merluza.",
+    "time": 35,
+    "active": 15,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "filetes de merluza congelados al natural",
+        95,
+        16,
+        0.5,
+        3.1
+      ],
+      [
+        640,
+        "g",
+        "lentejas pardinas cocidas y escurridas",
+        116,
+        9,
+        12.2,
+        0.4
+      ],
+      [
+        260,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        380,
+        "g",
+        "tomate",
+        18,
+        0.9,
+        2.7,
+        0.2
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "tomillo seco",
+        3,
+        0.1,
+        0.3,
+        0.1
+      ],
+      [
+        520,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Lava los puerros y córtalos en aros finos. Pica el ajo y corta los tomates en dados, reservando también el jugo. Escurre las lentejas en un colador.",
+      "Cuece el puerro y el ajo con la mitad del caldo 8 minutos con tapa. Incorpora el tomate con sus jugos y el tomillo y deja reducir destapado 6 minutos.",
+      "Añade las lentejas, el resto del caldo y un poco de sal si hace falta. Deja hervir suavemente 4 minutos. Corta el pescado en tacos anchos y colócalos sobre el guiso.",
+      "Hunde ligeramente la merluza en el caldo y tapa. Deja que se cocine con un hervor lento 6–9 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Saca la merluza con una espumadera y rodéala con las pardinas y el caldo de puerro. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Recalienta tapado a fuego medio-bajo 7–10 minutos. Separa las lentejas del fondo con una cuchara y evita atravesar las piezas de pescado. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Las lentejas ya aportan hidratos. Si te apetece, añade una tostada fina al servir."
+  },
+  {
+    "id": 296,
+    "name": "Merluza agridulce con pasas y aceitunas",
+    "desc": "El vinagre de Jerez aviva el tomate, las pasas se hinchan en la salsa y las aceitunas verdes aportan el contrapunto salado.",
+    "time": 35,
+    "active": 14,
+    "ingredients": [
+      [
+        920,
+        "g",
+        "filetes de merluza congelados al natural",
+        95,
+        16,
+        0.5,
+        3.1
+      ],
+      [
+        640,
+        "g",
+        "tomate triturado",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        200,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        60,
+        "g",
+        "pasas moscatel sin semillas",
+        321,
+        2.9,
+        73,
+        1
+      ],
+      [
+        80,
+        "g",
+        "aceitunas verdes sin hueso escurridas",
+        145,
+        1,
+        0.5,
+        15.3
+      ],
+      [
+        25,
+        "ml",
+        "vinagre de Jerez",
+        19,
+        0,
+        0.3,
+        0
+      ],
+      [
+        1,
+        "cdita",
+        "orégano seco",
+        3,
+        0.1,
+        0.3,
+        0.1
+      ],
+      [
+        160,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Calienta el caldo y remoja en él las pasas 8 minutos. Corta las aceitunas en aros y pica muy fina la cebolla.",
+      "Escurre las pasas y cuece la cebolla en el líquido del remojo durante 8 minutos con tapa. Añade el tomate, el vinagre, las pasas y el orégano.",
+      "Guisa destapado 8 minutos hasta que la salsa tenga cuerpo. Agrega las aceitunas y prueba antes de salar. Divide los filetes en porciones de grosor similar.",
+      "Acomoda la merluza en la salsa y báñala con el tomate de los bordes. Tapa y deja a fuego suave 6–9 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Distribuye las pasas y los aros de aceituna con la salsa alrededor del pescado. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta la ración tapada 6–9 minutos a fuego bajo, añadiendo un poco de agua si las pasas han absorbido el líquido. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Sirve con arroz largo sin condimentar para equilibrar la salsa agridulce."
+  },
+  {
+    "id": 297,
+    "name": "Abadejo en curry de espinacas y guisantes",
+    "desc": "La salsa verde se hace con espinacas y una parte de los guisantes. El resto de los granos queda entero para dar contraste al pescado.",
+    "time": 30,
+    "active": 13,
+    "ingredients": [
+      [
+        800,
+        "g",
+        "filetes de abadejo de Alaska congelados al natural",
+        71,
+        17,
+        0,
+        0.4
+      ],
+      [
+        340,
+        "g",
+        "espinacas frescas",
+        23,
+        2.9,
+        1.4,
+        0.4
+      ],
+      [
+        400,
+        "g",
+        "guisantes congelados",
+        77,
+        5.2,
+        9.1,
+        0.4
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        12,
+        "g",
+        "jengibre fresco",
+        80,
+        1.8,
+        15.8,
+        0.8
+      ],
+      [
+        2,
+        "cdita",
+        "curry en polvo",
+        7,
+        0.3,
+        0.6,
+        0.3
+      ],
+      [
+        450,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Pica la cebolla, ralla el jengibre y mézclalos en una cazuela con el caldo y el curry. Tapa y cocina 8 minutos desde que rompa a hervir.",
+      "Cuece los guisantes en este caldo siguiendo el tiempo del envase. Retira la mitad con una espumadera. Añade las espinacas lavadas por tandas y deja que se ablanden 2 minutos.",
+      "Bate la mezcla hasta que quede homogénea. Pasa por un colador si la piel de los guisantes se nota demasiado. Lleva de nuevo al fuego y añade el abadejo en porciones anchas.",
+      "Devuelve los guisantes enteros a la cazuela. Tapa y mantén la salsa apenas burbujeando 5–8 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Reparte los guisantes entre los trozos de abadejo y extiende la salsa verde por encima. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta con tapa a fuego medio-bajo 6–9 minutos. Remueve la salsa alrededor de los filetes para que las espinacas no se agarren. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Acompaña con arroz basmati recién cocido."
+  },
+  {
+    "id": 298,
+    "name": "Pescadilla con alubias negras, lima y cilantro",
+    "desc": "El caldo rojo lleva pimiento en dados y un poco de alubia triturada. El zumo de lima y el cilantro refrescan la cazuela.",
+    "time": 35,
+    "active": 15,
+    "ingredients": [
+      [
+        720,
+        "g",
+        "filetes de pescadilla congelados al natural",
+        69,
+        16,
+        0,
+        0.6
+      ],
+      [
+        520,
+        "g",
+        "alubias negras cocidas y escurridas",
+        132,
+        8.9,
+        15,
+        0.5
+      ],
+      [
+        280,
+        "g",
+        "pimiento rojo",
+        31,
+        1,
+        3.9,
+        0.3
+      ],
+      [
+        360,
+        "g",
+        "tomate triturado",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        25,
+        "ml",
+        "zumo de lima",
+        25,
+        0.4,
+        8,
+        0.1
+      ],
+      [
+        12,
+        "g",
+        "cilantro fresco",
+        23,
+        2.1,
+        0.9,
+        0.5
+      ],
+      [
+        360,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Lava el pimiento y quita las semillas. Córtalo en dados pequeños, pica el ajo y cuece ambos con el caldo durante 9 minutos con tapa.",
+      "Tritura una cuarta parte de las alubias escurridas con el tomate. Añade a la cazuela junto con las alubias restantes y guisa 7 minutos a fuego medio, removiendo desde el fondo.",
+      "Separa los tallos finos del cilantro lavado, pícalos y agrégalos a las alubias. Corta la pescadilla en tramos y acomódalos en huecos entre las legumbres.",
+      "Cocina tapado a fuego lento 5–8 minutos. Añade el zumo de lima y las hojas picadas en el último minuto, repartiendo el caldo con una cuchara. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Reparte primero los granos y los dados de pimiento. Coloca la pescadilla en el centro y baña las piezas con el caldo. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta 7–9 minutos con tapa y a fuego medio-bajo. Añade un chorrito de agua y mueve la cazuela por las asas si el caldo se ha espesado. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Una tortilla de maíz caliente sirve para recoger las alubias."
+  },
+  {
+    "id": 299,
+    "name": "Merluza con judías verdes en salsa de azafrán",
+    "desc": "La cebolla batida con azafrán forma una salsa amarilla sedosa. Las judías cortadas al bies se reparten entre las piezas de merluza.",
+    "time": 40,
+    "active": 15,
+    "ingredients": [
+      [
+        880,
+        "g",
+        "filetes de merluza congelados al natural",
+        95,
+        16,
+        0.5,
+        3.1
+      ],
+      [
+        360,
+        "g",
+        "judías verdes redondas frescas",
+        31,
+        1.8,
+        4.3,
+        0.2
+      ],
+      [
+        380,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        6,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        16,
+        "ud",
+        "hebras de azafrán",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        560,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "La víspera, descongela el pescado en la nevera según las indicaciones del envase. Pésalo escurrido, retira las espinas y mantenlo en frío. El tiempo de descongelación va aparte.",
+      "Corta las cebollas en láminas muy finas y aplasta los ajos. Desmenuza las hebras de azafrán en una taza y vierte sobre ellas un cucharón del caldo caliente.",
+      "Cuece la cebolla y el ajo con el resto del caldo 15–17 minutos con tapa. Mientras tanto, despunta las judías lavadas y córtalas al bies en trozos de unos 3 cm.",
+      "Bate la cebolla con la infusión de azafrán hasta obtener una salsa lisa. Devuélvela al fuego con las judías y cocina 5 minutos desde que vuelva a hervir.",
+      "Coloca la merluza en trozos anchos sobre las judías y cubre con salsa. Guisa tapado 6–9 minutos a fuego bajo, hasta que las judías queden tiernas. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Coloca una cama de judías bajo cada porción y vierte el caldo de azafrán por encima de la merluza. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Recalienta en un cazo tapado 6–9 minutos a fuego bajo. Levanta las judías con una espátula para que circule la salsa. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Prueba con una rebanada de pan de centeno tostado."
+  },
+  {
+    "id": 300,
+    "name": "Bacalao con crema de alubias y cintas de puerro",
+    "desc": "La mitad de las alubias se convierte en una crema espesa. El puerro se corta a lo largo para formar cintas suaves sobre el bacalao.",
+    "time": 35,
+    "active": 14,
+    "ingredients": [
+      [
+        660,
+        "g",
+        "lomo de bacalao fresco sin piel ni espinas",
+        82,
+        17.8,
+        0,
+        0.7
+      ],
+      [
+        600,
+        "g",
+        "alubias blancas cocidas y escurridas",
+        139,
+        9.7,
+        18.8,
+        0.4
+      ],
+      [
+        300,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "pimentón dulce ahumado",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        580,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Palpa el bacalao para quitar las espinas. Si lo compras congelado al natural, descongélalo la víspera en la nevera siguiendo el envase y pésalo escurrido. Resérvalo en frío. El tiempo de descongelación va aparte.",
+      "Abre y lava los puerros. Divide la parte blanca en tramos de unos 6 cm y corta cada tramo en tiras estrechas. Pica el ajo y enjuaga las alubias.",
+      "Cuece el puerro y el ajo en el caldo durante 10 minutos con tapa. Saca las cintas con pinzas y tritura el ajo y el caldo con la mitad de las alubias.",
+      "Mezcla la crema con el pimentón y las alubias enteras. Recupera el hervor a fuego bajo y cocina 4 minutos. Añade un poco de agua si la crema queda demasiado espesa.",
+      "Forma huecos en la crema y coloca dentro las piezas de bacalao. Reparte las cintas por encima, tapa y cocina a fuego suave 7–10 minutos. Comprueba que el centro del trozo más grueso alcance 75 °C y permanezca por encima de 70 °C al menos 2 minutos."
+    ],
+    "freeze": "Extiende la crema por el fondo y los lados del envase para mantener el bacalao cubierto. Reparte también las cintas de puerro. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Aligera con una cucharada de agua. Calienta tapado a fuego bajo 7–10 minutos, removiendo solo la crema que rodea las piezas. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Las alubias hacen de guarnición. Un poco de pan tostado aporta un contraste crujiente."
+  },
+  {
+    "id": 301,
+    "name": "Ternera al chocolate negro con cebollitas y portobello",
+    "desc": "Una pequeña cantidad de chocolate negro acaba de ligar los jugos de la aguja. Las cebollitas se mantienen enteras junto a los cuartos de portobello.",
+    "time": 130,
+    "active": 21,
+    "ingredients": [
+      [
+        780,
+        "g",
+        "aguja de ternera sin grasa visible",
+        122,
+        21.1,
+        0,
+        4.2
+      ],
+      [
+        300,
+        "g",
+        "champiñones portobello",
+        22,
+        2.1,
+        2.6,
+        0.4
+      ],
+      [
+        260,
+        "g",
+        "cebollitas perla peladas",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        16,
+        "g",
+        "chocolate negro 85 %",
+        590,
+        11,
+        19,
+        51
+      ],
+      [
+        38,
+        "g",
+        "tomate concentrado",
+        82,
+        4.3,
+        14.8,
+        0.5
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "cdita",
+        "tomillo seco",
+        3,
+        0.1,
+        0.3,
+        0.1
+      ],
+      [
+        720,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Retira la grasa visible de la aguja y córtala en dados de unos 3 cm. Disuelve el concentrado en el caldo, añade el ajo machacado y el tomillo y pon a hervir.",
+      "Incorpora la carne. Cuando recupere el hervor, quita la espuma superficial, baja el fuego y tapa. Guisa 75–90 minutos, comprobando cada media hora que los dados sigan casi cubiertos.",
+      "Limpia los portobello y córtalos en cuartos. Añade las cebollitas enteras y los hongos. Deja cocer con la tapa entreabierta 20–25 minutos. La aguja debe ceder al tenedor y superar los 75 °C en el centro. Si sigue dura, añade agua caliente y prolonga la cocción.",
+      "Aparta del fuego y disuelve el chocolate picado en un cucharón del jugo caliente. Vierte la mezcla poco a poco sobre la carne, mueve la cazuela hasta que la salsa brille y ajusta la sal."
+    ],
+    "freeze": "Reparte las cebollitas y los champiñones con los dados de aguja y cubre la carne con su jugo oscuro. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta a fuego bajo con tapa 8–11 minutos, sin hervir a borbotones. Mueve la cazuela para que el chocolate se integre en el fondo. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Un arroz blanco sencillo absorbe la salsa de chocolate y tomillo."
+  },
+  {
+    "id": 302,
+    "name": "Ternera deshilachada con alubias rojas y repollo",
+    "desc": "El morcillo se separa en hebras gruesas que se enredan con las tiras de repollo. La alubia roja da cuerpo al caldo ahumado.",
+    "time": 155,
+    "active": 23,
+    "ingredients": [
+      [
+        620,
+        "g",
+        "morcillo de ternera sin hueso",
+        126,
+        21.7,
+        0,
+        4.4
+      ],
+      [
+        600,
+        "g",
+        "alubias rojas cocidas y escurridas",
+        127,
+        8.7,
+        16.4,
+        0.5
+      ],
+      [
+        360,
+        "g",
+        "repollo limpio",
+        25,
+        1.3,
+        3.3,
+        0.1
+      ],
+      [
+        200,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        2,
+        "cdita",
+        "pimentón dulce ahumado",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        880,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Divide el morcillo en piezas de unos 5 cm, cortando transversalmente a la fibra. Ponlo con la cebolla picada, el ajo y el caldo en una olla. Calienta hasta que hierva y retira la espuma.",
+      "Disuelve el pimentón en el caldo. Cocina a fuego muy lento con tapa 105–120 minutos. Añade agua caliente si hace falta. La carne debe superar los 75 °C por dentro y separarse al tirar con dos tenedores.",
+      "Saca el morcillo y reserva tapado con un poco de jugo. Retira los nervios más gruesos del repollo, córtalo en cintas de 1 cm y cuécelo 12 minutos en el caldo.",
+      "Deshilacha la carne y devuélvela a la olla junto con las alubias escurridas. Aplasta un cucharón de alubias contra la pared de la olla y deja hervir suavemente otros 7 minutos."
+    ],
+    "freeze": "Mezcla las hebras con el repollo y reparte por encima el caldo de alubias para que la carne no se seque. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta en un cazo tapado 7–10 minutos a fuego medio. Separa las hebras con dos tenedores y agrega agua si apenas queda caldo. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Puedes tomarlo como plato de cuchara o acompañarlo con pan de maíz."
+  },
+  {
+    "id": 303,
+    "name": "Lomo de cerdo en crema de pera y apionabo",
+    "desc": "El apionabo aporta un toque de nuez a la crema de pera. Los medallones se cuecen al final para que el lomo conserve el jugo.",
+    "time": 45,
+    "active": 17,
+    "ingredients": [
+      [
+        700,
+        "g",
+        "lomo de cerdo fresco sin grasa visible",
+        143,
+        21.4,
+        0,
+        6.1
+      ],
+      [
+        340,
+        "g",
+        "pera pelada y sin corazón",
+        57,
+        0.4,
+        12.1,
+        0.1
+      ],
+      [
+        400,
+        "g",
+        "apionabo pelado",
+        42,
+        1.5,
+        7.4,
+        0.3
+      ],
+      [
+        120,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        0.5,
+        "cdita",
+        "romero seco",
+        3,
+        0.1,
+        0.2,
+        0.2
+      ],
+      [
+        480,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y corta el apionabo pelado en cubitos de 1 cm. Pon ambos en el caldo con el romero. Cocina tapado 14 minutos desde el primer hervor.",
+      "Añade la pera pelada en láminas y cuece otros 8–10 minutos. Cuando el apionabo esté blando, tritura con el caldo hasta obtener una crema que caiga con facilidad del cucharón.",
+      "Quita la grasa del lomo y corta medallones de 1,5 cm. Extiende la crema en una sartén honda y lleva a ebullición suave. Acomoda las piezas en una sola capa.",
+      "Tapa, cocina a fuego bajo 4 minutos, gira los medallones y sigue 3–6 minutos más según el grosor. Comprueba que la carne llegue a 75 °C en el centro y retírala del fuego."
+    ],
+    "freeze": "Separa los medallones con cucharadas de crema de pera y cubre también la pieza superior. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Recalienta con tapa a fuego bajo 7–9 minutos. Da la vuelta a los medallones una vez para bañarlos bien en la crema. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Sirve con unas rebanadas finas de pan de centeno."
+  },
+  {
+    "id": 304,
+    "name": "Cerdo desmigado con calabaza y alubias negras",
+    "desc": "La calabaza se deshace en el mismo caldo en el que se cocina la paleta. La salsa espesa atrapa las hebras de cerdo y los granos negros.",
+    "time": 135,
+    "active": 21,
+    "ingredients": [
+      [
+        590,
+        "g",
+        "magro de paleta de cerdo sin hueso",
+        148,
+        19.6,
+        0,
+        7.1
+      ],
+      [
+        540,
+        "g",
+        "alubias negras cocidas y escurridas",
+        132,
+        8.9,
+        15,
+        0.5
+      ],
+      [
+        580,
+        "g",
+        "calabaza pelada",
+        26,
+        1,
+        6,
+        0.1
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1.5,
+        "cdita",
+        "pimentón dulce ahumado",
+        6,
+        0.3,
+        0.5,
+        0.3
+      ],
+      [
+        700,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Retira la grasa visible de la paleta y corta la carne en trozos de 4 cm. Ponlos con la cebolla en gajos, los ajos, el pimentón y el caldo. Al hervir, retira la espuma y tapa.",
+      "Mantén un hervor muy suave 65–75 minutos. Vigila que siempre haya líquido en el fondo. Incorpora la calabaza en trozos de 2 cm y cuece 25–30 minutos más.",
+      "La paleta debe llegar a 75 °C y deshilacharse sin esfuerzo. Si sigue firme, prolonga la cocción. Retírala y desmígala con dos tenedores. Bate la calabaza con el caldo y la cebolla.",
+      "Incorpora las alubias escurridas y la paleta desmigada. Cuece a fuego bajo 6–8 minutos removiendo con suavidad para mantener los granos enteros."
+    ],
+    "freeze": "Hunde las hebras de paleta bajo la crema de calabaza y deja las alubias repartidas entre las capas. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta tapado a fuego medio-bajo 7–10 minutos. Añade un chorrito de agua y arrastra el fondo con una espátula para mezclar la salsa. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Una tortilla de maíz caliente va bien para recoger el cerdo desmigado."
+  },
+  {
+    "id": 305,
+    "name": "Albóndigas de ternera en salsa de zanahoria y alubias",
+    "desc": "La alubia blanca triturada vuelve cremosa la zanahoria. La miga húmeda ayuda a que las albóndigas de ternera magra se mantengan jugosas.",
+    "time": 50,
+    "active": 25,
+    "ingredients": [
+      [
+        680,
+        "g",
+        "carne picada de ternera (5 % de grasa)",
+        137,
+        21.4,
+        0,
+        5
+      ],
+      [
+        300,
+        "g",
+        "alubias blancas cocidas y escurridas",
+        139,
+        9.7,
+        18.8,
+        0.4
+      ],
+      [
+        420,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        140,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        55,
+        "g",
+        "miga de pan",
+        265,
+        8.5,
+        46.7,
+        3.2
+      ],
+      [
+        12,
+        "g",
+        "perejil fresco",
+        36,
+        3,
+        3,
+        0.8
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        660,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Pela y corta las zanahorias en rodajas finas. Reserva un chorrito de caldo frío para empapar la miga. Cuece la zanahoria y la cebolla picada con el resto del caldo en una cazuela tapada durante 16–18 minutos.",
+      "Mientras tanto mezcla la ternera con la miga húmeda, el ajo rallado y la mitad del perejil picado. Con las manos limpias y húmedas forma albóndigas de unos 3 cm. Déjalas en la nevera y lava los utensilios usados con la carne cruda.",
+      "Añade las alubias escurridas a la zanahoria, cuece 4 minutos y tritura hasta obtener una salsa lisa. Si la cuchara deja surcos profundos, aligera con agua caliente.",
+      "Cuando vuelva a burbujear, coloca las albóndigas en una capa. Tapa y deja a fuego lento 12–16 minutos, girándolas a mitad de cocción. Comprueba que la más grande llegue a 75 °C en el centro. Añade el resto del perejil."
+    ],
+    "freeze": "Reparte las albóndigas sin apretarlas y llena los huecos con la crema de zanahoria y alubias. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta la crema y las albóndigas tapadas a fuego medio-bajo durante 8–11 minutos. Gira cada pieza para que se caliente de manera uniforme. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Puedes añadir macarrones recién cocidos al servir."
+  },
+  {
+    "id": 306,
+    "name": "Morcillo con garbanzos y berza en caldo de tomate",
+    "desc": "Las hojas de berza se cortan en tiras y se guisan en el caldo de morcillo. Una cucharada de garbanzo machacado espesa cada plato.",
+    "time": 145,
+    "active": 19,
+    "ingredients": [
+      [
+        600,
+        "g",
+        "morcillo de ternera sin hueso",
+        126,
+        21.7,
+        0,
+        4.4
+      ],
+      [
+        520,
+        "g",
+        "garbanzos cocidos y escurridos",
+        164,
+        8.9,
+        19.8,
+        2.6
+      ],
+      [
+        320,
+        "g",
+        "hojas de berza sin nervios gruesos",
+        32,
+        3,
+        1.4,
+        0.6
+      ],
+      [
+        420,
+        "g",
+        "tomate triturado",
+        24,
+        1.1,
+        3.9,
+        0.2
+      ],
+      [
+        10,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1,
+        "ud",
+        "hoja de laurel",
+        1,
+        0,
+        0.1,
+        0
+      ],
+      [
+        800,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Corta el morcillo en cubos de 3 cm. Cúbrelo con el caldo, el ajo partido y el laurel. Lleva a ebullición, retira la espuma y cuece con tapa a fuego bajo 80–95 minutos.",
+      "Lava la berza, quita los nervios gruesos y apila las hojas para cortarlas en cintas finas. Incorpóralas al guiso con el tomate y cuece 22–26 minutos, hasta que la carne supere los 75 °C y esté tierna al pincharla.",
+      "Retira el laurel. Machaca un cuarto de los garbanzos con el ajo cocido y un poco de caldo hasta obtener una pasta.",
+      "Mezcla la pasta con el guiso y añade los garbanzos enteros escurridos. Deja cocer otros 7–9 minutos a fuego suave. Prueba de sal y comprueba que la berza esté tierna."
+    ],
+    "freeze": "Coloca la carne en el centro de la ración y vierte los garbanzos, la berza y suficiente caldo sobre los dados. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Lleva el potaje a hervor suave con tapa 8–11 minutos. Remueve la berza desde el fondo y añade un poco de agua si se ha espesado demasiado. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "El garbanzo aporta hidratos. Si te apetece, añade una tostada de pan rústico."
+  },
+  {
+    "id": 307,
+    "name": "Carrilleras con lombarda y manzana a la sidra",
+    "desc": "La lombarda se vuelve muy tierna en los jugos de la carrillera. La manzana rallada da brillo a la salsa morada de sidra.",
+    "time": 155,
+    "active": 21,
+    "ingredients": [
+      [
+        640,
+        "g",
+        "carrilleras de cerdo sin hueso ni grasa exterior",
+        142,
+        20.1,
+        0,
+        6.3
+      ],
+      [
+        520,
+        "g",
+        "col lombarda",
+        31,
+        1.4,
+        5.3,
+        0.2
+      ],
+      [
+        260,
+        "g",
+        "manzana Golden pelada y sin corazón",
+        52,
+        0.3,
+        11.5,
+        0.2
+      ],
+      [
+        250,
+        "ml",
+        "sidra natural seca",
+        42,
+        0,
+        1.9,
+        0
+      ],
+      [
+        160,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        20,
+        "ml",
+        "vinagre de manzana",
+        21,
+        0,
+        0.9,
+        0
+      ],
+      [
+        540,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Retira las telillas y la grasa exterior de las carrilleras. Colócalas en una cazuela ajustada con la cebolla en tiras y la sidra. Deja hervir destapado 5 minutos.",
+      "Agrega el caldo hasta casi cubrirlas. Tapa y deja a fuego muy bajo 80–90 minutos. Gira las piezas de vez en cuando y añade un poco de agua si hace falta.",
+      "Retira el tronco de la lombarda y córtala muy fina. Ralla la manzana y mezcla con el vinagre. Añade ambas a la cazuela y cocina tapado 35–45 minutos más.",
+      "La carne debe superar los 75 °C en el centro y dejar entrar un tenedor sin resistencia. Si hace falta, cuece algo más. Retira las carrilleras, aplasta la manzana contra el fondo y deja reducir el jugo 4 minutos antes de devolver la carne."
+    ],
+    "freeze": "Forma un lecho de lombarda y manzana y apoya las carrilleras sobre él. Cúbrelas con los jugos de sidra. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta la carne con tapa a fuego bajo 9–12 minutos. Al empezar a fundirse el jugo, gira las carrilleras y riega la superficie. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Un arroz integral sencillo contrasta con la lombarda melosa."
+  },
+  {
+    "id": 308,
+    "name": "Redondo de ternera con naranja y aceitunas verdes",
+    "desc": "El redondo se corta en lonchas finas y vuelve a la cazuela con cintas de zanahoria. Las aceitunas equilibran la salsa de naranja.",
+    "time": 115,
+    "active": 25,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "redondo de ternera sin grasa visible",
+        121,
+        22.5,
+        0,
+        3.4
+      ],
+      [
+        240,
+        "ml",
+        "zumo de naranja",
+        45,
+        0.7,
+        10.2,
+        0.2
+      ],
+      [
+        100,
+        "g",
+        "aceitunas verdes sin hueso escurridas",
+        145,
+        1,
+        0.5,
+        15.3
+      ],
+      [
+        280,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        220,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        640,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Pica la cebolla y el ajo. Con un pelador saca cintas de la mitad de la zanahoria y resérvalas. Corta el resto en rodajas. Coloca el redondo limpio en una cazuela estrecha con las rodajas, la cebolla, el ajo y el caldo.",
+      "Cuando empiece a hervir, tapa y cocina a fuego muy bajo 60–80 minutos, girando la pieza cada 20 minutos. Añade agua caliente si es necesario. Comprueba con una sonda que la parte central alcance 75 °C y que la carne esté tierna.",
+      "Deja reposar la carne tapada 10 minutos. Bate las verduras con el jugo, incorpora el zumo y reduce destapado 6 minutos. Agrega las cintas y las aceitunas en rodajas y guisa 3 minutos más.",
+      "Corta el redondo en lonchas finas en sentido contrario a las fibras. Devuelve las lonchas y sus jugos a la cazuela y baña con la salsa caliente durante 2 minutos."
+    ],
+    "freeze": "Intercala la salsa entre las lonchas para que no se peguen. Reparte las cintas y las aceitunas antes de cubrir con el resto de jugo. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Coloca las lonchas y la salsa en una sartén tapada a fuego bajo 6–9 minutos. Separa las lonchas con pinzas a mitad del calentamiento. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Acompaña con pan integral para mojar en el jugo de naranja."
+  },
+  {
+    "id": 309,
+    "name": "Ternera en crema de apio con castañas y salvia",
+    "desc": "El puerro y el apio se trituran con los jugos de la aguja. Las castañas enteras o en mitades se bañan en esta crema con un toque de salvia.",
+    "time": 125,
+    "active": 20,
+    "ingredients": [
+      [
+        740,
+        "g",
+        "aguja de ternera sin grasa visible",
+        122,
+        21.1,
+        0,
+        4.2
+      ],
+      [
+        300,
+        "g",
+        "castañas cocidas y peladas al natural",
+        172,
+        4.1,
+        33,
+        1.5
+      ],
+      [
+        240,
+        "g",
+        "apio",
+        14,
+        0.7,
+        1.4,
+        0.2
+      ],
+      [
+        200,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        0.5,
+        "cdita",
+        "salvia seca",
+        2,
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        760,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Limpia el puerro entre las capas y pícalo con el ajo. Retira las hebras gruesas del apio, corta los tallos en medias lunas y reserva la mitad para el final.",
+      "Pon la aguja limpia en dados de 3 cm con el caldo, el puerro, la salvia, el ajo y la mitad del apio. Lleva a ebullición, retira la espuma y cocina a fuego muy suave 75–90 minutos con tapa.",
+      "Añade el apio reservado y deja cocer 12–15 minutos. La aguja debe superar los 75 °C y deshacerse al presionarla con un tenedor. Si hace falta, prolonga la cocción.",
+      "Retira los dados de carne y unas rodajas de apio. Tritura las verduras restantes con la mitad del caldo y añade el resto poco a poco. Incorpora las castañas cocidas en mitades, la carne y las rodajas reservadas. Cuece otros 5–7 minutos a fuego bajo, removiendo desde el fondo."
+    ],
+    "freeze": "Deja la salsa un poco suelta para compensar el almidón de la castaña. Reparte las mitades entre los dados y cubre con la crema. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Añade una cucharada de agua. Calienta tapado a fuego bajo 8–10 minutos y mezcla la crema con movimientos suaves para conservar los trozos de castaña. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Las castañas hacen de guarnición. Prueba con judías verdes al vapor si quieres añadir verdura."
+  },
+  {
+    "id": 310,
+    "name": "Lomo guisado con ciruelas y almendras",
+    "desc": "Las ciruelas ablandadas en el caldo enriquecen la salsa de cebolla. Unas láminas de almendra se mezclan con las tiras de lomo.",
+    "time": 40,
+    "active": 17,
+    "ingredients": [
+      [
+        640,
+        "g",
+        "lomo de cerdo fresco sin grasa visible",
+        143,
+        21.4,
+        0,
+        6.1
+      ],
+      [
+        100,
+        "g",
+        "ciruelas pasas sin hueso",
+        240,
+        2.2,
+        56.8,
+        0.4
+      ],
+      [
+        12,
+        "g",
+        "almendra laminada",
+        579,
+        21.2,
+        9.1,
+        50
+      ],
+      [
+        340,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        20,
+        "ml",
+        "vinagre de manzana",
+        21,
+        0,
+        0.9,
+        0
+      ],
+      [
+        0.5,
+        "cdita",
+        "pimienta negra molida",
+        6,
+        0.2,
+        0.9,
+        0.1
+      ],
+      [
+        480,
+        "ml",
+        "caldo de pollo desgrasado y bajo en sal",
+        5,
+        0.5,
+        0.5,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Tuesta las almendras 1–2 minutos en una sartén seca, moviéndolas a menudo. Retíralas. Corta la cebolla en juliana fina y parte las ciruelas por la mitad.",
+      "Cuece la cebolla con el caldo, el vinagre y la pimienta 14 minutos con tapa. Incorpora las ciruelas y cocina otros 6 minutos. Tritura un tercio de la salsa con algo de cebolla y ciruela y devuelve al fuego.",
+      "Retira la grasa del lomo y córtalo a través de la fibra en tiras de unos 2 cm de ancho. Introdúcelas en la salsa burbujeante separando unas de otras.",
+      "Tapa y guisa a fuego bajo 6–9 minutos, removiendo a mitad de cocción. Comprueba que la tira más gruesa llegue a 75 °C en el centro. Añade las almendras laminadas y retira del fuego."
+    ],
+    "freeze": "Reparte las ciruelas con las almendras y sumerge las tiras de cerdo en la salsa de cebolla. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Recalienta con tapa a fuego bajo 6–9 minutos. Separa las tiras cuando se afloje la salsa y añade un poco de agua si las ciruelas han absorbido el jugo. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Sirve con arroz largo para aprovechar la salsa de ciruela."
+  },
+  {
+    "id": 311,
+    "name": "Ternera a la mostaza con puerro y coliflor",
+    "desc": "Unos ramitos de coliflor triturados dan cremosidad al caldo sin usar nata. Los granos de mostaza quedan visibles entre los aros de puerro.",
+    "time": 125,
+    "active": 19,
+    "ingredients": [
+      [
+        760,
+        "g",
+        "aguja de ternera sin grasa visible",
+        122,
+        21.1,
+        0,
+        4.2
+      ],
+      [
+        300,
+        "g",
+        "puerro limpio",
+        61,
+        1.5,
+        12.4,
+        0.3
+      ],
+      [
+        480,
+        "g",
+        "coliflor limpia",
+        25,
+        1.9,
+        3,
+        0.3
+      ],
+      [
+        44,
+        "g",
+        "mostaza a la antigua",
+        150,
+        7,
+        6,
+        10
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        760,
+        "ml",
+        "caldo de ternera desgrasado y bajo en sal",
+        6,
+        1,
+        0.5,
+        0
+      ]
+    ],
+    "steps": [
+      "Lava el puerro y corta en aros, reservando un tercio de la parte blanca. Trocea la aguja limpia en dados de 3 cm y ponla con el resto del puerro, el ajo y el caldo en una cazuela.",
+      "Lleva a ebullición, retira la espuma y tapa. Guisa a fuego lento 80–95 minutos, reponiendo agua caliente si es necesario. Espera a que la carne llegue a 75 °C en el centro y ceda al tenedor.",
+      "Separa la coliflor en ramitos, añade a la olla junto con el puerro reservado y cuece 9–12 minutos. Saca la mitad de la coliflor con un cucharón del caldo y bátela hasta dejarla lisa.",
+      "Mezcla la mostaza con la crema de coliflor y viértela sobre el guiso. Cocina 3 minutos a fuego lento, moviendo la cazuela por las asas para no deshacer los ramitos."
+    ],
+    "freeze": "Reparte los ramitos de coliflor a los lados de los dados de ternera y cúbrelos con la salsa de mostaza. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Calienta a fuego medio-bajo 8–11 minutos con tapa. Si la crema se separa, remueve con una cuchara alrededor de las piezas de carne. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Sirve con una tostada de pan de cereales."
+  },
+  {
+    "id": 312,
+    "name": "Cordero con lenteja roja, zanahoria y jengibre",
+    "desc": "La lenteja roja se deshace en el caldo del cordero y lo vuelve espeso. El jengibre fresco perfuma los dados de zanahoria.",
+    "time": 110,
+    "active": 20,
+    "ingredients": [
+      [
+        600,
+        "g",
+        "pierna de cordero deshuesada sin grasa visible",
+        128,
+        20.6,
+        0,
+        4.5
+      ],
+      [
+        200,
+        "g",
+        "lentejas rojas peladas en seco",
+        352,
+        24.6,
+        52.7,
+        1.1
+      ],
+      [
+        320,
+        "g",
+        "zanahoria",
+        41,
+        0.9,
+        6.8,
+        0.2
+      ],
+      [
+        18,
+        "g",
+        "jengibre fresco",
+        80,
+        1.8,
+        15.8,
+        0.8
+      ],
+      [
+        180,
+        "g",
+        "cebolla",
+        40,
+        1.1,
+        7.6,
+        0.1
+      ],
+      [
+        1,
+        "cdita",
+        "cúrcuma molida",
+        9,
+        0.3,
+        1.3,
+        0.1
+      ],
+      [
+        8,
+        "g",
+        "ajo",
+        149,
+        6.4,
+        31,
+        0.5
+      ],
+      [
+        1080,
+        "ml",
+        "caldo de verduras desgrasado y bajo en sal",
+        5,
+        0.2,
+        0.8,
+        0.1
+      ]
+    ],
+    "steps": [
+      "Limpia la pierna de grasa visible, córtala en dados de 2–3 cm y ponlos con la cebolla y el ajo picados en una cazuela. Añade tres cuartas partes del caldo y calienta hasta hervir.",
+      "Retira la espuma, incorpora la cúrcuma y la mitad del jengibre rallado. Tapa y cocina a fuego lento 55–70 minutos, o hasta que la carne empiece a ceder al tenedor.",
+      "Aclara las lentejas en un colador. Pela la zanahoria y córtala en dados de 1 cm. Añade ambas junto con el resto del caldo caliente y cuece 18–22 minutos con la tapa entreabierta.",
+      "Remueve con frecuencia para despegar la lenteja del fondo. Añade el jengibre restante en los últimos 3 minutos. Comprueba que la carne esté tierna y alcance 75 °C en el centro. Aligera con agua si la salsa queda demasiado densa."
+    ],
+    "freeze": "Reparte los dados de cordero y zanahoria con la lenteja todavía fluida, dejando un pequeño espacio en la parte superior de cada recipiente. Enfría enseguida en la nevera en envases bajos y congela las porciones ya frías.",
+    "finish": "Descongela una porción en la nevera. Añade un chorrito de agua y calienta tapado 8–11 minutos a fuego bajo. Remueve desde el fondo cada dos minutos para que la lenteja no se agarre. Comprueba que toda la ración llegue a 75 °C.",
+    "side": "Se puede tomar tal cual. Si necesitas más hidratos, acompaña con arroz basmati cocido aparte."
   }
 ];

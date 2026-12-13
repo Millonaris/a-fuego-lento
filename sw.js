@@ -3,13 +3,13 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'1e31c21c96eb';
+const VERSION=PREFIX+'2bae440c417d';
 const GALLERY=PREFIX+'galeria-264-v1';
-const files=['./','productos.js','motor.js','dieta.js','dieta.css','actualizar.js','estilo.css','cocina.js','recetas.js','app.js','manifest.webmanifest','olla.svg',
+const files=['./','productos.js','bocados.js','motor.js','dieta.js','dieta.css','actualizar.js','estilo.css','cocina.js','recetas.js','app.js','manifest.webmanifest','olla.svg',
   'icono-192.png','icono-512.png','icono-adaptable.png','fonts/dm-sans-latin-wght-normal.woff2',
   'fonts/fraunces-latin-standard-normal.woff2','fonts/fraunces-latin-standard-italic.woff2'];
 const main=new Set(files.map(at));
-const images=new Set(Array.from({length:265},(_,i)=>at('img/'+i+'.webp')));
+const images=new Set(Array.from({length:446},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  await Promise.all(files.map(async path=>{

@@ -1,11 +1,11 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const read=name=>fs.readFileSync(name+'.js','utf8');
 const src=read('cocina');
-const api=new Function('document',read('recetas')+'\n'+read('productos')+'\n'+read('motor')+'\n'+src.slice(0,src.indexOf('try{Object.assign(db'))+'\n'+src.slice(src.indexOf('const proteinFamilies='),src.indexOf('const word='))+'\n'+src.slice(src.indexOf('const sides='),src.indexOf('let garnish='))+'\n'+src.slice(src.indexOf('const shortSides='),src.indexOf('function plannedFat'))+'\nreturn {db,Diet,menuFoods,foodsMarket,recipes,sides,shoppingPairs} ')({querySelector:()=>({}),querySelectorAll:()=>[]})
+const api=new Function('document',read('recetas')+'\n'+read('productos')+'\n'+read('bocados')+'\n'+read('motor')+'\n'+src.slice(0,src.indexOf('try{Object.assign(db'))+'\n'+src.slice(src.indexOf('const proteinFamilies='),src.indexOf('const word='))+'\n'+src.slice(src.indexOf('const sides='),src.indexOf('let garnish='))+'\n'+src.slice(src.indexOf('const shortSides='),src.indexOf('function plannedFat'))+'\nreturn {db,Diet,menuFoods,foodsMarket,recipes,sides,shoppingPairs} ')({querySelector:()=>({}),querySelectorAll:()=>[]})
 const {db,Diet:D,menuFoods,foodsMarket:foods,recipes,sides,shoppingPairs:pairs}=api;
 const week=[0,1,2,3,4,5,6];
 assert.equal(D.foods.size,foods.length);
-assert(foods.length>=300&&foods.length<=500);
+assert(foods.length===760);
 const linked=recipes.filter(r=>r.ingredients.some(([,u,k])=>D.foods.get(pairs[k])?.unit===u));
 console.log('Productos',foods.length,'Precios',foods.filter(p=>p.price).length,'Recetas con alguna equivalencia',linked.length);
 assert.equal(linked.length,recipes.length);
@@ -15,7 +15,7 @@ for(const p of foods){
  assert.equal(p.values.length,4);assert(p.values.every(v=>Number.isFinite(v)&&v>=0));
  assert.deepEqual(D.values({items:[[p.code,p.unit==='ud'?1:100]]}),p.values);
  if(p.price) assert(p.size>0&&p.price>0);
- if(p.type!=='base')assert(/^https:/.test(p.source));
+ if(!['base','fitia'].includes(p.type))assert(/^https:/.test(p.source));
 }
 for(const r of recipes){
  const p=D.plate(r.id);
@@ -61,3 +61,74 @@ st.week[0][1].changes={1:menuFoods.oats};
 assert.equal(D.reserved().used.size,0);
 assert.equal(D.shopping([0]).batches.get(p.id),1);
 console.log('28 recetas por partes, cobertura de puré y sustituciones comprobadas.');
+
+// Probar todas las recetas en ambas tomas compatibles sin escribir en el menú.
+st.frozen=false;db.ice=[];
+st.week=week.map(()=>[null,null,null,null]);
+D.generate(week);
+assert.equal(D.snacks.length,117);
+assert.equal(new Set(D.snacks.map(s=>s.title)).size,117);
+const basics=D.snacks.filter(s=>s.basic);
+assert.equal(basics.length,12);
+assert(basics.every(b=>b.time<=5));
+assert(st.week.every(row=>[0,2].every(i=>D.snacks[row[i].template].basic)));
+assert.deepEqual(D.round(D.values({items:[['HSN-EVOWHEY-V',30]]})),[110,23,2,1]);
+assert.deepEqual(D.breakfast(106).items,[[menuFoods.flakes,80],['8480000103635',300]]);
+const images=new Set();
+for(let id=0;id<446;id++){
+ const img=fs.readFileSync('img/'+id+'.webp');
+ assert.equal(img.toString('ascii',8,12),'WEBP');
+ const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
+ if(id>=265)assert(!images.has(hash));
+ images.add(hash);
+}
+for(const {id,prep,kind,image} of D.snacks){
+ const m=D.breakfast(id);
+ assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
+ assert((image??313+id)<446);
+ assert(m.items.every(([c,n])=>D.foods.has(c)&&n>0));
+ assert(D.values(m).every(v=>v>=0&&Number.isFinite(v)));
+}
+let swaps=0;
+for(const slot of [0,1,2,3]){
+ const day=st.week[slot];
+ day[(slot+1)%4].lock=true;
+ const snapshot=structuredClone(day);
+ for(const r of slot%2?recipes:D.snacks){
+   const proposal=D.replaceMeal(day,slot,r.id);
+   assert.deepEqual(day,snapshot);
+   const raw=structuredClone(snapshot);
+   raw[slot]=slot%2?D.plate(r.id):D.breakfast(r.id);
+   assert.equal(proposal[slot].id??proposal[slot].template,r.id);
+   assert(D.sum(proposal).every(x=>Number.isFinite(x)&&x>0));
+   for(const [i,m] of proposal.entries()){
+     const orig=day[i];
+     if(i!==slot){
+       assert.equal(m.id??m.template,orig.id??orig.template);
+       if(orig.lock)assert.deepEqual(m,orig);
+     }
+     if(m.x)assert(recipes[m.id-1].options.includes(m.x));
+     for(const [code,n] of m.items){
+       if(code==='HSN-EVOWHEY-V')assert.equal(n,30);
+       if(D.foods.get(code).unit==='ud')assert(Number.isInteger(n));
+       assert(n>0&&Number.isFinite(n));
+     }
+   }
+   swaps++;
+ }
+}
+const day=[D.breakfast(105),D.plate(266),D.breakfast(106),D.plate(289)];
+day[0].lock=true;
+const next=D.replaceMeal(day,2,108),plain=D.replaceMeal(day,2,108,false);
+assert.deepEqual(next[0],day[0]);
+assert(plain.every(m=>m.extraStart==null));
+assert.deepEqual(D.round(D.sum(next)),D.round(D.sum(structuredClone(next))));
+const manual=structuredClone(day);manual[2]={...D.breakfast(108),lock:true};
+const origScore=D.score(D.sum(manual));
+D.adjust(manual);
+assert(D.score(D.sum(manual))<=origScore+1e-6);
+assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
+assert.equal(D.replaceMeal(day,1,227)[1].x,0);
+st.simple=false;D.generate(week);
+assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
+console.log(swaps,'sustituciones probadas. 117 desayunos y meriendas, 312 platos, 446 imágenes.');

@@ -124,3 +124,131 @@
  .pFilters .pSelect{grid-column:1/-1}
  .pSummary .meters{gap:10px}.pSummary .meters b{font-size:1.23rem}
 }
+/* Galería de tomas y vista previa del día */
+.pWeekLabel{scroll-margin-top:82px}
+.pMeal .pLink,.showRecipe{width:100%;text-align:left;white-space:normal;line-height:1.3}
+.pMeal .pLink img,.showRecipe img{width:37%;aspect-ratio:1.13;flex:none;object-fit:cover}
+.pLink em{display:flex;align-items:center;margin-top:8px;font-size:.85rem;font-weight:650;font-style:normal;color:var(--red)}
+.pLink span svg{flex:none}
+.pLink:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pPair,.pickerFind{display:grid;grid-template-columns:1fr 1.16fr;gap:9px}
+.pPair .btn{font-size:.92rem;padding:0 10px;gap:7px;min-width:0}
+.pPair svg{width:18px}
+.pPortions{list-style:none;padding:0;margin:16px 0}
+.pPortions li{display:flex;justify-content:space-between;align-items:baseline;color:#40584b;gap:10px;padding-block:5px}
+.pPortions b{white-space:nowrap;color:var(--ink)}
+.pPortions small{font-weight:680;color:#855020}
+.snackShelf{display:flex;width:100%;text-align:left;justify-content:flex-start;background:#f5eddd;padding:12px 19px;border-radius:20px;gap:18px;white-space:normal}
+.snackShelf:hover{background:#f2e7cd}
+.snackShelf b,.snackShelf small{display:block}
+.snackShelf b{font:600 clamp(1.25rem,2.4vw,1.56rem)/1.13 Fra,serif;letter-spacing:-.04em}
+.snackShelf small{font-size:.92rem;margin-top:5px;color:#516152}
+.snackShelf svg{margin-left:auto;flex:none}
+.shelfPics{display:flex;flex:none}
+.shelfPics img{border-radius:14px;object-fit:cover;width:76px;height:63px;border:2px solid #f5eddd}
+.shelfPics img+img{margin-left:-13px}
+.shortcuts .pSnackHome{background:#faeac9;color:#744809}
+.pCategories{display:flex;overflow:auto;gap:12px;margin:12px 0;padding:4px 0 12px;scrollbar-width:thin}
+.pCategories button{gap:7px;font-size:.85rem;line-height:1.2;font-weight:640;flex:none;flex-direction:column;justify-content:flex-start;width:110px;white-space:normal}
+.pCategories img{width:102px;height:72px;object-fit:cover;border-radius:14px}
+.pCategories [aria-pressed=true] img,.pCategories button:hover img{outline:2px solid var(--green);outline-offset:2px}
+.dietDialog:has(.swapGrid){width:min(95%,930px)}
+.dietDialog{margin:auto;scrollbar-width:thin}
+.dietDialog h3{line-height:1.14;margin:0 0 10px;font-size:1.44rem}
+.chooseWhen,.quickTypes{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chooseWhen{margin:8px 0 14px}
+.chooseWhen b{margin-right:8px}
+.chooseWhen button,.quickTypes button{border:1px solid var(--line);border-radius:22px;font-size:.88rem;font-weight:640;min-height:40px;padding:6px 14px;background:white}
+.chooseWhen [aria-pressed=true],.quickTypes [aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.quickTypes{margin:14px 0 4px}
+.pickerFind{grid-template-columns:1.6fr 1fr}
+.dietDialog .pickerFind .pFind{grid-column:auto}
+.swapGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+.swapPick{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;white-space:normal;text-align:left;gap:4px;line-height:1.22;min-width:0}
+.swapPhoto{position:relative;width:100%;border-radius:16px;overflow:hidden;margin-bottom:5px;aspect-ratio:1.5;background:#ebeee6}
+.swapPhoto img{width:100%;height:100%;object-fit:cover}
+.swapPhoto span,.swapPhoto b{position:absolute;background:var(--bg);left:9px;bottom:9px;padding:5px 9px;border-radius:30px;display:flex;align-items:center;gap:4px;font-size:.8rem;font-weight:650}
+.swapPhoto b{background:var(--green);color:white;bottom:auto;top:9px}
+.swapPhoto svg{width:15px;height:15px}
+.swapTag{font-weight:720;letter-spacing:.045em;font-size:.74rem;color:#a23f20;text-transform:uppercase}
+.swapPick strong{font:600 1.31rem/1.12 Fra,serif;letter-spacing:-.032em}
+.swapPick:hover strong{text-decoration:underline;text-underline-offset:3px}
+.swapPick small,.prepSnack small{font-size:.88rem;color:#506253}
+.swapPick small{margin-top:auto;padding-top:4px}
+.showRecipe{margin:10px 0 16px}
+.showRecipe img{width:38%;aspect-ratio:1.28}
+.showRecipe h3{font-size:clamp(1.34rem,3vw,1.8rem)}
+.prepSnack{padding:16px 18px;background:#f5eddd;border-radius:16px;line-height:1.55}
+.prepSnack p,.swapSummary p{margin:8px 0}
+.swapSummary{background:var(--green);color:white;padding:19px;border-radius:18px}
+.swapSummary h3{color:white}
+.swapSummary .pMacros{margin:0;padding:6px 0;background:none}
+.swapSummary .pMacros b{color:#fff;font-size:clamp(.97rem,2.8vw,1.2rem);margin-block:4px;letter-spacing:-.03em}
+.swapSummary .pMacros span{color:#e6ede7}
+.swapSummary .pMacros span+span{border-color:#ffffff30}
+.swapSummary small{display:block;color:var(--butter);font-size:.91rem;font-weight:650}
+.swapSummary p,.swapSummary li,.swapSummary summary,.swapExtra{font-size:.89rem;line-height:1.42}
+.swapSummary ul{padding-left:18px;list-style:disc}
+.swapSummary li{margin-block:6px}
+.swapSummary summary{cursor:pointer;font-weight:650;color:var(--butter)}
+.swapExtra{margin:10px 0 16px}
+.applyBar{display:flex;position:sticky;bottom:-26px;margin-top:14px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.applyBar button{width:100%;min-height:48px}
+.manual{display:flex;align-items:center;gap:15px;overflow-wrap:anywhere}
+.manual img{flex:none}
+@media(max-width:760px){
+ .dietDialog:has(.swapGrid){width:96%}
+ .swapGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}
+ .swapPhoto{aspect-ratio:1.19}
+ .swapPick strong{font-size:1.1rem;overflow-wrap:anywhere}
+ .swapPick small,.swapPhoto span{font-size:.78rem}
+ .swapTag{font-size:.68rem}
+ .snackShelf{gap:12px;padding:12px}
+ .shelfPics img{width:58px;height:58px}
+ .snackShelf small{font-size:.84rem}
+}
+@media(max-width:650px){
+ .dietDialog .pickerFind .pSelect{grid-column:auto}
+ .pickerFind{grid-template-columns:1.2fr 1fr;gap:6px}
+ .pickerFind .pFind,.pickerFind .pSelect{padding-inline:7px;border-radius:11px}
+ .pickerFind .pFind svg{display:none}
+ .pickerFind .pSelect select{font-size:.85rem;padding-right:17px}
+ .pickerFind .pSelect svg{width:15px;right:5px}
+ .swapSummary{padding:15px 11px}
+ .swapSummary .pMacros b{font-size:.91rem}
+ .swapSummary .pMacros span{font-size:.73rem}
+ .applyBar{bottom:-18px}
+ .chooseWhen button,.quickTypes button{padding:5px 10px;font-size:.82rem}
+ .quickTypes,.chooseWhen{gap:5px}
+ .chooseWhen b{font-size:.88rem;margin-right:2px}
+ .pMeal .pLink,.showRecipe{gap:12px}
+ .dietDialog .pTop{margin-bottom:9px}
+ .snackShelf b{font-size:1.16rem}
+ .shelfPics img:nth-child(3){display:none}
+ .shelfPics img+img{margin-left:-20px}
+ .pPair .btn{font-size:.86rem;padding-inline:5px;min-height:44px}
+}
+@media(max-width:480px){
+ .shelfPics img+img{display:none}
+ .pMeal .pLink img,.showRecipe img{aspect-ratio:.96}
+ .pLink span{font-size:.78rem}
+ .snackShelf small{font-size:.78rem}
+ .swapSummary .pMacros{grid-template-columns:1fr 1fr;gap:10px 0}
+ .swapSummary .pMacros span:nth-child(odd){border:none}
+ .swapSummary .pMacros span{font-size:.79rem}
+ .swapSummary .pMacros b{display:inline;margin:0 4px 0 0;font-size:1rem}
+ .swapSummary .pMacros small{display:inline-block;margin-left:4px;font-size:.79rem}
+ .swapSummary .pMacros span{display:flex;flex-flow:column;align-items:center}
+ .swapSummary .pMacros small{margin:0}
+}
+@media(max-width:380px){
+ .applyBar{bottom:-13px}
+ .pPair .btn svg{display:none}
+ .chooseWhen button,.quickTypes button{padding:5px 8px}
+ .swapPick strong{font-size:1rem}
+ .swapPick small{font-size:.74rem}
+ .swapTag{letter-spacing:0}
+ .snackShelf{gap:8px}
+ .shelfPics img{width:46px;height:56px}
+ .snackShelf svg{width:16px}
+}
