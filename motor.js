@@ -45,7 +45,7 @@ const Diet = (() => {
  const snacks=snackBook.map((entry,i)=>{
    // Las masas y los platos congelados conservan sus proporciones.
    if(entry.parts){
-     const precise=/gofre|bizcoch|crepe|tarta|tortita[s]? de (?!maíz)|barrita|quiche|hornead|al horno|mug cake|galleta|flan|trufa|crumble|pan de plátano|torrija/i.test(entry.title)||entry.kind[1]==='F';
+     const precise=entry.family==='francesa'||entry.batch>1||/gofre|bizcoch|crepe|tarta|tortita[s]? de (?!maíz)|barrita|quiche|hornead|al horno|mug cake|galleta|flan|trufa|crumble|pan de plátano|torrija/i.test(entry.title)||entry.kind[1]==='F';
      bases.push([entry.title,...entry.parts.map(([code,q])=>{
        const p=foods.get(code);
        if(entry.basic&&code==='8480000103635')return [code,q,200,350,25];

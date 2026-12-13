@@ -463,8 +463,32 @@ console.log('28 recetas por partes, cobertura de puré y sustituciones comprobad
 st.frozen=false;db.ice=[];
 st.week=week.map(()=>[null,null,null,null]);
 D.generate(week);
-assert.equal(D.snacks.length,117);
-assert.equal(new Set(D.snacks.map(s=>s.title)).size,117);
+assert.equal(D.snacks.length,165);
+assert.equal(new Set(D.snacks.map(s=>s.title)).size,165);
+const newSnacks=D.snacks.filter(s=>s.family);
+assert.equal(newSnacks.length,48);
+for(const [family,count] of Object.entries({francesa:12,bocadillo:24,bizcocho:12})){
+ const options=newSnacks.filter(s=>s.family===family);
+ assert.equal(options.length,count);
+ if(family==='bocadillo')assert.equal(new Set(options.map(s=>s.parts[0][0])).size,18);
+ for(const s of options){
+   assert(s.storeReady&&s.image>=446);
+   const amounts=new Map(s.parts);
+   assert(s.parts.every(([c])=>foodIndex.get(c)?.link));
+   if(family==='bocadillo')assert(Bread.automatic(foodIndex.get(s.parts[0][0])).includes(s.parts[0][1]));
+   if(family==='francesa'){
+     assert(amounts.has(milk)&&amounts.get('M31505')===1);
+     assert(amounts.get('8480000207166')<=5&&amounts.get('8402001052651')>0);
+   }
+   if(s.batch){
+     assert(family==='bizcocho'&&s.kind==='DF'&&s.batch===4);
+     assert(amounts.has('8402001018121')&&amounts.has('8480000802934'));
+     assert(!s.parts.some(([c])=>/azúcar|miel|sirope|almíbar/i.test(foodIndex.get(c).name)));
+     const batch=s.parts.map(([c,q])=>[c,q*s.batch]);
+     assertNutrients(itemTotals(batch),D.values(D.breakfast(s.id)).map(v=>v*s.batch),s.title);
+   }
+ }
+}
 const basics=D.snacks.filter(s=>s.basic);
 assert.equal(basics.length,12);
 assert(basics.every(b=>b.time<=5));
@@ -494,7 +518,7 @@ for(const id of rollSnacks){
  assert.deepEqual(D.breakfast(id),original,'La propuesta modificó el desayuno '+id);
 }
 const images=new Set();
-for(let id=0;id<446;id++){
+for(let id=0;id<494;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
@@ -508,7 +532,7 @@ for(const {id,prep,kind,image} of D.snacks){
  assert(!/leche en polvo|leche semidesnatada|postre proteico|postre lácteo|kéfir/i.test(m.title+' '+prep),id+' · '+m.title);
  assert(prep.length>65&&/^[DS][FPNH]$/.test(kind));
  const imageId=image??313+id;
- assert(Number.isInteger(imageId)&&imageId>=313&&imageId<446);
+ assert(Number.isInteger(imageId)&&imageId>=313&&imageId<494);
  assert(fs.statSync('img/'+imageId+'.webp').size>10000);
  if(snackBook[id].parts)assert.deepEqual(m.items,snackBook[id].parts);
  assert(m.items.length>=2);
@@ -522,7 +546,7 @@ for(const {id,prep,kind,image} of D.snacks){
  assert(D.values(m).every(v=>v>=0&&Number.isFinite(v)));
 }
 for(const ref of [milk,yogurt])assert(D.snacks.some(s=>D.breakfast(s.id).items.some(([code])=>code===ref)));
-console.log('117 desayunos y meriendas con la leche y el yogur seleccionados, sin las tres referencias retiradas.');
+console.log('165 desayunos y meriendas con la leche y el yogur seleccionados, sin las tres referencias retiradas.');
 assert.equal(new Set(D.snacks.map(s=>s.image??313+s.id)).size,D.snacks.length);
 let swaps=0;
 for(const slot of [0,1,2,3]){
@@ -535,6 +559,9 @@ for(const slot of [0,1,2,3]){
    const raw=structuredClone(snapshot);
    raw[slot]=slot%2?D.plate(r.id):D.breakfast(r.id);
    assert.equal(proposal[slot].id??proposal[slot].template,r.id);
+   if(!(slot%2)&&(r.batch||r.family==='francesa')){
+     assert.deepEqual(proposal[slot].items.slice(0,r.parts.length),r.parts,'Proporciones de '+r.title);
+   }
    assert(D.sum(proposal).every(x=>Number.isFinite(x)&&x>0));
    for(const [i,m] of proposal.entries()){
      verifyBread(m);
@@ -567,5 +594,5 @@ assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
 assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
-console.log(swaps,'sustituciones probadas. 117 desayunos y meriendas, 312 platos, 446 imágenes.');
+console.log(swaps,'sustituciones probadas. 165 desayunos y meriendas, 312 platos, 494 imágenes.');
 checkEntrypoint();

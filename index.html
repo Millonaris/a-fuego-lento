@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#193e30">
 <title>A fuego lento · Cocina para varios días</title>
-<meta name="description" content="429 recetas para cocinar en tandas, congelar por raciones o guardar en la nevera. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
+<meta name="description" content="477 recetas para desayunar, merendar o cocinar en tandas y congelar por raciones. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="icon" href="olla.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@
 </div>
 <div class="fastBar">
  <div class="shortcuts" role="group" aria-label="Filtros rápidos">
-  <button data-ui="gallery" data-ico="grain" class="pSnackHome">Desayunos y meriendas · 117</button>
+  <button data-ui="gallery" data-ico="grain" class="pSnackHome">Desayunos y meriendas · 165</button>
   <button data-fast="market" data-ico="basket">Con ficha de Mercadona</button>
   <button data-fast="fat" data-v="10">Hasta 10 g de grasa</button>
   <button data-fast="protein" data-v="40">40 g o más de proteína</button>
@@ -94,8 +94,8 @@
  <div class="offlineBox">
  <h3>Cocina sin conexión</h3>
  <p id="appState" role="status">Comprobando la disponibilidad del recetario…</p>
- <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 38 MB</button>
- <progress id="photoProgress" max="446" value="0" aria-label="Fotos guardadas" hidden></progress>
+ <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 42,4 MB</button>
+ <progress id="photoProgress" max="494" value="0" aria-label="Fotos guardadas" hidden></progress>
  <p id="photoStatus" role="status"></p>
  </div>
  <p class="tiny">Favoritas, filtros guardados, compra, congelador, Mi dieta y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>
@@ -147,6 +147,10 @@
 </dialog>
 <dialog id="detail" aria-labelledby="rtitle"><div id="sheet"></div></dialog>
 <dialog id="editMeal" class="dietDialog" aria-labelledby="editTitle"></dialog>
+<dialog id="recipePhoto" aria-label="Foto ampliada de la receta">
+ <button class="round" type="button" aria-label="Cerrar foto" data-ui="closePhoto" data-ico="close" autofocus></button>
+ <img alt="">
+</dialog>
 <dialog id="productPeek" class="dietDialog productPeek" aria-labelledby="peekTitle"></dialog>
 <dialog id="foodBox" class="dietDialog" aria-labelledby="foodTitle"></dialog>
 <div id="toast" role="status"></div>

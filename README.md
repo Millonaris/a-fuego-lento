@@ -4,6 +4,14 @@
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
 
+## Desayunos y meriendas
+
+En **Mi dieta** abre **Desayunos y meriendas**. El filtro **Nuevas** reúne 24 bocadillos, 12 tostadas francesas y 12 bizcochos. También puedes buscar por ingrediente o entrar directamente en cada grupo. **Priorizar mis básicos** se aplica al generar el menú y puedes desmarcarlo para que entren más recetas en la rotación.
+
+La ficha de cada bizcocho muestra las cantidades para un molde de cuatro porciones. El menú y la compra cuentan una porción por toma. Los bizcochos nuevos llevan harina de trigo y se preparan sin azúcar añadido. La fruta y los lácteos contienen azúcares naturales.
+
+En la vista previa de un cambio, toca la foto para ampliarla. Toca el fondo para cerrar la ampliación o salir de la propuesta sin aplicarla. **Usar y ajustar el día** confirma la sustitución. El ajuste conserva las proporciones de los bizcochos y de las nuevas tostadas francesas.
+
 ## Productos e ingredientes
 
 Pulsa la cámara junto a un ingrediente para ver la foto del producto y su información nutricional. Toca la foto para ampliarla. Las fotos de productos requieren conexión. Si solo aparece el icono de información, puedes consultar los valores disponibles. La tabla compara la cantidad de referencia con la cantidad que has elegido. Para comprobar los datos originales, usa los enlaces a la etiqueta, la fuente nutricional o la tienda cuando estén disponibles.
