@@ -4,6 +4,12 @@
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
 
+## Roner
+
+La colección [Roner](https://millonaris.github.io/a-fuego-lento/#roner) tiene seis platos de pollo y dos de pavo. Cada ración parte de 180 g de pechuga fresca sin piel ni hueso. Puedes comparar el aporte de uno o dos vasitos de arroz cocido, elegir 4, 8 o 10 raciones en la ficha y pasar los ingredientes a la compra. También puedes buscar «ronner», «sous vide» o «baja temperatura» y filtrar por Roner al sustituir un plato en Mi dieta.
+
+El tiempo de baño se cuenta desde la recuperación de la temperatura. La guía y las fichas detallan los límites de grosor y la conservación. Se usa un margen sobre la [tabla 4.1 de Baldwin para aves](https://douglasbaldwin.com/sous-vide.html#Poultry). Consulta también las orientaciones de [NSW para enfriar las bolsas](https://www.foodauthority.nsw.gov.au/sites/default/files/2026-10/Sous_vide_food_safety_precautions_for_businesses.pdf#page=20) y de [AESAN para recalentar](https://aesan.gob.es/actualidad/campanyas-seguridad-alimentaria/campania_verano).
+
 ## Organizar el día
 
 [Hoy](https://millonaris.github.io/a-fuego-lento/#hoy) muestra las cuatro tomas, lo que ya has comido y la previsión al completar el día. Usa la marca de verificación para registrar una toma. Si has comido otra cosa, busca los productos y anota las cantidades reales o introduce los cuatro valores nutricionales a mano.
@@ -41,7 +47,7 @@ La app conserva el último estado de hasta siete días de uso según el espacio 
 
 ## Desayunos y meriendas
 
-El [recetario](https://millonaris.github.io/a-fuego-lento/#inicio) reúne los 324 platos de comida y cena y las 221 opciones de [desayuno y merienda](https://millonaris.github.io/a-fuego-lento/#desayunos). Puedes buscar por ingrediente o entrar directamente en [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos), [Tostadas francesas](https://millonaris.github.io/a-fuego-lento/#tostadas-francesas) o [Bizcochos](https://millonaris.github.io/a-fuego-lento/#bizcochos). Guarda cualquier receta con el corazón. En cada ficha de desayuno puedes elegir **Desayuno** o **Merienda** y revisar el cambio antes de aplicarlo.
+El [recetario](https://millonaris.github.io/a-fuego-lento/#inicio) reúne los 332 platos de comida y cena y las 221 opciones de [desayuno y merienda](https://millonaris.github.io/a-fuego-lento/#desayunos). Puedes buscar por ingrediente o entrar directamente en [Bocadillos](https://millonaris.github.io/a-fuego-lento/#bocadillos), [Tostadas francesas](https://millonaris.github.io/a-fuego-lento/#tostadas-francesas) o [Bizcochos](https://millonaris.github.io/a-fuego-lento/#bizcochos). Guarda cualquier receta con el corazón. En cada ficha de desayuno puedes elegir **Desayuno** o **Merienda** y revisar el cambio antes de aplicarlo.
 
 En [Rápidas](https://millonaris.github.io/a-fuego-lento/#rapidas) tienes 12 comidas y cenas de 5, 10 o 15 minutos, con un máximo de cinco ingredientes y tres pasos. Los tiempos se estiman para una persona y parten de los productos indicados, como el pollo ya asado y las legumbres cocidas. Si preparas varias raciones, deja más tiempo para calentar o hacer varias tandas. Usa **Sin cocinar** para los tres platos fríos. Los guisos de garbanzos con atún, lentejas con jamón y merluza con alubias se congelan completos. También puedes elegir **Rápidas** al sustituir la comida o la cena en **Mi dieta**.
 

@@ -19202,6 +19202,106 @@ const recipes = [
     "finish": "Recalienta la merluza tapada, a fuego suave, hasta alcanzar 75 °C en el centro. Añade un chorrito de agua si hace falta."
   }
 ];
+// La misma cocción sirve para todas las bolsas de una tanda. Las salsas se preparan aparte.
+const ronerBase={
+  bath:65,minutes:90,thickness:3,
+  prep:'Precalienta el baño a 65 °C. Parte de pechuga fresca de nevera (hasta 5 °C), sin piel ni hueso y sin congelación previa. Divide en porciones de 180 g. Mide la parte más gruesa y abre en mariposa las piezas que superen 3 cm. Déjalas planas.',
+  sear:'Si quieres sabor tostado, seca cada pieza y márcala 20–30 segundos por cara en una plancha caliente, sin aceite. Embolsa y sumerge cada pieza enseguida. No reserves carne a medio hacer. Puedes saltarte la plancha.',
+  cook:'Usa una bolsa de cocción por pieza, sin salsa. Expulsa el aire, cierra y mantén la carne sumergida, sin apilar las bolsas. Deja circular el agua. Cuenta 90 minutos desde que el baño vuelva a 65 °C tras la última bolsa, incluso si has marcado la carne. Si no caben, haz varias tandas.',
+  chill:'Para guardar, pasa las bolsas cerradas directamente del roner a un baño con al menos la mitad de hielo. Sepáralas y repón el hielo hasta que el centro esté a 5 °C o menos. Calcula unos 75 minutos para 3 cm. Enfría la salsa aparte enseguida en recipientes bajos sobre hielo.',
+  freeze:'Etiqueta y congela la carne en su bolsa y la salsa en porciones separadas el mismo día, a −18 °C o menos. Prepara la guarnición al servir.',
+  reheat:'Descongela por completo en la nevera desde la víspera. Saca la carne de la bolsa y córtala con utensilios limpios. Recalienta una sola vez con la salsa, hasta mantener al menos 70 °C en el centro durante 2 minutos. Comprueba con un termómetro.'
+};
+function recipeRoner({id,name,desc,active,turkey=false,ingredients,sauce,serve,side,finish}){
+  const b=ronerBase;
+  return {id,name,desc,active,time:110,section:'Roner',roner:true,
+    ingredients:[[720,'g',turkey?'pechuga de pavo fresca':'pechuga de pollo sin piel'],...ingredients],
+    steps:[b.prep,b.sear,b.cook,...sauce,'Al acabar el baño, enfría inmediatamente las bolsas que vayas a guardar. Para comer ahora, '+serve],
+    side,freeze:b.chill+' '+b.freeze,finish:b.reheat+' '+finish};
+}
+recipes.push(...[
+  {
+    id:562,name:'Pollo con salsa de piquillos ahumados',active:14,
+    desc:'Los piquillos dan cuerpo a la salsa y el pimentón le da un toque de brasa. Guarda unas tiras enteras para servir sobre el pollo.',
+    ingredients:[[320,'g','pimientos del piquillo al natural escurridos'],[320,'g','tomate triturado'],[8,'g','ajo'],[1,'cdita','pimentón dulce ahumado']],
+    sauce:['Cuando falten 15 minutos, corta una cuarta parte de los piquillos en tiras. Tritura el resto con el tomate, el ajo pelado y el pimentón.',
+      'Cuece la salsa en un cazo a fuego suave 10 minutos, removiendo. Incorpora las tiras y cocina 2 minutos más.'],
+    serve:'corta la pechuga en diagonal, extiende una cucharada de salsa en el plato y coloca las tiras de piquillo encima.',
+    side:'Con arroz blanco, deja un poco de salsa para mezclar con el grano. También queda bien con patata asada.',
+    finish:'Si el tomate se ha concentrado, añade una cucharada de agua por ración al empezar.'
+  },
+  {
+    id:563,name:'Pollo glaseado a la naranja y jengibre',active:13,
+    desc:'Un glaseado cítrico que se adhiere a los dados de pollo. El sésamo tostado y la ralladura de naranja perfuman la salsa.',
+    ingredients:[[400,'ml','zumo de naranja'],[12,'g','jengibre fresco'],[16,'ml','vinagre de manzana'],[12,'g','almidón de maíz'],[1,'cdita','ralladura de naranja'],[12,'g','sésamo tostado']],
+    sauce:['Cuando falten 10 minutos, separa un cuarto del zumo frío y disuelve en él el almidón. Calienta el resto con el vinagre y el jengibre rallado durante 5 minutos.',
+      'Vierte el zumo con almidón sin dejar de remover. Hierve suavemente 1 minuto, hasta que cubra el dorso de la cuchara. Añade la ralladura y el sésamo.'],
+    serve:'corta el pollo en dados grandes y mézclalos con el glaseado caliente hasta que brillen.',
+    side:'Sirve sobre arroz blanco y vierte por encima el glaseado que quede en el cazo.',
+    finish:'Remueve el glaseado con un poco de agua antes de añadir los dados de pollo.'
+  },
+  {
+    id:564,name:'Pavo en crema de portobello y tomillo',active:18,turkey:true,
+    desc:'Tritura la mitad de las setas para conseguir una crema sin nata y deja el resto en láminas para que se noten en cada bocado.',
+    ingredients:[[480,'g','champiñones portobello'],[120,'g','cebolla'],[200,'ml','leche semidesnatada'],[160,'ml','caldo de verduras (mitad caldo, mitad agua)'],[1,'cdita','tomillo seco'],[0.5,'cdita','pimienta negra molida']],
+    sauce:['Cuando falten 20 minutos, corta los portobello en láminas. Extiéndelos en una sartén amplia y cocínalos 5 minutos hasta que suelten agua. Reserva la mitad.',
+      'Añade la cebolla picada, el tomillo y el caldo diluido. Tapa y cuece 9 minutos. Tritura con la leche y la pimienta, devuelve las láminas a la crema y calienta 3 minutos a fuego bajo.'],
+    serve:'corta el pavo en lonchas anchas y cúbrelas con la crema y las láminas de portobello.',
+    side:'Prueba con arroz integral o con patata recién cocida, aplastada con un tenedor.',
+    finish:'Si se separa la crema, bátela antes de calentarla. Evita un hervor fuerte.'
+  },
+  {
+    id:565,name:'Pechuga de pollo al limón y romero',active:12,
+    desc:'El limón se añade al final para conservar su aroma. Aquí merece la pena marcar la carne antes del baño para que sepa a plancha.',
+    ingredients:[[300,'ml','caldo de pollo'],[60,'ml','zumo de limón'],[12,'g','ajo'],[1,'cdita','romero seco'],[8,'g','almidón de maíz'],[0.5,'cdita','pimienta negra molida']],
+    sauce:['Cuando falten 12 minutos, pica el ajo muy fino. Cuece el ajo, el romero y la pimienta en el caldo destapado durante 8 minutos.',
+      'Mezcla el almidón con el zumo frío. Viértelo en el cazo y remueve mientras hierve suavemente 1 minuto.'],
+    serve:'corta el pollo en medallones y reparte la salsa de limón por encima, con los trocitos de ajo.',
+    side:'Acompaña con patata o usa las lonchas finas para un bocadillo caliente con pan crujiente.',
+    finish:'Remueve el jugo mientras se calienta para que vuelva a ligar.'
+  },
+  {
+    id:566,name:'Pollo al curry de mango y coco',active:16,
+    desc:'El mango maduro espesa el curry. Una pequeña cantidad de leche de coco redondea la salsa y suaviza las especias.',
+    ingredients:[[320,'g','mango pelado y sin hueso'],[120,'ml','leche de coco de lata'],[160,'ml','agua'],[2,'cdita','curry en polvo'],[8,'g','jengibre fresco'],[20,'ml','zumo de lima']],
+    sauce:['Cuando falten 15 minutos, corta el mango en dados pequeños. Reserva un cuarto y tritura el resto con el agua, el curry y el jengibre rallado.',
+      'Cuece el puré 6 minutos a fuego lento. Incorpora la leche de coco y los dados reservados. Calienta otros 3 minutos y añade el zumo de lima.'],
+    serve:'trocea el pollo y envuélvelo en el curry, dejando algunos dados de mango a la vista.',
+    side:'El arroz largo recoge muy bien el curry. Caliéntalo aparte mientras terminas la salsa.',
+    finish:'Mezcla la salsa con varillas a fuego suave si el coco se ha separado.'
+  },
+  {
+    id:567,name:'Pavo con manzana y mostaza de Dijon',active:15,turkey:true,
+    desc:'La manzana aporta dulzor sin azúcar añadido. Una parte se funde con la mostaza y la otra queda en gajos tiernos.',
+    ingredients:[[400,'g','manzana Golden pelada y sin corazón'],[160,'g','cebolla'],[32,'g','mostaza de Dijon'],[240,'ml','caldo de verduras (mitad caldo, mitad agua)'],[0.5,'cdita','pimienta negra molida']],
+    sauce:['Cuando falten 20 minutos, corta la mitad de la manzana en gajos y el resto en dados. Cuece los dados con la cebolla en tiras y el caldo diluido durante 12 minutos, con tapa.',
+      'Tritura con la mostaza y la pimienta. Vuelve a poner la salsa al fuego con los gajos y cocina 5 minutos hasta que estén tiernos.'],
+    serve:'corta el pavo en filetes finos y alterna cada dos filetes con un gajo de manzana. Añade la salsa caliente.',
+    side:'Combina con boniato asado o pan integral tostado para aprovechar la salsa.',
+    finish:'Calienta a fuego bajo y mueve el cazo en círculos para que los gajos no se deshagan.'
+  },
+  {
+    id:568,name:'Pollo con crema de cacahuete y lima',active:12,
+    desc:'La lima aligera la crema de cacahuete. Con 10 g de crema por ración consigues una salsa que cubre bien las tiras de pollo.',
+    ingredients:[[40,'g','crema de cacahuete 100 %'],[16,'g','cacahuetes tostados sin sal'],[40,'ml','zumo de lima'],[200,'ml','agua'],[60,'g','cebolleta'],[8,'g','jengibre fresco']],
+    sauce:['Cuando falten 10 minutos, corta la cebolleta en aros finos. Cuece la parte blanca y el jengibre rallado en el agua 4 minutos.',
+      'Baja el fuego, añade la crema de cacahuete y bate hasta que no queden grumos. Agrega la lima, los aros verdes y los cacahuetes picados. Calienta 2 minutos.'],
+    serve:'corta la pechuga en tiras gruesas y reparte la crema caliente sobre ellas.',
+    side:'Sirve con arroz blanco o con verduras al vapor. Para un toque crujiente, reserva parte del cacahuete para el emplatado.',
+    finish:'Al recalentarse, la crema puede espesar. Añade agua poco a poco y remueve.'
+  },
+  {
+    id:569,name:'Pollo con tomates cherry, aceitunas y albahaca',active:14,
+    desc:'Los tomates pequeños se abren al calentarse y sueltan su jugo. Las aceitunas negras sazonan la salsa sin necesidad de añadir sal.',
+    ingredients:[[480,'g','tomates cherry'],[240,'g','tomate triturado'],[80,'g','aceitunas negras sin hueso escurridas'],[8,'g','ajo'],[12,'g','albahaca fresca']],
+    sauce:['Cuando falten 15 minutos, parte los tomates cherry y las aceitunas por la mitad. Pon los tomates en un cazo con el ajo picado y el tomate triturado. Tapa y cuece 8 minutos.',
+      'Aplasta algunos tomates con la cuchara, añade las aceitunas y cuece 4 minutos sin tapa. Incorpora la albahaca troceada.'],
+    serve:'corta el pollo al bies y vierte la salsa sobre las lonchas sin romper los tomates que queden enteros.',
+    side:'Prueba esta salsa con pasta recién cocida o moja en ella un panecillo integral.',
+    finish:'Remueve con suavidad y añade una cucharada de agua si hace falta.'
+  }
+].map(recipeRoner));
+
 for(const r of recipes){
  r.storeReady=r.ingredients.every(([,u,key])=>storeReady(referenceFor(key)));
  for(const row of r.ingredients){

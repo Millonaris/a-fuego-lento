@@ -570,3 +570,40 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  #quickBar>div{display:grid;grid-template-columns:repeat(4,auto);gap:4px}
  #quickBar .chip{padding:0 3px;font-size:clamp(.72rem,3.34vw,.87rem);min-width:0}
 }
+
+/* Roner. La guía y los controles comparten el estado del recetario. */
+#ronerBar {margin-top:20px}
+#ronerGuide {border-radius:16px;background:var(--tint);color:var(--ink)}
+#ronerGuide summary,.ronerFacts {display:flex;align-items:center;gap:10px;font-size:1rem}
+#ronerGuide summary {list-style:none;padding:14px 18px;cursor:pointer}
+#ronerGuide summary::-webkit-details-marker {display:none}
+#ronerGuide summary i,.ronerFacts svg {flex:none;display:flex;align-items:center;color:var(--red)}
+#ronerGuide summary svg,.ronerFacts svg {width:23px;height:23px}
+#ronerGuide summary span {font-weight:620;font-size:.91rem;color:var(--red);margin-left:auto}
+#ronerGuide[open] summary i:last-child {transform:rotate(180deg)}
+#ronerTips {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 3%;padding:6px 20px 20px;font-size:.94rem;line-height:1.55}
+#ronerTips p {color:#554b44;margin:.45em 0 0}
+.ronerLinks {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--red)}
+.ronerLinks a {text-decoration:underline;text-underline-offset:3px}
+#sheet .ronerLinks {margin:14px 0}
+.ronerFacts {border-radius:12px;padding:12px 14px;background:var(--tint);font-weight:650;margin-top:12px}
+.ronerOptions,.ronerPills {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ronerOptions {justify-content:space-between;margin-top:16px;gap:10px}
+.ronerPills span {font-size:.9rem;color:var(--muted);margin-right:4px}
+.ronerPills button {min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:30px;font-size:.9rem;background:white;font-weight:600}
+.ronerPills button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
+.ronerPills button:hover {border-color:var(--ink)}
+#sheet .ronerPills {margin:12px 0}
+#sheet .ronerPills button {padding:0 10px;font-size:.85rem}
+@media(max-width:850px) {
+ #ronerTips {grid-template-columns:1fr;font-size:.9rem}
+ #ronerBar {margin-top:12px}
+ #ronerGuide summary,.ronerFacts {padding:12px;gap:6px;font-size:clamp(.8rem,3.8vw,1rem)}
+ #ronerGuide summary i:last-child {margin-left:auto}
+ #ronerGuide summary span {display:none}
+ #ronerGuide summary svg,.ronerFacts svg {width:19px;height:19px}
+ .ronerOptions {margin-top:10px;gap:8px}
+ .ronerOptions .ronerPills {width:100%;flex-wrap:nowrap}
+ .ronerPills button,#sheet .ronerPills button {padding:0 6px;min-width:0;font-size:clamp(.74rem,3.45vw,.87rem);flex:1}
+ .ronerPills span {font-size:.81rem}
+}

@@ -79,7 +79,7 @@ const Hogar=(()=>{
     <section class="jBox"><h3>${count} ${count===1?'ración congelada':'raciones congeladas'}</h3>
     ${stockAlert.length?'<p>Quedan pocas raciones de estos platos.</p>':''}${stockAlert.slice(0,3).map(([id,n])=>`<p>${n} × ${by(+id).name}</p>`).join('')}
     ${!count?'<p>Planifica tu próxima tanda y anota los táperes cuando estén listos.</p>':!D.state().frozen?btn('priority','Usar mi congelador','','jText','ice'):''}
-    <div class="jActions">${link('lotes','Cocinar en tandas','pot')}${link('congelador','Ver todo')}</div></section>
+    <div class="jActions">${link('lotes','Cocinar en tandas','pot')}${link('roner','Roner','thermo')}${link('congelador','Ver todo')}</div></section>
     <section class="jBox"><h3>Para la compra</h3>${missing.slice(0,3).map(a=>`<p>Faltan ${qty(a.q,a.unit)} de ${esc(a.name)}.</p>`).join('')||'<p>Consulta qué necesitas para las tomas pendientes.</p>'}
     ${link('cesta','Compra del menú','basket')}</section>
    </aside></div>`;
@@ -341,6 +341,7 @@ const Hogar=(()=>{
  function cook(id,n){
   const r=A.recipe(id),cooked=r.snack?(r.batch||1):n;
   const variants={base:r.batch?['Precalienta el horno a 175 °C con calor arriba y abajo. Forra un molde de 22 × 10 cm con papel de horno.',...r.steps,'Comprueba el centro con un palillo y hornea unos minutos más si sale con masa cruda. Deja enfriar y corta en '+cooked+' partes iguales.']:r.steps};
+  if(r.roner)variants.base=[...r.steps,r.freeze,r.finish];
   if(A.pressure.includes(id))variants.pressure=pressure(r);
   if(A.air.includes(id))variants.air=air(r);
   const title={base:'Original',pressure:'Olla exprés',air:'Freidora de aire'};
@@ -350,7 +351,8 @@ const Hogar=(()=>{
     ${Object.keys(variants).length>1?`<div class="jActions">${Object.keys(variants).map(v=>btn('method',title[v],v)).join('')}</div>`:''}
     <details class="kItems"></details>
     <div id="kStep"></div>
-    <section class="kTimer"><div class="jActions"><label>Min <input aria-label="Minutos del temporizador" type="number" value="5" min="0.1" max="480" step="0.1" inputmode="decimal" id="kMin"></label>${btn('timer','Iniciar','','','clock')}<strong id="kLeft"></strong></div>
+    <section class="kTimer"><div class="jActions"><label>Min <input aria-label="Minutos del temporizador" type="number" value="${r.roner?ronerBase.minutes:5}" min="0.1" max="480" step="0.1" inputmode="decimal" id="kMin"></label>${btn('timer','Iniciar','','','clock')}<strong id="kLeft"></strong></div>
+    ${r.roner?'<small>Para el baño, inicia los 90 minutos cuando el agua vuelva a 65 °C tras la última bolsa.</small>':''}
     <p id="kAlert" role="status"></p></section><small id="wake"></small><small> El temporizador funciona mientras mantengas abierto el modo cocina.</small>`,true);
   function quantities(count){
    const items=r.snack?A.needs(r,cooked):r.ingredients.map(([q,unit,name])=>({q:q*count/4,unit,name}));

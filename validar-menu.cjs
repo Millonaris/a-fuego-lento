@@ -564,7 +564,7 @@ for(const id of rollSnacks){
  console.log(count,'dulces con estevia opcional. Cantidad por molde, ajuste y compra comprobados.');
 }
 const images=new Set();
-for(let id=0;id<562;id++){
+for(let id=0;id<570;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
@@ -628,6 +628,15 @@ for(const slot of [0,1,2,3]){
 }
 const day=[D.breakfast(105),D.plate(266),D.breakfast(106),D.plate(289)];
 day[0].lock=true;
+for(const r of recipes.filter(r=>r.roner)){
+ for(const g of [125,250])for(const extra of [true,false]){
+   const adjusted=D.replaceMeal(day,1,r.id,extra,false,{x:10,g});
+   assert.equal(adjusted[1].g,g);assert.equal(adjusted[1].x,10);
+   assert.deepEqual(adjusted[0],day[0]);
+   assert.equal(adjusted[1].id,r.id);
+   assert(!adjusted[1].lock);
+ }
+}
 const next=D.replaceMeal(day,2,108),plain=D.replaceMeal(day,2,108,false);
 assert.deepEqual(next[0],day[0]);
 assert(plain.every(m=>m.extraStart==null));
@@ -640,5 +649,5 @@ assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
 assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
-console.log(swaps,'sustituciones probadas. 221 desayunos y meriendas, 324 platos, 562 imágenes.');
+console.log(swaps,'sustituciones probadas. 221 desayunos y meriendas, 332 platos, 570 imágenes.');
 checkEntrypoint();

@@ -105,12 +105,12 @@ const Diet = (() => {
  const score=v=>v.reduce((s,n,i)=>s+((n-db.goal[i])/weight[i])**2,0);
  const dot=(v,w)=>v.reduce((s,x,i)=>s+x*w[i]/(weight[i]**2),0);
  // Ajuste por mínimos cuadrados en pasos de cocina. No altera platos ni tomas fijadas.
- function adjust(row,extras=true,fine=true){
+ function adjust(row,extras=true,fine=true,fixedSide=null){
    if(row.some(m=>!m))return score(sum(row));
    const knobs=[],options=[];
    for(const m of row){
      if(m.lock)continue;
-     if(m.x){
+     if(m.x&&m!==fixedSide){
        const [min,max]=bounds(m.x);
        const choices=Bread.automatic(sideBread(m.x));
        m.g=Bread.closest(choices,wholeRice(m.x,m.g));
@@ -206,9 +206,18 @@ const Diet = (() => {
    }
    return score(total);
  }
- function replaceMeal(day,slot,id,extras=true,sweeten=false){
+ function replaceMeal(day,slot,id,extras=true,sweeten=false,chosenSide=null){
    const make=()=>slot%2?plate(id):breakfast(id,sweeten);
    const meal=make();
+   // Respeta la guarnición elegida en la ficha. Ajusta las tomas libres sin
+   // cambiar el producto o los gramos, incluso al activar los complementos.
+   if(meal.id&&chosenSide&&by(id).options.includes(chosenSide.x)&&chosenSide.g>0&&chosenSide.g<=500){
+     const row=JSON.parse(JSON.stringify(day));
+     row[slot]={...meal,x:chosenSide.x,g:chosenSide.g};
+     adjust(row,extras,true,row[slot]);
+     if(day[slot]?.lock)row[slot].lock=true;
+     return row;
+   }
    const previous=day[slot]?.x;
    const keep=meal.id&&by(id).options.includes(previous)?[previous]:[];
    const variants=meal.id&&meal.x?[...new Set([...keep,meal.x,...by(id).autoSides,0])]:[0];
