@@ -49,7 +49,7 @@ const Copias=(()=>{
   const items=a=>Array.isArray(a)&&a.every(t=>Array.isArray(t)&&foodIndex.has(t[0])&&number(t[1]));
   const validSide=m=>m.x==null||Number.isInteger(m.x)&&sides[m.x]&&(!m.x||number(m.g??m.grams));
   function meal(m){
-   check(obj(m)&&(!m.id||id(m.id))&&items(m.items)&&validSide(m));
+   check(obj(m)&&(!m.id||id(m.id)&&!by(m.id).sauce)&&items(m.items)&&validSide(m));
    if(m.actual!=null)check(vector(m.actual));
    if(m.title!=null)check(typeof m.title==='string');
    if(m.photo!=null)check(Number.isInteger(m.photo)&&!!Diet.snacks[m.photo]);
@@ -78,7 +78,7 @@ const Copias=(()=>{
   for(const [c,n] of Object.entries(x.pantry||{}))check(foodIndex.has(c)&&number(n));
   if(x.batchPlan){
    check(Number.isInteger(x.batchPlan.weekday)&&x.batchPlan.weekday<=6);
-   check(Array.isArray(x.batchPlan.list)&&x.batchPlan.list.length<=5&&x.batchPlan.list.every(t=>(t.previousCount==null||Number.isInteger(t.previousCount)&&t.previousCount>=0&&t.previousCount<=12)&&id(t.id)&&Number.isInteger(t.n)&&t.n>0&&t.n<=12&&number(t.minutes)));
+   check(Array.isArray(x.batchPlan.list)&&x.batchPlan.list.length<=5&&x.batchPlan.list.every(t=>(t.previousCount==null||Number.isInteger(t.previousCount)&&t.previousCount>=0&&t.previousCount<=12)&&id(t.id)&&!by(t.id).sauce&&Number.isInteger(t.n)&&t.n>0&&t.n<=12&&number(t.minutes)));
    check([x.batchPlan.weekday,x.batchPlan.total,x.batchPlan.quantity,x.batchPlan.minutes,x.batchPlan.elapsed,x.batchPlan.remaining].every(number));
   }
   for(const [k,row] of Object.entries(x.journal||{})){

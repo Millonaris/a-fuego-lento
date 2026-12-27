@@ -607,3 +607,45 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  .ronerPills button,#sheet .ronerPills button {padding:0 6px;min-width:0;font-size:clamp(.74rem,3.45vw,.87rem);flex:1}
  .ronerPills span {font-size:.81rem}
 }
+
+/* Salsas por ración y acompañamientos opcionales */
+#sauceBar {margin-top:18px}
+.sauceIntro {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 19px;background:var(--tint);border-radius:16px;margin-bottom:14px}
+.sauceIntro strong {font-size:1.04rem;letter-spacing:-.02em}
+.sauceIntro p {margin:3px 0 0;color:#554b44;font-size:.95rem;line-height:1.45}
+.sauceLink {display:inline-flex;gap:4px;align-items:center;color:var(--red);font-weight:650;font-size:.92rem;flex-shrink:0;min-height:40px}
+.sauceLink i {display:flex}
+.sauceLink svg {width:17px;height:17px}
+.sauceLink:hover {text-decoration:underline}
+#ronerBar .sauceLink {margin-top:6px}
+#ronerBar .ronerOptions {margin-top:6px}
+.sauceStats {margin-top:16px;padding:15px 0;border-block:1px solid var(--line);font-size:.92rem}
+.sauceStats .nutrients {margin-top:10px}
+#sheet .sauceMix .ronerPills {margin:10px 0 16px}
+#sheet .sauceMix .ronerPills button {font-size:.92rem;flex:1}
+.sauceField {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:.94rem;font-weight:600}
+.sauceField input {width:106px;max-width:45%;min-height:44px;background:white;border:1px solid #c5c6bf;border-radius:10px;padding:8px;font-size:1rem;text-align:center}
+.sauceField input:user-invalid {border-color:var(--red)}
+#sauceYield {color:var(--red);font-weight:670;font-size:.98rem}
+#saveSauce {width:100%}
+#sheet .sauceMix #macros {margin-top:8px}
+.sauceMix .ronerPills button {transition:none}
+@media(max-width:760px){
+ #sauceBar {margin-top:12px}
+ .sauceIntro {display:block;border-radius:13px;margin:0 0 10px;padding:13px 14px 3px}
+ .sauceIntro p {font-size:.87rem}
+ .sauceIntro strong {font-size:.98rem}
+ .sauceLink {font-size:.86rem}
+ #sauceBar .ronerPills {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #sauceBar .ronerPills button {font-size:clamp(.76rem,3.55vw,.88rem);white-space:nowrap}
+ #sheet .sauceMix .ronerPills button {font-size:clamp(.74rem,3.44vw,.91rem);padding:5px 2px}
+ #sheet .sauceMix .ronerPills {gap:4px}
+ #grid .cardKind.sauceKind>.mode {font-size:0;gap:0}
+ #grid .cardKind.sauceKind>.mode svg {width:15px;height:15px}
+ #grid .cardKind.sauceKind>.mode:after {font-size:.74rem;content:'Salsa';margin-left:4px}
+ #grid .cardKind.sauceKind>span:first-child {display:none}
+}
+#sheet .sauceMix [data-rice] span {display:inline-block;margin:0;color:inherit;font:inherit;white-space:nowrap}
+@media(max-width:480px){
+ #sheet .sauceMix [data-rice] span {display:block;font-size:.95em}
+}

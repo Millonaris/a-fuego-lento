@@ -4,6 +4,12 @@
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
 
+## Salsas
+
+Elige una de las [32 salsas](https://millonaris.github.io/a-fuego-lento/#salsas) para cocinar aparte. Los ingredientes se ajustan de 1 a 12 raciones. Para preparar doce pechugas con tres sabores distintos, cocina cuatro raciones de cada salsa y etiqueta los recipientes con el nombre y la fecha.
+
+El cálculo de **Mi día** parte de una ración de salsa. Puedes añadir carne o pescado sin salsa, pesados en crudo, y uno o dos vasitos de arroz blanco cocido. En los platos de Roner ya se incluye la salsa de la receta. **Compra** y **Congelador** guardan solo la tanda de salsa. Descuenta las raciones de salsa con el botón de restar. El menú automático sigue eligiendo platos completos.
+
 ## Roner
 
 La colección [Roner](https://millonaris.github.io/a-fuego-lento/#roner) tiene seis platos de pollo y dos de pavo. Cada ración parte de 180 g de pechuga fresca sin piel ni hueso. Puedes comparar el aporte de uno o dos vasitos de arroz cocido, elegir 4, 8 o 10 raciones en la ficha y pasar los ingredientes a la compra. También puedes buscar «ronner», «sous vide» o «baja temperatura» y filtrar por Roner al sustituir un plato en Mi dieta.

@@ -42,7 +42,7 @@ function loadKitchen(saved={}){
  const code=files.map(read).join('\n;\n')+`
  return {by,ProductCard,Agenda,Copias,localStorage,document,recipes,order,porPartes,featuredMeals,recentCount,libraryRecentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
-  preferred,portion,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
+  preferred,portion,sauceServing,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
   equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,Bread,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
@@ -341,10 +341,10 @@ for(const r of quickMains){
 }
 // El catálogo comparte las recetas del menú, pero el generador de platos conserva su orden propio.
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
-const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack);
+const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack&&!r.sauce);
 const photoIds=Array.from({length:221},(_,i)=>i<105?313+i:i<189?434+(i-105):530+(i-189));
-assert.equal(allRecipes.length,553);
-assert.equal(new Set(ids(allRecipes)).size,553);
+assert.equal(allRecipes.length,585);
+assert.equal(new Set(ids(allRecipes)).size,585);
 assert.equal(Diet.snacks.length,221);
 assert.deepEqual(ids(snacks),photoIds);
 assert.deepEqual(ids(engine.find({},'Desayunos y meriendas')),photoIds);
@@ -376,11 +376,42 @@ assert.deepEqual(ids(engine.find({protein:'25',time:'10'},'Desayunos y meriendas
 // Las familias nuevas amplían las categorías anteriores, incluidos los bocadillos del recetario de platos.
 const newSnacks=snacks.filter(r=>Diet.snacks[r.template].family);
 assert.equal(newSnacks.length,104);
-assert.equal(engine.libraryRecentCount,172);
+const sauceList=engine.find({},'Salsas');
+assert.deepEqual(ids(sauceList),Array.from({length:32},(_,i)=>570+i));
+assert.deepEqual(ids(engine.find({},'Todas','','salsas')),ids(sauceList));
+assert.deepEqual(counts(sauceList),{full:29,parts:3});
+for(const [group,term,n] of [['rapidas','rápidas',13],['fruta','con fruta',9],['cremosas','cremosas',17],['huerta','de la huerta',17]]){
+ const filtered=engine.find({sauce:group},'Salsas');
+ assert.equal(filtered.length,n);
+ assert.deepEqual(ids(engine.find({},'Todas','','salsas '+term)),ids(filtered));
+}
+assert(engine.find({},'Todas','','salsas para pollo').some(r=>r.id===570));
+for(const r of sauceList){
+ assert(r.storeReady&&r.sauce&&r.active<=r.time&&r.steps.length>=3&&!r.options.length&&r.lean,r.name);
+ assert(r.macro[0]>0&&r.macro[0]<100&&r.macro[3]<7,r.name);
+ assert.equal(engine.by(r.id),r);
+ const macros=[0,0,0,0];
+ for(const [q,u,k] of r.ingredients){
+  const p=referenceFor(k);assert.equal(p.unit,u);assert(storeReady(p)&&q>0);
+  p.values.forEach((v,i)=>macros[i]+=v*q/nutrientBase(p)/4);
+ }
+ assertNutrients(r.macro,macros,r.name);
+ assert.deepEqual(engine.sauceServing(r,'',0,0).values,Diet.round(macros));
+ for(const rice of [0,125,250]){
+  const expected=macros.map((q,i)=>q+referenceFor('pechuga de pollo sin piel').values[i]*1.8+referenceFor('arroz blanco en vasito').values[i]*rice/100);
+  assert.deepEqual(engine.sauceServing(r,'pollo',180,rice).values,Diet.round(expected));
+ }
+ assert(!order.includes(r)&&fs.statSync('img/'+r.id+'.webp').size>10000,r.name);
+}
+const savedLots=engine.db.ice;
+engine.db.ice=sauceList.map(r=>({id:r.id,n:2}));
+assert.deepEqual(Object.keys(Diet.stock()),[]);
+engine.db.ice=savedLots;
+assert.equal(engine.libraryRecentCount,204);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
  ['Roner',8,ids(roner)],
- ['Nuevas',172,ids([...recentMains,...newSnacks])],
+ ['Nuevas',204,ids([...recentMains,...newSnacks,...sauceList])],
  ['Rápidas',12,ids(quickMains)],
  ['Bocadillos',100,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],

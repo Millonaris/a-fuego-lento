@@ -19302,7 +19302,369 @@ recipes.push(...[
   }
 ].map(recipeRoner));
 
-for(const r of recipes){
+// Las salsas se preparan aparte. Solo los platos de recipes entran en el menú automático.
+const sauces=[
+ {
+  id:570,
+  name:"Curry suave con leche evaporada",
+  desc:"La zanahoria y la leche evaporada redondean las especias en un curry dorado y cremoso. Para cuatro raciones usa un brik entero de 200 ml (214 g).",
+  time:22,
+  active:9,
+  ingredients:[[214,"g","leche evaporada"],[90,"g","cebolla"],[80,"g","zanahoria"],[80,"ml","caldo de pollo"],[5,"g","ajo"],[2,"cdita","curry en polvo"],[0.25,"cdita","cúrcuma molida"]],
+  steps:["Pica la cebolla y el ajo y ralla la zanahoria. Ponlos en un cazo con la mitad del caldo y cocina tapado 8 minutos.","Mezcla el curry y la cúrcuma con el caldo restante. Vierte sobre las verduras y cuece destapado 5 minutos, hasta que la zanahoria esté muy tierna.","Tritura la base hasta que quede lisa. Baja el fuego, incorpora la leche evaporada poco a poco y remueve durante 3 minutos sin dejar que hierva."],
+  side:"Corta la pechuga de pollo al roner en dados y báñala con el curry. Sirve con arroz blanco para aprovechar toda la salsa.",
+  finish:"Si la leche se separa al descongelar, bate brevemente con la batidora de mano y calienta a fuego suave mientras remueves."
+ },
+ {
+  id:571,
+  name:"Champiñones, cebolla y tomillo",
+  desc:"Una crema beige de champiñones dorados con cebolla dulce, tomillo y láminas de seta en cada cucharada.",
+  time:25,
+  active:12,
+  ingredients:[[240,"g","champiñones"],[90,"g","cebolla"],[150,"ml","leche semidesnatada"],[80,"ml","caldo de verduras (mitad caldo, mitad agua)"],[0.5,"cdita","tomillo seco"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Limpia los champiñones, sécalos y córtalos en láminas. Extiéndelos en una sartén antiadherente caliente, por tandas si hace falta. Deja que pierdan el agua y se doren por los bordes de 6 a 8 minutos.","Reserva las láminas más doradas. Añade al resto la cebolla picada, el tomillo y el caldo. Raspa el fondo con una espátula y cocina tapado 8 minutos.","Agrega la leche y la pimienta, calienta a fuego suave 3 minutos y tritura hasta obtener una crema fina. Devuelve las láminas reservadas a la salsa."],
+  side:"Sirve sobre filetes de pavo con patata asada y reparte las láminas de champiñón por encima.",
+  finish:"Si la crema queda granulosa, retira primero las láminas, tritura la base templada y vuelve a incorporarlas."
+ },
+ {
+  id:572,
+  name:"Crema de piquillos ahumados",
+  desc:"Piquillos en crema y en tiras con un toque de pimentón ahumado y ajo suave.",
+  time:17,
+  active:8,
+  ingredients:[[240,"g","pimientos del piquillo al natural escurridos"],[65,"g","cebolla"],[60,"g","alubias blancas cocidas y escurridas"],[100,"ml","agua"],[5,"g","ajo"],[1,"cdita","pimentón dulce ahumado"],[8,"ml","vinagre de Jerez"]],
+  steps:["Pica la cebolla y el ajo y cuécelos tapados con la mitad del agua durante 6 minutos. Mientras tanto, corta los piquillos en tiras y aparta una quinta parte.","Disuelve el pimentón en el resto del agua y viértelo en el cazo. Añade las alubias enjuagadas y los piquillos, salvo las tiras reservadas. Cuece destapado 5 minutos.","Tritura con el vinagre hasta obtener una crema roja y lisa. Incorpora las tiras reservadas y cocina un minuto más."],
+  side:"Coloca unos lomos de merluza sobre la crema y sirve con patata cocida en rodajas y las tiras de piquillo por encima.",
+  finish:"Añade un hilo de agua si la crema está compacta y remueve con una espátula para mantener enteras las tiras."
+ },
+ {
+  id:573,
+  name:"Mostaza de Dijon y miel",
+  desc:"La miel suaviza el picante de la Dijon y el vinagre de manzana equilibra esta salsa agridulce.",
+  time:19,
+  active:7,
+  ingredients:[[160,"g","calabacín"],[65,"g","cebolla"],[145,"ml","caldo de pollo"],[55,"g","mostaza de Dijon"],[24,"g","miel"],[10,"ml","vinagre de manzana"],[0.25,"cdita","cúrcuma molida"]],
+  steps:["Pela el calabacín para que la salsa conserve el color dorado. Córtalo en dados pequeños y pica la cebolla.","Cuece las verduras con la cúrcuma y el caldo de 12 a 14 minutos con la tapa entreabierta. Cuando la cebolla esté tierna, tritura hasta que no se vean trozos.","Mezcla la mostaza con la miel y el vinagre en un cuenco. Retira la crema del fuego e incorpora la mezcla con unas varillas."],
+  side:"Pinta con la salsa unas lonchas de pechuga de pollo y sirve el resto para mojar gajos de patata asada.",
+  finish:"Remueve con varillas mientras se templa. Si ha soltado agua, bate antes de reducir para que la mostaza vuelva a ligar la crema."
+ },
+ {
+  id:574,
+  name:"Naranja, jengibre y sésamo",
+  desc:"Una salsa brillante de naranja con jengibre fresco, ralladura cítrica y semillas de sésamo tostado.",
+  time:16,
+  active:7,
+  ingredients:[[310,"ml","zumo de naranja"],[1,"cdita","ralladura de naranja"],[140,"ml","agua"],[12,"g","jengibre fresco"],[12,"g","almidón de maíz"],[10,"ml","vinagre de manzana"],[8,"g","sésamo tostado"]],
+  steps:["Pela el jengibre, córtalo en láminas finas y ponlo a cocer con el zumo y la mitad del agua. Mantén un hervor suave y destapado durante 8 minutos.","Retira las láminas de jengibre. Disuelve el almidón en el agua fría restante, viértelo en un hilo y bate durante 1 o 2 minutos a fuego medio, hasta que la salsa esté brillante.","Fuera del fuego, añade el vinagre y la ralladura de la parte naranja de la piel. Guarda el sésamo seco aparte y espolvoréalo justo al servir."],
+  side:"Mezcla con dados de pollo al roner y sirve con arroz integral y brócoli. Termina con el sésamo tostado.",
+  finish:"Si se ha formado un gel, deshazlo primero con varillas en frío y sigue batiendo al calentarlo hasta recuperar el brillo."
+ },
+ {
+  id:575,
+  name:"Tomate lento y albahaca fresca",
+  desc:"Tomate cocinado despacio con ajo y zanahoria para concentrar su dulzor y albahaca fresca al final.",
+  time:37,
+  active:10,
+  ingredients:[[450,"g","tomate triturado"],[65,"g","cebolla"],[45,"g","zanahoria"],[6,"g","ajo"],[10,"g","albahaca fresca"],[50,"ml","agua"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Ralla la zanahoria y pica la cebolla y el ajo muy finos. Cuécelos tapados con el agua 7 minutos, hasta que la cebolla esté transparente.","Añade el tomate y la pimienta. Cocina en una sartén amplia y destapada de 22 a 25 minutos a fuego medio-bajo, removiendo de vez en cuando hasta que la espátula deje un surco breve.","Tritura la salsa y apaga el fuego. Lava las hojas de albahaca, sécalas, rómpelas con los dedos y mézclalas con el tomate caliente."],
+  side:"Deshilacha la pechuga de pollo en la salsa y mézclala con macarrones recién cocidos.",
+  finish:"Si aparece un borde de agua, calienta la salsa destapada en una sartén amplia y remueve hasta que vuelva a ser uniforme."
+ },
+ {
+  id:576,
+  name:"Crema ligera a la pimienta negra",
+  desc:"Una salsa de color avellana con fondo de carne y pimienta negra añadida en dos tiempos.",
+  time:20,
+  active:8,
+  ingredients:[[120,"g","cebolla"],[165,"ml","caldo de carne diluido (1 pastilla por litro de agua)"],[155,"ml","leche semidesnatada"],[9,"g","almidón de maíz"],[1.25,"cdita","pimienta negra molida"]],
+  steps:["Corta la cebolla muy fina. Cuécela en una sartén antiadherente con un tercio del caldo 6 minutos, hasta que el líquido se evapore. Remueve un par de minutos más para dorarla ligeramente.","Añade el caldo restante y la mitad de la pimienta. Despega con una espátula el fondo tostado, cuece 4 minutos y tritura bien.","Deslíe el almidón en la leche fría e incorpóralo a la base. Cocina a fuego medio de 2 a 3 minutos sin dejar de remover, hasta que espese. Apaga el fuego y añade la pimienta restante."],
+  side:"Cubre un filete de ternera o una pechuga de pavo y acompaña con patatas al horno y champiñones.",
+  finish:"Calienta despacio con varillas para deshacer los pequeños grumos de almidón. Si persisten, dale un toque de batidora."
+ },
+ {
+  id:577,
+  name:"Tomate rústico con aceitunas y alcaparras",
+  desc:"Dados de tomate cocinados en su jugo con rodajas de aceituna negra y el punto salino de las alcaparras.",
+  time:25,
+  active:10,
+  ingredients:[[380,"g","tomate"],[55,"g","aceitunas negras sin hueso escurridas"],[25,"g","alcaparras en vinagre escurridas"],[20,"g","tomate concentrado"],[6,"g","ajo"],[0.5,"cdita","orégano seco"],[35,"ml","agua"]],
+  steps:["Corta el tomate maduro en dados y recoge el jugo de la tabla. Pica el ajo y corta las aceitunas en rodajas gruesas.","Cuece el ajo con el agua 2 minutos. Agrega el tomate con su jugo, el concentrado y el orégano. Cocina destapado de 12 a 15 minutos, aplastando solo una parte de los dados con la espátula.","Enjuaga las alcaparras y escúrrelas bien. Añádelas con las aceitunas y cocina 3 minutos más para que el tomate absorba su sabor."],
+  side:"Sirve sobre lomos de merluza con arroz blanco o mezcla con tiras de pollo y espaguetis.",
+  finish:"Si se separa el jugo del tomate, aplasta unos dados contra la pared del cazo mientras se calienta. Deja enteras las aceitunas y las alcaparras."
+ },
+ {
+  id:578,
+  name:"Ajo asado y tomillo",
+  desc:"Una crema blanca de alubias con ajo asado suave, tomillo y dientes dorados que se deshacen al tocarlos.",
+  time:48,
+  active:10,
+  ingredients:[[45,"g","ajo"],[165,"g","alubias blancas cocidas y escurridas"],[230,"ml","caldo de verduras (mitad caldo, mitad agua)"],[0.5,"cdita","tomillo seco"],[12,"ml","zumo de limón"]],
+  steps:["Precalienta el horno a 190 °C. Pon los dientes de ajo con piel en una fuente pequeña, añade un chorrito del caldo y tapa. Asa de 30 a 35 minutos, hasta que estén blandos al presionarlos.","Enjuaga y escurre las alubias. Cuécelas 5 minutos con el resto del caldo y el tomillo mientras pelas los ajos asados.","Aparta algunos dientes enteros. Tritura los demás con las alubias, el líquido de la fuente y el zumo de limón hasta obtener una crema sedosa. Reparte los ajos reservados sobre la crema."],
+  side:"Extiende bajo una pechuga de pollo en lonchas y completa el plato con judías verdes y patata asada.",
+  finish:"Aligera la crema con agua caliente poco a poco. Mezcla alrededor de los dientes de ajo para que conserven su forma."
+ },
+ {
+  id:579,
+  name:"Cebolla dorada al vinagre de Jerez",
+  desc:"Hebras de cebolla muy melosas en un jugo oscuro con la acidez del vinagre de Jerez.",
+  time:42,
+  active:17,
+  ingredients:[[380,"g","cebolla"],[210,"ml","caldo de carne diluido (1 pastilla por litro de agua)"],[25,"ml","vinagre de Jerez"],[15,"g","tomate concentrado"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Corta la cebolla en plumas finas. Ponla en una sartén antiadherente amplia con un cuarto del caldo y cocina tapada 10 minutos para ablandarla.","Destapa y cocina de 18 a 20 minutos a fuego medio, removiendo a menudo. Cada vez que se dore el fondo, añade un poco de caldo y raspa con la espátula. Reserva la mitad del caldo para el final.","Cuando la cebolla esté de color ámbar oscuro, añade el tomate concentrado y remueve un minuto. Vierte el vinagre, deja que burbujee y agrega la pimienta y el caldo reservado.","Cuece 6 minutos. Tritura la mitad de la salsa y mézclala con la otra mitad para conservar las hebras de cebolla."],
+  side:"Reparte la cebolla sobre lomo de cerdo o pechuga de pavo y acompaña con puré de boniato.",
+  finish:"Calienta en sartén y separa las hebras con una espátula. Si el jugo está muy reducido, añade agua a pequeños chorros."
+ },
+ {
+  id:580,
+  name:"Limón y romero",
+  desc:"Una salsa clara y brillante con el perfume de la piel de limón y un fondo delicado de romero.",
+  time:15,
+  active:7,
+  ingredients:[[1,"ud","limón"],[340,"ml","caldo de pollo (mitad caldo, mitad agua)"],[60,"ml","agua"],[12,"g","almidón de maíz"],[0.5,"cdita","romero seco"],[4,"g","ajo"]],
+  steps:["Lava el limón, retira la parte amarilla de la piel en tiras finas y exprime el zumo. Aplasta el ajo con el lado plano del cuchillo.","Calienta el caldo con el ajo, el romero y la piel. Deja cocer suavemente 6 minutos y cuela para que el fondo quede claro.","Disuelve el almidón en el agua fría. Viértelo sobre el caldo caliente y remueve de 1 a 2 minutos hasta que esté translúcido y cubra la cuchara. Retira del fuego y mezcla con el zumo colado."],
+  side:"Vierte sobre pechuga de pollo en lonchas finas y acompaña con arroz largo y espárragos.",
+  finish:"Bate con varillas desde que empieces a calentar para reunir el líquido y el almidón. Evita una reducción larga para conservar el sabor fresco del limón."
+ },
+ {
+  id:581,
+  name:"Mexicana de pimientos y cayena",
+  desc:"Tomate en dados, pimientos de dos colores y cebolla morada con un toque picante de cayena, lima y cilantro.",
+  time:22,
+  active:11,
+  ingredients:[[230,"g","tomate"],[90,"g","pimiento rojo"],[75,"g","pimiento verde"],[75,"g","cebolla morada"],[20,"ml","zumo de lima"],[8,"g","cilantro fresco"],[0.25,"cdita","cayena molida"],[0.5,"cdita","comino molido"],[40,"ml","agua"]],
+  steps:["Retira las semillas de los pimientos. Corta los pimientos, la cebolla y el tomate en dados pequeños de tamaño parecido. Lava el cilantro y separa las hojas de los tallos tiernos.","Pon los pimientos y la cebolla en una sartén con el agua y los tallos picados. Tapa y cocina 5 minutos para que empiecen a ablandarse.","Incorpora el tomate con su jugo, el comino y la cayena. Cocina destapado de 8 a 10 minutos, removiendo con suavidad, hasta que el jugo espese y aún se distingan los dados.","Retira del fuego y mezcla el zumo de lima. Añade las hojas de cilantro recién picadas al servir y deja algunas enteras por encima."],
+  side:"Reparte sobre tiras de pollo o pavo y acompaña con tortillas de trigo calientes o arroz con maíz.",
+  finish:"Si los pimientos sueltan agua, aparta los dados con una espumadera, reduce el jugo en la sartén y vuelve a mezclar justo al final."
+ },
+ {
+  id:582,
+  name:"Curry de mango y coco",
+  desc:"El mango maduro da cuerpo a este curry dorado y la lima le deja un final fresco.",
+  time:18,
+  active:8,
+  ingredients:[[200,"g","mango pelado y sin hueso"],[90,"ml","leche de coco de lata"],[65,"g","cebolleta"],[90,"ml","agua"],[8,"g","jengibre fresco"],[1.5,"cdita","curry en polvo"],[15,"ml","zumo de lima"]],
+  steps:["Pica la cebolleta y ralla el jengibre pelado. Cuécelos tapados con la mitad del agua durante 5 minutos.","Añade el curry y remueve medio minuto. Incorpora el mango en dados y el resto del agua. Cocina destapado 5 minutos, hasta que el mango se deshaga al presionarlo.","Agita la leche de coco, incorpórala y cocina a fuego suave 2 minutos. Retira del fuego y añade la lima. Aparta unos dados de mango tierno antes de triturar y devuélvelos a la crema al final."],
+  side:"Corta la pechuga de pollo en lonchas, cúbrela con el curry y sirve arroz basmati al lado para recoger la salsa.",
+  finish:"Si el coco se separa al descongelar, bate con varillas mientras la salsa se calienta a fuego suave."
+ },
+ {
+  id:583,
+  name:"Manzana Golden a la mostaza de Dijon",
+  desc:"Una crema de manzana y puerro con el punto picante de la mostaza recién mezclada.",
+  time:22,
+  active:8,
+  ingredients:[[230,"g","manzana Golden pelada y sin corazón"],[75,"g","puerro limpio"],[145,"ml","agua"],[30,"g","mostaza de Dijon"],[8,"ml","vinagre de manzana"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Corta el puerro en rodajas finas y la manzana en dados pequeños. Ablanda el puerro 5 minutos, tapado, con un tercio del agua.","Añade la manzana, la pimienta y el agua restante. Cuece con la tapa entreabierta de 10 a 12 minutos, hasta que la fruta esté tierna.","Aparta unos dados de manzana y tritura la mezcla. Fuera del fuego incorpora el vinagre y la mostaza con unas varillas. Devuelve los dados de manzana a la salsa."],
+  side:"Extiende una capa bajo el lomo de cerdo en medallones y acompaña con patata asada con piel.",
+  finish:"Si queda demasiado espesa, incorpora agua poco a poco con las varillas hasta que caiga de la cuchara en una cinta ancha."
+ },
+ {
+  id:584,
+  name:"Mandarina al romero",
+  desc:"La zanahoria suaviza el zumo de mandarina y una infusión corta de romero aporta un toque de monte.",
+  time:24,
+  active:9,
+  ingredients:[[200,"ml","zumo de mandarina"],[0.5,"cdita","ralladura de mandarina"],[120,"g","zanahoria"],[55,"g","cebolla"],[110,"ml","agua"],[0.5,"cdita","romero seco"],[10,"ml","vinagre de Jerez"]],
+  steps:["Calienta el agua con el romero. Cuando empiece a hervir, aparta del fuego, tapa y deja infusionar 4 minutos. Mientras tanto, ralla la zanahoria y pica la cebolla.","Cuela la infusión sobre las verduras. Añade la mitad del zumo y cuece con la tapa entreabierta de 12 a 14 minutos, hasta que la zanahoria esté blanda.","Tritura con el zumo restante y el vinagre. Cocina destapado 2 minutos y, fuera del fuego, mezcla la ralladura de la parte naranja de la piel."],
+  side:"Sirve sobre pechuga de pavo cortada al bies y acompaña con boniato al horno y judías verdes.",
+  finish:"Si al descongelar suelta líquido, vuelve a triturar brevemente y deja que espese destapada antes de servir."
+ },
+ {
+  id:585,
+  name:"Pera a la pimienta negra",
+  desc:"Una salsa aterciopelada en la que el dulzor de la pera deja paso al picante de la pimienta.",
+  time:20,
+  active:8,
+  ingredients:[[230,"g","pera pelada y sin corazón"],[90,"g","coliflor limpia"],[45,"g","cebolleta"],[115,"ml","agua"],[12,"ml","zumo de limón"],[0.75,"cdita","pimienta negra molida"]],
+  steps:["Separa la coliflor en ramitos muy pequeños y corta la cebolleta fina. Cuece ambas con el agua en un cazo tapado durante 8 minutos.","Agrega la pera en dados y la mitad de la pimienta. Cuece destapado de 5 a 7 minutos, hasta que la coliflor se aplaste fácilmente.","Tritura a máxima potencia con el zumo de limón. Incorpora el resto de la pimienta con una cuchara para que queden las motas visibles."],
+  side:"Va muy bien con solomillo de cerdo en lonchas y una guarnición de champiñones y patata al horno.",
+  finish:"Si notas la pera algo granulosa, pasa la salsa caliente por un colador fino presionando con el dorso de una cuchara."
+ },
+ {
+  id:586,
+  name:"Barbacoa de ciruelas y tomate ahumado",
+  desc:"La ciruela pasa aporta el dulzor y el brillo de una barbacoa casera con un fondo de pimentón ahumado.",
+  time:26,
+  active:9,
+  ingredients:[[250,"g","tomate triturado"],[60,"g","ciruelas pasas sin hueso"],[60,"g","cebolla"],[100,"ml","agua"],[20,"g","tomate concentrado"],[20,"ml","vinagre de manzana"],[5,"g","ajo"],[1.5,"cdita","pimentón dulce ahumado"],[0.25,"cdita","cayena molida"]],
+  steps:["Pica las ciruelas, la cebolla y el ajo. Cuécelos tapados con el agua 7 minutos para ablandar la fruta.","Mezcla el tomate concentrado con el pimentón y la cayena. Incorpora al cazo junto con el tomate triturado y el vinagre.","Cocina destapado a fuego medio-bajo de 12 a 15 minutos, removiendo a menudo. Cuando al pasar la espátula se vea el fondo un instante, tritura hasta que quede brillante."],
+  side:"Mezcla con pollo deshilachado y acompaña con gajos de patata y maíz a la plancha.",
+  finish:"Para usarla como glaseado, caliéntala en una sartén amplia y remueve hasta que se adhiera al dorso de la cuchara."
+ },
+ {
+  id:587,
+  name:"Orejones de albaricoque y jengibre",
+  desc:"Una salsa anaranjada y agridulce con fruta seca, naranja y el toque vivo del jengibre fresco.",
+  time:23,
+  active:8,
+  ingredients:[[75,"g","orejones de albaricoque"],[110,"ml","zumo de naranja"],[160,"ml","agua"],[70,"g","zanahoria"],[45,"g","cebolleta"],[10,"g","jengibre fresco"],[15,"ml","vinagre de manzana"]],
+  steps:["Corta los orejones en tiras y ponlos a calentar con el agua y el zumo de naranja. Mientras arrancan a hervir, ralla la zanahoria y el jengibre pelado y pica la cebolleta.","Añade las verduras y el jengibre. Tapa y deja cocer a fuego suave 12 minutos, hasta que los orejones estén hinchados y muy blandos.","Retira la tapa y reduce 3 minutos. Tritura con el vinagre hasta que desaparezcan las hebras de jengibre."],
+  side:"Sirve con dados de pechuga de pollo y arroz largo mezclado con guisantes.",
+  finish:"Los orejones espesan al reposar. Al recalentar, añade un hilo de agua y remueve hasta que la salsa vuelva a fluir."
+ },
+ {
+  id:588,
+  name:"Cacahuete tostado y lima",
+  desc:"Una crema de cacahuete con lima y jengibre, rematada con trocitos crujientes de fruto seco.",
+  time:17,
+  active:8,
+  ingredients:[[40,"g","crema de cacahuete 100 %"],[10,"g","cacahuetes tostados sin sal"],[100,"g","zanahoria"],[260,"ml","agua"],[25,"ml","zumo de lima"],[4,"g","ajo"],[6,"g","jengibre fresco"],[0.25,"cdita","cayena molida"]],
+  steps:["Ralla la zanahoria y el jengibre pelado. Cuécelos con el ajo picado, el agua y la cayena de 9 a 11 minutos, hasta que la zanahoria esté muy tierna.","Retira del fuego y tritura con la crema de cacahuete. Incorpora el zumo de lima en un hilo mientras sigues batiendo.","Reserva los cacahuetes enteros y secos aparte. Pícalos justo al servir y espárcelos sobre la salsa para que conserven el crujido."],
+  side:"Sírvela junto a tiras de pollo con arroz jazmín y brócoli al vapor para ir mojando cada bocado.",
+  finish:"Bate la crema con un chorrito de agua templada si se ha apelmazado. Añade el cacahuete picado en el plato."
+ },
+ {
+  id:589,
+  name:"Almendra tostada y azafrán",
+  desc:"El azafrán tiñe de amarillo una crema de almendras y alubias blancas con un suave sabor a ajo.",
+  time:21,
+  active:10,
+  ingredients:[[40,"g","almendra cruda pelada"],[90,"g","alubias blancas cocidas y escurridas"],[60,"g","puerro limpio"],[275,"ml","agua"],[5,"g","ajo"],[1,"ud","sobre de azafrán en hebras (0,1 g)"],[12,"ml","zumo de limón"]],
+  steps:["Calienta el agua y reserva un tercio en una taza. Desmenuza las hebras de azafrán en la taza y tapa mientras preparas la base.","Pica las almendras y tuéstalas en un cazo seco a fuego medio de 2 a 3 minutos, removiendo hasta que empiecen a dorarse.","Añade el puerro y el ajo en láminas, las alubias y el agua sin azafrán. Cuece tapado 10 minutos, hasta que el puerro esté tierno.","Vierte la infusión con las hebras y tritura a máxima potencia. Mezcla el zumo de limón al final."],
+  side:"Haz una base de salsa para un lomo de merluza y añade patata cocida en rodajas y unas judías verdes.",
+  finish:"Las alubias dan bastante cuerpo. Remueve con varillas al calentar y ajusta con agua hasta que la crema cubra el pescado sin formar una pasta."
+ },
+ {
+  id:590,
+  name:"Vino tinto y cebolla morada",
+  desc:"Una reducción de vino tinto con tomillo y tiras de cebolla morada tan tiernas que se deshacen en la boca.",
+  time:35,
+  active:10,
+  ingredients:[[260,"g","cebolla morada"],[180,"ml","vino tinto seco"],[140,"ml","agua"],[18,"g","tomate concentrado"],[0.5,"cdita","tomillo seco"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Corta la cebolla en plumas finas. Ponla en una sartén amplia con la mitad del agua y cuécela tapada 10 minutos, removiendo a mitad de cocción.","Añade el tomate concentrado, el tomillo y la pimienta. Remueve un minuto, vierte el vino y cocina destapado unos 10 minutos, hasta que el líquido se reduzca a la mitad.","Agrega el agua restante y deja cocer de 6 a 8 minutos, hasta que la cebolla esté melosa. Aparta algunas tiras con una espumadera.","Tritura el resto con su jugo y reincorpora las tiras reservadas."],
+  side:"Reparte sobre filetes de ternera o pechuga de pavo y acompaña con puré de patata y zanahorias asadas.",
+  finish:"Remueve con una espátula para mantener enteras las tiras de cebolla. Si queda suelta, redúcela en una sartén ancha."
+ },
+ {
+  id:591,
+  name:"Sidra natural y manzana",
+  desc:"La sidra seca da un punto ácido a la crema de puerro y manzana, con láminas de fruta tierna.",
+  time:27,
+  active:10,
+  ingredients:[[200,"ml","sidra natural seca"],[180,"g","manzana Golden pelada y sin corazón"],[90,"g","puerro limpio"],[80,"ml","agua"],[0.5,"cdita","tomillo seco"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Lamina el puerro y cuécelo tapado con el agua 6 minutos. Corta la manzana en láminas finas y reserva una cuarta parte.","Incorpora la manzana restante, la sidra, el tomillo y la pimienta. Cuece destapado de 10 a 12 minutos, hasta que la fruta se pueda aplastar con un tenedor.","Tritura la base y devuélvela al cazo. Añade las láminas reservadas y cuece a fuego suave de 4 a 5 minutos para que queden tiernas sin deshacerse."],
+  side:"Coloca las láminas de manzana sobre pechuga de pollo fileteada y sirve la crema alrededor con patatas al vapor.",
+  finish:"Calienta a fuego suave y mueve el cazo en círculos para ligar la crema sin romper las láminas de manzana."
+ },
+ {
+  id:592,
+  name:"Salsa verde de perejil y ajo",
+  desc:"El perejil fresco perfuma una salsa de ajo suave que liga con un puñado de alubias blancas.",
+  time:15,
+  active:8,
+  ingredients:[[25,"g","perejil fresco"],[10,"g","ajo"],[140,"g","alubias blancas cocidas y escurridas"],[250,"ml","caldo de verduras (mitad caldo, mitad agua)"],[10,"ml","zumo de limón"]],
+  steps:["Lava el perejil y separa las hojas de los tallos tiernos. Pica los tallos y corta el ajo en láminas finas.","Cuece el ajo y los tallos en el caldo a fuego suave durante 7 minutos, hasta que el ajo se deshaga al presionarlo.","Incorpora las alubias enjuagadas, cuece 3 minutos más y tritura hasta obtener una crema fina.","Retira del fuego, añade las hojas y el zumo de limón y tritura de nuevo brevemente para conservar el color verde."],
+  side:"Extiende la salsa bajo unos lomos de merluza y acompaña con patata cocida en rodajas.",
+  finish:"Si las alubias han espesado mucho la salsa, añade agua poco a poco mientras bates con varillas hasta que cubra el dorso de la cuchara."
+ },
+ {
+  id:593,
+  name:"Calabaza asada al tomillo",
+  desc:"Los bordes tostados de la calabaza le dan un dulzor que el tomillo y el vinagre de manzana equilibran.",
+  time:45,
+  active:10,
+  ingredients:[[340,"g","calabaza pelada"],[70,"g","cebolla"],[0.5,"cdita","tomillo seco"],[100,"ml","caldo de pollo"],[8,"ml","vinagre de manzana"]],
+  steps:["Precalienta el horno a 210 °C. Corta la calabaza en dados de unos 2 cm y la cebolla en gajos de grosor parecido.","Extiende las verduras sobre papel de horno en una sola capa. Asa de 25 a 30 minutos, dándoles la vuelta a mitad de cocción, hasta que la calabaza esté tierna y dorada.","Calienta el caldo con el tomillo durante 3 minutos. Tritura las verduras con el vinagre y añade el caldo poco a poco hasta obtener una salsa aterciopelada."],
+  side:"Corta la pechuga de pollo al roner en lonchas y cúbrelas con la salsa. Sirve arroz integral al lado.",
+  finish:"Si al descongelarse suelta agua, vuelve a integrarla con la batidora antes de decidir si hace falta aligerar la salsa."
+ },
+ {
+  id:594,
+  name:"Puerro y coliflor a la pimienta",
+  desc:"El puerro cocido lentamente da un fondo dulce a esta crema blanca de coliflor con pimienta negra.",
+  time:28,
+  active:9,
+  ingredients:[[130,"g","puerro limpio"],[190,"g","coliflor limpia"],[140,"ml","caldo de verduras (mitad caldo, mitad agua)"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Corta el puerro en rodajas finas y separa la coliflor en ramitos pequeños. Lamina los tallos tiernos para que se cuezan a la vez.","Pon el puerro en un cazo con un fondo de caldo. Tapa y deja que se ablande a fuego suave durante 7 minutos, removiendo a mitad de cocción.","Agrega la coliflor y el resto del caldo. Tapa y cuece de 12 a 15 minutos, hasta poder aplastar los tallos con el tenedor.","Tritura con la pimienta durante un minuto y pasa la crema por un colador si quedan hebras de puerro."],
+  side:"Viértela sobre pechuga de pavo a la plancha con arroz largo y champiñones.",
+  finish:"Bate la salsa caliente con la batidora de mano, con el cabezal sumergido para alisarla sin hacer espuma."
+ },
+ {
+  id:595,
+  name:"Romesco de pimiento y avellanas",
+  desc:"Una versión ligera del romesco con pimiento asado, avellanas crujientes y un toque de Jerez.",
+  time:20,
+  active:10,
+  ingredients:[[210,"g","pimiento rojo asado y escurrido"],[170,"g","tomate triturado"],[32,"g","avellanas tostadas sin sal"],[6,"g","ajo"],[15,"g","pulpa de pimiento choricero"],[12,"ml","vinagre de Jerez"],[0.5,"cdita","pimentón dulce ahumado"]],
+  steps:["Ralla el ajo y mézclalo en un cazo con el tomate y la pulpa de pimiento choricero. Cuece destapado a fuego medio unos 10 minutos, removiendo hasta que espese.","Trocea el pimiento asado, añádelo con el pimentón y cocina 2 minutos más. Retira del fuego.","Pica las avellanas a pulsos hasta obtener una arena gruesa. Añade las verduras y el vinagre y tritura a intervalos cortos para dejar algo de grano."],
+  side:"Pon una cucharada sobre cada filete de pollo dorado y sirve con patatas al horno y judías verdes.",
+  finish:"Remueve con una espátula para ligar el jugo del pimiento con la avellana y conservar los pequeños trocitos del fruto seco."
+ },
+ {
+  id:596,
+  name:"Guisantes al limón",
+  desc:"El limón aviva el dulzor del guisante y deja un final fresco en esta salsa de color verde intenso.",
+  time:17,
+  active:8,
+  ingredients:[[220,"g","guisantes congelados"],[60,"g","cebolleta"],[145,"ml","caldo de verduras (mitad caldo, mitad agua)"],[18,"ml","zumo de limón"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Pica la cebolleta muy fina y cuécela tapada en el caldo durante 5 minutos.","Agrega los guisantes directamente del congelador. Cuando vuelva a hervir, cuécelos el tiempo indicado en el envase, hasta que estén tiernos.","Retira del fuego, aparta algunos guisantes y tritura el resto con el zumo de limón y la pimienta. Pasa por un colador fino, presionando con una cuchara para separar las pieles. Añade los guisantes enteros."],
+  side:"Sirve como base de unos filetes de merluza con arroz basmati para recoger la salsa.",
+  finish:"Si el puré está compacto, incorpora un hilo de agua caliente mientras remueves para que vuelva a caer en cinta."
+ },
+ {
+  id:597,
+  name:"Brócoli con queso ligero",
+  desc:"Los ramitos de brócoli y el queso de untar forman una salsa cremosa con un punto de ajo.",
+  time:20,
+  active:9,
+  ingredients:[[220,"g","brócoli limpio"],[80,"g","queso de untar ligero"],[130,"ml","agua"],[5,"g","ajo"],[0.25,"cdita","pimienta negra molida"]],
+  steps:["Separa los ramitos de brócoli y corta la parte tierna del tallo en láminas finas. Pela y lamina el ajo.","Pon el agua, el tallo y el ajo en un cazo pequeño con tapa. Cuece 4 minutos, añade los ramitos y cocina tapado de 6 a 8 minutos, hasta que estén tiernos.","Aparta algunos ramitos y tritura el resto con su agua de cocción y la pimienta. Fuera del fuego, incorpora el queso poco a poco y bate hasta que se funda. Reparte los ramitos sobre la crema."],
+  side:"Mezcla la salsa con macarrones recién cocidos y añade pechuga de pollo al roner cortada en dados.",
+  finish:"Remueve a fuego suave para que el queso no se separe. Si aparecen grumos, retira del fuego y da unos pulsos de batidora."
+ },
+ {
+  id:598,
+  name:"Berenjena asada con tomate y albahaca",
+  desc:"La pulpa de berenjena asada espesa el tomate y le da una textura melosa que se pega a la carne.",
+  time:50,
+  active:12,
+  ingredients:[[320,"g","berenjena"],[230,"g","tomate triturado"],[7,"g","ajo"],[8,"g","albahaca fresca"],[8,"ml","vinagre de Jerez"]],
+  steps:["Precalienta el horno a 220 °C. Abre la berenjena a lo largo, marca la pulpa en rombos sin atravesar la piel y colócala con el corte hacia abajo sobre papel de horno.","Asa de 30 a 35 minutos, hasta que la piel se hunda al presionarla. Mientras tanto, cuece el tomate con el ajo picado durante 10 minutos a fuego medio.","Saca la pulpa de la berenjena con una cuchara y añádela al tomate. Cocina todo junto 3 minutos, deshaciendo la pulpa con una espátula.","Retira del fuego, agrega el vinagre y las hojas de albahaca lavadas y tritura a pulsos hasta dejar una salsa ligeramente rústica."],
+  side:"Reparte sobre albóndigas de pavo y acompaña con espaguetis recién cocidos.",
+  finish:"Si el tomate ha soltado líquido, deja que se evapore en una sartén amplia y remueve hasta que la espátula abra un surco breve."
+ },
+ {
+  id:599,
+  name:"Maíz y pimiento amarillo a la lima",
+  desc:"El maíz dulce y el pimiento amarillo dan una salsa dorada que se aligera con unas gotas de lima.",
+  time:23,
+  active:10,
+  ingredients:[[180,"g","maíz dulce escurrido"],[170,"g","pimiento amarillo"],[50,"g","cebolla"],[90,"ml","agua"],[15,"ml","zumo de lima"]],
+  steps:["Retira las semillas del pimiento y corta la pulpa y la cebolla en dados pequeños.","Cuece ambas verduras con el agua en un cazo tapado de 10 a 12 minutos, hasta que el pimiento esté muy blando.","Añade el maíz escurrido y cocina 3 minutos más destapado. Aparta unos granos y tritura el resto a máxima potencia.","Pasa por un colador fino, presiona para extraer la pulpa y mezcla con el zumo de lima fuera del fuego. Añade los granos de maíz reservados."],
+  side:"Sírvela sobre tiras de pollo con arroz blanco y pimientos asados, o úsala para ligar el relleno de unas fajitas.",
+  finish:"Bate con varillas desde el centro del cazo y añade un poco de agua si el almidón del maíz deja la salsa demasiado densa."
+ },
+ {
+  id:600,
+  name:"Espinacas a la nuez moscada",
+  desc:"La alubia blanca da cuerpo a las espinacas y la nuez moscada aporta el aroma de una bechamel casera.",
+  time:18,
+  active:9,
+  ingredients:[[180,"g","espinacas frescas"],[130,"g","alubias blancas cocidas y escurridas"],[60,"g","puerro limpio"],[110,"ml","caldo de verduras (mitad caldo, mitad agua)"],[0.25,"cdita","nuez moscada molida"]],
+  steps:["Corta el puerro en medias lunas finas y cuece tapado con el caldo durante 7 minutos.","Enjuaga las alubias, añádelas al puerro y cocina 3 minutos. Tritura hasta que la base quede lisa.","Lava las espinacas y añádelas por tandas, removiendo para que pierdan volumen. Cocina 3 minutos desde que añadas las últimas hojas.","Incorpora la nuez moscada y tritura de nuevo hasta que desaparezcan las hebras de las hojas."],
+  side:"Cubre con la crema unas lonchas de pechuga de pollo y acompaña con boniato asado en dados.",
+  finish:"Integra primero el líquido que hayan soltado las espinacas y aplasta con la espátula cualquier grumo de la crema de alubias."
+ },
+ {
+  id:601,
+  name:"Zanahoria asada al comino",
+  desc:"La zanahoria se dora en el horno y gana un toque tostado que combina con el comino y el limón.",
+  time:45,
+  active:10,
+  ingredients:[[320,"g","zanahoria"],[70,"g","cebolla morada"],[0.5,"cdita","comino molido"],[115,"ml","caldo de pollo"],[15,"ml","zumo de limón"]],
+  steps:["Precalienta el horno a 210 °C. Corta las zanahorias en rodajas de 1 cm y la cebolla en gajos gruesos.","Coloca las verduras sobre papel de horno sin amontonarlas. Asa de 25 a 30 minutos, dándoles la vuelta a mitad de cocción, hasta que el centro de la zanahoria esté tierno.","Calienta el caldo con el comino 2 minutos y viértelo sobre las verduras asadas. Deja reposar un par de minutos para ablandar los bordes dorados.","Aparta unas rodajas de zanahoria asada. Tritura el resto con el zumo de limón hasta que la salsa quede lisa y brillante. Coloca las rodajas encima."],
+  side:"Sirve sobre lomo de cerdo en medallones o pollo al roner, con arroz largo y calabacín a la plancha.",
+  finish:"Si la zanahoria queda algo fibrosa, bate con un chorrito de agua caliente y pasa la salsa por un colador fino."
+ }
+];
+for(const r of sauces){
+ r.sauce=true;
+ r.section='Salsas';
+ r.freeze='Pesa la salsa terminada sin el recipiente y divide el peso entre el número de raciones. Reparte en recipientes poco profundos y refrigera enseguida, siempre antes de dos horas. Una vez fría, tapa, etiqueta y congela a −18 °C o menos.';
+ r.finish='Descongela una ración en la nevera. Recalienta una sola vez, removiendo hasta mantener toda la salsa a 70 °C durante 2 minutos. '+r.finish;
+}
+
+for(const r of [...recipes,...sauces]){
  r.storeReady=r.ingredients.every(([,u,key])=>storeReady(referenceFor(key)));
  for(const row of r.ingredients){
    const ref=referenceFor(row[2]);
