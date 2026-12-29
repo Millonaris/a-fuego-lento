@@ -448,6 +448,8 @@ function badge(){let b=$('.badge');b.textContent=Object.keys(db.cart).length;b.h
 let timer;
 function notify(s){clearTimeout(timer);let t=$('#toast');t.textContent=s;t.classList.add('visible');timer=setTimeout(()=>t.classList.remove('visible'),2400)}
 const isFav=id=>db.fav.includes(id);
+// Los corazones, el menú y las valoraciones siempre pertenecen a la persona actual.
+const inFavorites=id=>window.Pareja?.includes(id)??isFav(id);
 function fav(r){return '<button class="round fav '+(isFav(r.id)?'on':'')+'" data-fav="'+r.id+'" aria-label="Favorita, '+r.name+'" aria-pressed="'+isFav(r.id)+'">'+ico('heart')+'</button>'}
 function stats(r,clock=true){
  if(!clock)return `<div class="nutrients"><span><b>${r.kcal}</b> kcal</span><span><b>${gramsText(r.protein)}</b> proteína</span><span><b>${gramsText(r.carbs)}</b> hidratos</span><span><b>${gramsText(r.fat)}</b> grasa</span></div>`;
@@ -523,7 +525,7 @@ for(const [button,sign] of [['.railNext',1],['.railBack',-1]]){
 }
 $('#moreTypes').onclick=()=>{
  $('#categoryChoices').innerHTML=collections.map(([name,id])=>{
-   const n=libraryOrder.filter(r=>matches(r,name,false)&&(page!=='favoritas'||isFav(r.id))).length;
+   const n=libraryOrder.filter(r=>matches(r,name,false)&&(page!=='favoritas'||inFavorites(r.id))).length;
    return `<button data-category="${name}" aria-pressed="${filter===name}" ${n||name==='Todas'?'':'disabled'}>${categoryIcon(id)}<span>${name}</span><b>${n}</b></button>`;
  }).join('');
  categories.showModal();categories.scrollTop=0;
@@ -564,6 +566,7 @@ function card(r){
   <div class="cardBody">
    <div class="cardKind${r.sauce?' sauceKind':''}"><span>${tag}</span>${storageBadge(r)}</div>
    <h3>${r.name}</h3>
+   ${page==='favoritas'&&window.Pareja?.linked()?window.Pareja.label(r.id):''}
    <div class="facts">
     <strong>${ico('flame')}${r.kcal} kcal</strong>
     <span title="Proteína" aria-label="${gramsText(r.protein)} de proteína"><i></i>${gramsText(r.protein)} <b>prot.</b></span>
@@ -711,7 +714,7 @@ function satisfies(r,f,b){
 }
 function matching(f){
  const b=balanceLeft();
- return (f.side?libraryOrder.map(r=>compareDish(r,f)):libraryOrder).filter(r=>(page!=='favoritas'||isFav(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
+ return (f.side?libraryOrder.map(r=>compareDish(r,f)):libraryOrder).filter(r=>(page!=='favoritas'||inFavorites(r.id))&&matches(r)&&(!showNew||r.isNew)&&satisfies(r,f,b)&&(!query.value.trim()||naturalQuery(r,query.value)));
 }
 function forMode(list){return kind.value?list.filter(r=>r.mode===kind.value):list}
 const refine=$('#refine'),applyButton=$('#applyCriteria'),strip=$('#selections'),familyBox=$('#families');
@@ -1007,12 +1010,14 @@ function render(){
  pool=list;$('#lottery').disabled=!pool.length;
  activeFilters();
  $('#results').textContent=criteria.day?'Se tienen en cuenta las calorías y la grasa disponibles en Mi día para el plato que ves.':'';
- $('#heading').innerHTML=(page==='favoritas'?'Mis favoritas':filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':filter!=='Todas'?filter:'Recetario')+'<span class="resultnum">'+list.length+'</span>';
+ $('#heading').innerHTML=(page==='favoritas'?(window.Pareja?.title()||'Mis favoritas'):filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':filter!=='Todas'?filter:'Recetario')+'<span class="resultnum">'+list.length+'</span>';
  $('#heading').classList.toggle('wideTitle',filter!=='Todas'&&filter.length>11||page==='favoritas'||filter==='Guisos'||filter==='Mundo'||filter==='Invierno'||filter==='Pasteles');
  grid.classList.toggle('fullFacts',!!(criteria.fat||criteria.carbs||criteria.day||criteria.side||['carbs','carbsGoal','carbsLow','fat'].includes(sort.value)));
- grid.innerHTML=list.map(card).join('')||(page==='favoritas'&&!db.fav.length?empty('heart','Guarda tus platos favoritos','Pulsa el corazón de una receta para encontrarla aquí.'):empty('search','Sin coincidencias','Quita un filtro o prueba con otro ingrediente.',true));
+ const pairEmpty=page==='favoritas'&&window.Pareja?.emptyState();
+ grid.innerHTML=list.map(card).join('')||(pairEmpty||(page==='favoritas'&&!window.Pareja?.linked()&&!db.fav.length?empty('heart','Guarda tus platos favoritos','Pulsa el corazón de una receta para encontrarla aquí.'):empty('search','Sin coincidencias','Quita un filtro o prueba con otro ingrediente.',true)));
+ window.Pareja?.updateBar();
  if(!list.length&&query.value.trim()&&(filter!=='Todas'||kind.value||entries(criteria).length)){
-   const all=libraryOrder.filter(r=>(page!=='favoritas'||isFav(r.id))&&naturalQuery(r,query.value));
+   const all=libraryOrder.filter(r=>(page!=='favoritas'||inFavorites(r.id))&&naturalQuery(r,query.value));
    if(all.length){
      const shortcut=pill('Ver '+countLabel(all.length)+' sin filtros',()=>{
        const term=query.value;reset();query.value=term;setLibraryHash();render();
@@ -1035,6 +1040,7 @@ function reset(to='inicio'){
 function route(){
  if(refine.open)refine.close();
  if(categories.open)categories.close();
+ window.Pareja?.onRoute();
  const path=location.hash.slice(1)||(typeof Hogar==='undefined'?'inicio':'hoy');
  if(typeof Hogar!=='undefined')Hogar.onRoute();
  if(/^receta-\d+$/.test(path)){
@@ -1057,7 +1063,7 @@ function route(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- if(d.fav){const id=+d.fav;db.fav=isFav(id)?db.fav.filter(x=>x!==id):[...db.fav,id];save();$$('[data-fav="'+id+'"]').forEach(x=>{x.classList.toggle('on',isFav(id));x.setAttribute('aria-pressed',isFav(id))});if((page==='favoritas'||criteria.fav)&&!dialog.open)render()}
+ if(d.fav){const id=+d.fav;db.fav=isFav(id)?db.fav.filter(x=>x!==id):[...db.fav,id];save();window.Pareja?.changed(id,isFav(id));$$('[data-fav="'+id+'"]').forEach(x=>{x.classList.toggle('on',isFav(id));x.setAttribute('aria-pressed',isFav(id))});if((page==='favoritas'||criteria.fav)&&!dialog.open)render()}
  else if(d.slide){slide=(slide+featuredMeals.length+Number(d.slide))%featuredMeals.length;featured();hero.querySelector('[data-slide="'+d.slide+'"]').focus({preventScroll:true})}
  else if('method' in d){draftMethod=d.method;refreshDraft()}
  else if('sauce' in d){

@@ -25,6 +25,7 @@
 <script defer src="copias.js"></script>
 <script defer src="hogar.js"></script>
 <script defer src="cocina.js"></script>
+<script defer src="pareja.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -51,6 +52,16 @@
   <button id="lottery" data-ico="dice" aria-label="Sorpréndeme" title="Elegir una receta al azar de los resultados"><span>Sorpréndeme</span></button>
  </div>
 </div>
+<section id="pairBar" aria-label="Favoritas en pareja" hidden>
+ <div id="pairState"><span class="pairSymbol" data-ico="heart"></span><div><strong id="pairTitle">Favoritas en pareja</strong><p id="pairStatus" role="status"></p></div></div>
+ <div id="pairScopes" role="group" aria-label="Quién ha guardado la receta" hidden>
+  <button data-scope="all">Todas <b></b></button>
+  <button data-scope="mine">Mías <b></b></button>
+  <button data-scope="other">Mi pareja <b></b></button>
+  <button data-scope="both">En común <b></b></button>
+ </div>
+ <button type="button" class="btn" id="pairManage" aria-haspopup="dialog" aria-controls="pairDialog">Compartir favoritas</button>
+</section>
 <div class="rail">
  <div id="collectionsBar" role="group" aria-label="Colecciones de recetas"></div>
  <button type="button" class="railBack" data-ico="next" aria-label="Categorías anteriores" hidden></button>
@@ -157,7 +168,14 @@
  <progress id="photoProgress" max="602" value="0" aria-label="Fotos guardadas" hidden></progress>
  <p id="photoStatus" role="status"></p>
  </div>
- <p class="tiny">Favoritas, filtros guardados, compra, congelador, Mi dieta y Mi día se guardan en este navegador para esta dirección. Si borras sus datos, perderás esos cambios.</p>
+ <p class="tiny">Solo se sincronizan los corazones si activas Favoritas en pareja. Los demás datos se guardan en este navegador. Si borras sus datos, perderás los cambios locales y tendrás que vincularlo de nuevo.</p>
+</dialog>
+<dialog id="pairDialog" aria-labelledby="pairHeading">
+ <div class="pairBody">
+  <div class="rHead"><h2 id="pairHeading">Favoritas en pareja</h2><button class="round" data-pair="close" data-ico="close" aria-label="Cerrar"></button></div>
+  <div id="pairContent"></div>
+  <p id="pairMessage" role="status"></p>
+ </div>
 </dialog>
 <dialog id="categories" aria-labelledby="categoryTitle">
  <div class="allCategories">

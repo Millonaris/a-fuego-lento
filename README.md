@@ -40,7 +40,7 @@ La lista manual y la del menú descuentan por separado las cantidades en casa. L
 
 ## Copias locales
 
-Abre [Copias](https://millonaris.github.io/a-fuego-lento/#copias) y pulsa **Descargar copia**. El JSON contiene tus datos personales en texto legible. Guárdalo en privado y transfiérelo directamente al otro dispositivo. Usa **Elegir archivo** para comparar la copia y el estado actual. Al confirmar, los datos se sustituyen y se conserva una copia del estado anterior en ese navegador. No hay cuentas ni sincronización automática entre dispositivos.
+Abre [Copias](https://millonaris.github.io/a-fuego-lento/#copias) y pulsa **Descargar copia**. El JSON contiene tus datos personales en texto legible. Guárdalo en privado y transfiérelo directamente al otro dispositivo. Usa **Elegir archivo** para comparar la copia y el estado actual. Al confirmar, los datos se sustituyen y se conserva una copia del estado anterior en ese navegador. La vinculación de Favoritas se guarda por separado y no se incluye en el archivo. Si estás vinculado, tu perfil compartido mantiene sus corazones tras restaurar.
 
 La app conserva el último estado de hasta siete días de uso según el espacio disponible. Borrar los datos del sitio elimina estas copias. Guarda también un archivo fuera del navegador.
 
@@ -107,11 +107,22 @@ En **Mi dieta**, abre **Editar comida** o **Editar cena** y cambia **Guarnición
 - **Congelados** reúne 6 guarniciones de patata y boniato y 11 de verdura. Pesa la ración congelada. El selector ofrece 200 g al pasar de arroz o pan a verdura y muestra cómo cambian los macros. Las patatas prefritas y el boniato en tiras ya contienen aceite.
 - Usa **Añadir congelado** para combinar varios productos en una comida. Por ejemplo, puedes añadir el relleno de kebab de pollo y elegir media bolsa. La lista de la compra incluye esos productos aunque uses un táper de tu congelador.
 
+## Favoritas en pareja
+
+1. Una persona abre [Favoritas](https://millonaris.github.io/a-fuego-lento/#favoritas) y pulsa **Compartir favoritas → Crear lista e invitar**. Copia el enlace y envíalo por un chat privado.
+2. La otra abre la invitación en el navegador donde guarda sus recetas y pulsa **Aceptar invitación**. También puede pegar el enlace en **Compartir favoritas → Ya tengo una invitación**. Los corazones que ya tenía cada persona se suman a su perfil.
+3. En **Favoritas**, elige **Todas**, **Mías**, **Mi pareja** o **En común**. El corazón de cada tarjeta controla tu selección. Si lo quitas, tu pareja conserva el suyo. El filtro «Solo favoritas» del recetario y de los planes sigue usando tu selección.
+4. En **Gestionar**, usa **Vincular otro dispositivo mío** para llevar tu perfil a otro móvil u ordenador. **Invitar a mi pareja** da acceso al otro perfil. Cada enlace sirve una vez durante 30 minutos y anula el anterior. Cualquier persona que lo use antes podrá ver las dos listas y editar el perfil elegido. En caso de duda, anula la invitación o desconecta los demás dispositivos.
+
+Con conexión, los cambios se envían al marcar un corazón y se consultan periódicamente mientras la web está visible. Los cambios sin conexión quedan en espera. Si pierdes todos los accesos, no hay recuperación por correo. El último dispositivo que se desvincula mediante la app elimina las listas remotas. La copia HTML autónoma sigue siendo local.
+
+La función opcional en Supabase usa un identificador aleatorio por navegador. En la base se guardan las referencias de recetas marcadas, los dos perfiles y datos técnicos de vinculación. Los registros de comida, la dieta, las valoraciones y las copias no se envían. El esquema privado se define en `backend/schema.sql`. La función `backend/favoritas/index.ts` valida las credenciales de los dispositivos. Solo el servidor tiene permiso para llamar a la función SQL.
+
 ## Instalación y uso sin conexión
 
 En Chrome para Android, toca **Instalar** o usa la opción de instalación del navegador. Con internet, abre el panel de instalación y comprueba que las recetas estén listas sin conexión. Puedes descargar también las imágenes de las recetas. Espera al mensaje de confirmación antes de cerrar.
 
-Las fotos de los envases y las etiquetas se consultan en sitios externos y requieren conexión. Los favoritos, la compra y los registros se guardan en el navegador de cada dispositivo. La web y la copia HTML local guardan los datos por separado. Si borras los datos del sitio, se perderán.
+Las fotos de los envases y las etiquetas se consultan en sitios externos y requieren conexión. Los favoritos se guardan localmente y solo se sincronizan si activas Favoritas en pareja. La compra y los registros son locales. La web y la copia HTML local guardan los datos por separado. Si borras los datos del sitio, se perderán.
 
 ## Datos descargables y créditos
 
@@ -130,6 +141,6 @@ Web estática con HTML, CSS y JavaScript, sin compilación. Desde la carpeta de 
 
 Los scripts principales se cargan en este orden para que las recetas puedan resolver sus ingredientes y las fichas estén disponibles al abrir el menú.
 
-`productos.js` → `recetas.js` → `bocados.js` → `motor.js` → `agenda.js` → `fichas.js` → `dieta.js` → `copias.js` → `hogar.js` → `cocina.js`
+`productos.js` → `recetas.js` → `bocados.js` → `motor.js` → `agenda.js` → `fichas.js` → `dieta.js` → `copias.js` → `hogar.js` → `cocina.js` → `pareja.js`
 
 Ejecuta `node validar-hogar.cjs` para comprobar los registros, el inventario, las preferencias y las copias. Ejecuta `node validar-menu.cjs` para comprobar el catálogo, las listas y el planificador. Ejecuta `node validar.cjs` para comprobar las recetas, las raciones, los filtros y los cálculos de hidratos. Al modificar la aplicación, actualiza la versión de la caché en `sw.js`. Al cambiar las imágenes del recetario, revisa la galería en `app.js` y `sw.js`.
