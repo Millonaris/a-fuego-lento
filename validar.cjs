@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(name,'utf8');
 const src=read('recetas.js'),js=read('cocina.js');
-const files=['productos.js','recetas.js','bocados.js','motor.js','agenda.js','fichas.js','dieta.js','copias.js','cocina.js'];
+const files=['productos.js','recetas.js','infantil.js','bocados.js','motor.js','agenda.js','fichas.js','dieta.js','copias.js','cocina.js'];
 function checkEntrypoint(){
  const declared=[...read('index.html').matchAll(/<script\b[^>]*\bsrc=["'](?:\.\/)?([^"'?]+)(?:\?[^"']*)?["']/gi)].map(m=>m[1]).filter(x=>files.includes(x));
  assert.deepEqual(declared,files,'El HTML debe cargar el catálogo antes de las recetas y del motor');
@@ -341,10 +341,49 @@ for(const r of quickMains){
 }
 // El catálogo comparte las recetas del menú, pero el generador de platos conserva su orden propio.
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
-const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack&&!r.sauce);
+const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack&&!r.sauce&&!r.kids);
 const photoIds=Array.from({length:221},(_,i)=>i<105?313+i:i<189?434+(i-105):530+(i-189));
-assert.equal(allRecipes.length,585);
-assert.equal(new Set(ids(allRecipes)).size,585);
+assert.equal(allRecipes.length,635);
+assert.equal(new Set(ids(allRecipes)).size,635);
+// Comidas y cenas infantiles: mismo catálogo, compras y congelador, fuera del plan automático.
+{
+ const kids=engine.find({},'Infantil');
+ assert.deepEqual(ids(kids),Array.from({length:50},(_,i)=>602+i));
+ for(const kidsMeal of ['comidas','cenas']){
+  const rows=engine.find({kidsMeal},'Infantil');
+  assert.equal(rows.length,25);
+  assert(rows.every(r=>r.kids===kidsMeal));
+  assert.deepEqual(ids(rows),ids(engine.find({},'Todas','','infantil '+kidsMeal)));
+ }
+ assert.deepEqual(ids(engine.find({},'Todas','','meal prep')),ids(kids));
+ assert.equal(engine.find({},'Infantil','full').length,24);
+ assert.equal(engine.find({},'Infantil','parts').length,26);
+ assert.deepEqual(ids(engine.find({big:true},'Infantil')),ids(kids));
+ for(const kidsType of ['Carne','Pescado','Arroz','Pasta','Rápidas','Legumbres']){
+  const hits=engine.find({kidsType},'Infantil');
+  assert(hits.length&&hits.length<50,kidsType);
+  if(kidsType==='Rápidas')assert(hits.every(r=>r.time<=20));
+ }
+ for(const r of kids){
+  assert(fs.existsSync('img/'+r.id+'.webp')&&r.steps.length>=3&&r.tip&&r.freeze&&r.finish,r.name);
+  assert.equal(r.mode,r.base?'parts':'full');
+  assert(!r.base||engine.porPartes[r.id][0]===r.base);
+  assert(r.macro.every(v=>Number.isFinite(v)&&v>=0)&&r.kcal>0);
+  assert(r.ingredients.every(([q,u,name])=>q>0&&engine.referenceFor(name)?.unit===u));
+ }
+ for(const n of [1,2,4,8,10,12]){
+  const batch=engine.Agenda.needs(engine.by(620),n);
+  assert.equal(batch.find(row=>row.name==='arroz largo en seco').q,n*30);
+  assert.equal(batch.find(row=>row.name==='pechuga de pavo picada').q,n*55);
+ }
+ const prev=engine.Diet.stock();
+ engine.db.ice.push({id:620,n:8,date:Date.now()},{id:649,n:10,date:Date.now()});
+ assert.deepEqual(engine.Diet.stock(),prev);
+ engine.db.ice.splice(-2);
+ console.log('Infantil · 25 comidas y 25 cenas · 24 platos completos y 26 bases. Compra y stock verificados.');
+}
+
+
 assert.equal(Diet.snacks.length,221);
 assert.deepEqual(ids(snacks),photoIds);
 assert.deepEqual(ids(engine.find({},'Desayunos y meriendas')),photoIds);
@@ -407,11 +446,12 @@ const savedLots=engine.db.ice;
 engine.db.ice=sauceList.map(r=>({id:r.id,n:2}));
 assert.deepEqual(Object.keys(Diet.stock()),[]);
 engine.db.ice=savedLots;
-assert.equal(engine.libraryRecentCount,204);
+assert.equal(engine.libraryRecentCount,254);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
  ['Roner',8,ids(roner)],
- ['Nuevas',204,ids([...recentMains,...newSnacks,...sauceList])],
+ ['Infantil',50,Array.from({length:50},(_,i)=>602+i)],
+ ['Nuevas',254,ids([...recentMains,...newSnacks,...sauceList,...engine.find({},'Infantil')])],
  ['Rápidas',12,ids(quickMains)],
  ['Bocadillos',100,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],

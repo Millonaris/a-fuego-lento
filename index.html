@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>A fuego lento · Cocina para varios días</title>
-<meta name="description" content="585 recetas para desayunar, merendar o cocinar en tandas y congelar por raciones. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
+<meta name="description" content="635 recetas, incluidas 50 infantiles, para desayunar, merendar y cocinar en familia. Guarda tus favoritas, prepara la lista de la compra y cuenta las raciones que te quedan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="icon" href="olla.svg" type="image/svg+xml">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="hogar.css">
 <script defer src="productos.js"></script>
 <script defer src="recetas.js"></script>
+<script defer src="infantil.js"></script>
 <script defer src="bocados.js"></script>
 <script defer src="motor.js"></script>
 <script defer src="agenda.js"></script>
@@ -68,6 +69,37 @@
  <button type="button" class="railNext" data-ico="next" aria-label="Más categorías"></button>
  <button id="moreTypes" type="button" aria-controls="categories" aria-haspopup="dialog" aria-label="Ver todas las categorías" data-ico="tiles"><span>Categorías</span><b>Más</b></button>
 </div>
+<section id="kidsBar" aria-label="Recetas infantiles" hidden>
+ <div class="kidsIntro">
+  <strong>5 años · Cocina por tandas</strong>
+  <span>Platos de casa con las verduras trituradas o integradas en la masa.</span>
+  <details id="kidsGuide">
+   <summary>Cómo congelar <i data-ico="down"></i></summary>
+   <div>
+    <p>Elige «Plato completo» para dejar táperes listos o «Solo la base» para preparar una parte el día de servir. En cada ficha puedes elegir de 1 a 12 raciones y anotarlas en Mi congelador.</p>
+    <p>Enfría rápidamente en porciones pequeñas y congela a −18 °C o menos. Descongela en la nevera y recalienta una sola vez. Consulta los pasos de cada ficha, especialmente si lleva arroz.</p>
+    <p>Empieza con una porción pequeña y deja que pida más si tiene hambre. Las cantidades son orientativas. Ofrece agua para beber.</p>
+    <p>Lava la fruta y la verdura. Usa lácteos pasteurizados. Comprueba los alérgenos y las trazas en cada envase. La leche sin lactosa contiene proteínas de la leche.</p>
+    <p>Retira huesos y espinas, corta los bocados según su capacidad de masticar y deja templar el plato. Que coma sentada y acompañada.</p>
+    <div class="ronerLinks">
+     <a href="https://www.aesan.gob.es/AECOSAN/docs/documentos/publicaciones/seguridad_alimentaria/congelar_descongelar.pdf" target="_blank" rel="noopener">Congelación · AESAN</a>
+     <a href="https://www.food.gov.uk/print/pdf/node/4286#page=2" target="_blank" rel="noopener">Arroz · FSA</a>
+     <a target="_blank" rel="noopener" href="https://salutpublica.gencat.cat/web/.content/minisite/aspcat/promocio_salut/alimentacio_saludable/02Publicacions/pub_alim_inf/acompanyar_apats_infants/acompanyar_apats_infants_castella.pdf#page=7">Raciones de 3 a 6 años · ASPCAT</a>
+     <a target="_blank" rel="noopener" href="https://portal-public.aesan.gob.es/dam/AESAN/documentos/publicaciones/seguridad_alimentaria/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.PDF">Pescado y mercurio · AESAN</a>
+    </div>
+   </div>
+  </details>
+ </div>
+ <div class="ronerPills" role="group" aria-label="Recetas infantiles por tipo">
+  <div class="kidsMeals" role="group" aria-label="Momento del día">
+   <button data-meal-kids="">Todas</button><button data-meal-kids="comidas">Comidas</button><button data-meal-kids="cenas">Cenas</button>
+  </div>
+  <button data-keep-kids="full"><i data-ico="ice"></i>Plato completo</button><button data-keep-kids="parts"><i data-ico="split"></i>Solo la base</button>
+  <button data-kids="Pasta">Pasta</button><button data-kids="Arroz">Arroz</button>
+  <button data-kids="Carne">Carne</button><button data-kids="Pescado">Pescado</button>
+  <button data-kids="Legumbres">Legumbres</button><button data-kids="Rápidas">≤ 20 min</button>
+ </div>
+</section>
 <section id="ronerBar" aria-label="Cocina a baja temperatura" hidden>
  <details id="ronerGuide">
   <summary><i data-ico="thermo"></i><strong>65 °C · 90 min · Máx. 3 cm</strong><span>Guía de cocción</span><i data-ico="down"></i></summary>
@@ -164,8 +196,8 @@
  <div class="offlineBox">
  <h3>Cocina sin conexión</h3>
  <p id="appState" role="status">Comprobando la disponibilidad del recetario…</p>
- <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 46,1 MB</button>
- <progress id="photoProgress" max="602" value="0" aria-label="Fotos guardadas" hidden></progress>
+ <button id="savePhotos" class="btn dark" hidden>Guardar todas las fotos · 48,3 MB</button>
+ <progress id="photoProgress" max="652" value="0" aria-label="Fotos guardadas" hidden></progress>
  <p id="photoStatus" role="status"></p>
  </div>
  <p class="tiny">Solo se sincronizan los corazones si activas Favoritas en pareja. Los demás datos se guardan en este navegador. Si borras sus datos, perderás los cambios locales y tendrás que vincularlo de nuevo.</p>

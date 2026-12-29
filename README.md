@@ -4,6 +4,12 @@
 
 Las recetas distinguen entre congelar el plato entero, guardar solo la parte que conserva mejor su textura y preparar de víspera en la nevera. Consulta las instrucciones de cada ficha antes de organizar la tanda.
 
+## Infantil
+
+[Abre Infantil](https://millonaris.github.io/a-fuego-lento/#infantil) para ver [25 comidas](https://millonaris.github.io/a-fuego-lento/#infantil/comidas) y [25 cenas](https://millonaris.github.io/a-fuego-lento/#infantil/cenas) para 5 años. Usa **Plato completo** o **Solo la base** según lo que quieras congelar. En cada ficha tienes instrucciones para guardar y terminar el plato. Registra las raciones en **Mi congelador** y réstalas allí al consumirlas. La verdura va en cremas, salsas finas o masas. Puedes filtrar por plato, ingrediente o tiempo y guardar las recetas en Favoritas. Cada ficha empieza con dos raciones orientativas. Al cambiar las raciones se ajustan las cantidades y la compra. Las propuestas infantiles quedan fuera del generador de menús de adultos.
+
+Consulta las [orientaciones para familias de la Agencia de Salud Pública de Cataluña](https://salutpublica.gencat.cat/web/.content/minisite/aspcat/promocio_salut/alimentacio_saludable/02Publicacions/pub_alim_inf/acompanyar_apats_infants/acompanyar_apats_infants_castella.pdf#page=7) y las [recomendaciones de AESAN sobre pescado](https://portal-public.aesan.gob.es/dam/AESAN/documentos/publicaciones/seguridad_alimentaria/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.PDF). Comprueba siempre los ingredientes y las trazas en los envases.
+
 ## Salsas
 
 Elige una de las [32 salsas](https://millonaris.github.io/a-fuego-lento/#salsas) para cocinar aparte. Los ingredientes se ajustan de 1 a 12 raciones. Para preparar doce pechugas con tres sabores distintos, cocina cuatro raciones de cada salsa y etiqueta los recipientes con el nombre y la fecha.
@@ -141,6 +147,6 @@ Web estática con HTML, CSS y JavaScript, sin compilación. Desde la carpeta de 
 
 Los scripts principales se cargan en este orden para que las recetas puedan resolver sus ingredientes y las fichas estén disponibles al abrir el menú.
 
-`productos.js` → `recetas.js` → `bocados.js` → `motor.js` → `agenda.js` → `fichas.js` → `dieta.js` → `copias.js` → `hogar.js` → `cocina.js` → `pareja.js`
+`productos.js` → `recetas.js` → `infantil.js` → `bocados.js` → `motor.js` → `agenda.js` → `fichas.js` → `dieta.js` → `copias.js` → `hogar.js` → `cocina.js` → `pareja.js`
 
 Ejecuta `node validar-hogar.cjs` para comprobar los registros, el inventario, las preferencias y las copias. Ejecuta `node validar-menu.cjs` para comprobar el catálogo, las listas y el planificador. Ejecuta `node validar.cjs` para comprobar las recetas, las raciones, los filtros y los cálculos de hidratos. Al modificar la aplicación, actualiza la versión de la caché en `sw.js`. Al cambiar las imágenes del recetario, revisa la galería en `app.js` y `sw.js`.

@@ -50,6 +50,7 @@ const Hogar=(()=>{
  function today(){
   const row=A.day(),done=A.log(),reserve=A.upcoming(),tomo=reserve.filter(x=>x.n===1);
   const count=Object.values(D.stock()).reduce((a,b)=>a+b,0);
+  const kidsInFreezer=db.ice.reduce((n,f)=>n+(!f.previous&&by(f.id)?.kids?f.n:0),0);
   const saucesInFreezer=db.ice.reduce((n,f)=>n+(!f.previous&&by(f.id)?.sauce?f.n:0),0);
   const stockAlert=Object.entries(D.stock()).filter(([,n])=>n<=3).sort((a,b)=>a[1]-b[1]);
   const missing=D.shopping([A.weekIndex()]).rows.filter(x=>x.code&&A.stock(x.code)>0);
@@ -77,11 +78,11 @@ const Hogar=(()=>{
     ${A.day(1).map(m=>m?.x?`<p>Prepara ${qty(m.g,'g')} de ${shortSides[m.x]}.</p>`:'').join('')}
     ${!A.day(1).some(Boolean)?'<p>Organiza el menú de mañana para ver qué preparar.</p>':!tomo.length?'<p>No hay táperes reservados para mañana.</p>':''}
     <div class="jActions">${btn('tomorrow','Ver menú') }${reserve.some(x=>x.n>0)?btn('calendar','Avisos','', '','day'):''}</div></section>
-    <section class="jBox"><h3>${count+saucesInFreezer} ${count+saucesInFreezer===1?'ración congelada':'raciones congeladas'}</h3>
-    ${saucesInFreezer?`<p>${count} de platos y ${saucesInFreezer} de salsa. El menú automático usa solo los platos.</p>`:''}
+    <section class="jBox"><h3>${count+saucesInFreezer+kidsInFreezer} ${count+saucesInFreezer+kidsInFreezer===1?'ración congelada':'raciones congeladas'}</h3>
+    ${saucesInFreezer||kidsInFreezer?`<p>Menú de adultos · ${count} · Salsas · ${saucesInFreezer} · Infantil · ${kidsInFreezer}</p>`:''}
     ${stockAlert.length?'<p>Quedan pocas raciones de estos platos.</p>':''}${stockAlert.slice(0,3).map(([id,n])=>`<p>${n} × ${by(+id).name}</p>`).join('')}
     ${!count?'<p>Planifica tu próxima tanda y anota los táperes cuando estén listos.</p>':!D.state().frozen?btn('priority','Usar mi congelador','','jText','ice'):''}
-    <div class="jActions">${link('lotes','Cocinar en tandas','pot')}${link('roner','Roner','thermo')}${link('salsas','Salsas','pot')}${link('congelador','Ver todo')}</div></section>
+    <div class="jActions">${link('lotes','Cocinar en tandas','pot')}${link('infantil','Infantil','pot')}${link('roner','Roner','thermo')}${link('salsas','Salsas','pot')}${link('congelador','Ver todo')}</div></section>
     <section class="jBox"><h3>Para la compra</h3>${missing.slice(0,3).map(a=>`<p>Faltan ${qty(a.q,a.unit)} de ${esc(a.name)}.</p>`).join('')||'<p>Consulta qué necesitas para las tomas pendientes.</p>'}
     ${link('cesta','Compra del menú','basket')}</section>
    </aside></div>`;
@@ -318,7 +319,7 @@ const Hogar=(()=>{
    ${options('taste',{love:'Me encanta',yes:'La repetiría',no:'No me gusta','':'Sin valorar'})}
    ${['full','parts'].includes(r.mode)&&!isSandwich(r)?`<h4>Después de descongelar</h4>${options('thaw',{good:'Queda muy bien',bad:'Pierde textura','':'Sin probar'})}`:''}
    <label class="jCheck"><input type="checkbox" name="slow" ${current.slow?'checked':''}>Demasiado trabajo</label>
-   <p>El menú automático tendrá en cuenta tus valoraciones. Las recetas que no te gustan seguirán disponibles en el recetario.</p>
+   <p>${r.kids?'La valoración se guarda en este dispositivo.':'El menú automático tendrá en cuenta tus valoraciones. Las recetas que no te gustan seguirán disponibles en el recetario.'}</p>
    <button class="btn dark">Guardar valoración</button></form>`);
    $('#rateForm').onsubmit=e=>{
     e.preventDefault();const f=new FormData(e.target);db.ratings??={};
@@ -427,7 +428,7 @@ const Hogar=(()=>{
   if(!lots.length)return;
   const preview=()=>lots.filter((_,i)=>$('#lot'+i).checked).flatMap(f=>{
    const r=by(f.id);
-   return Array(f.n).fill(`<article><b>${esc(r.name)}</b><p>${new Date(f.date).toLocaleDateString('es-ES')} · 1 ración</p>${r.sauce?(r.parts?'Salsa · '+porPartes[r.id][1]:'Solo salsa'):r.parts?'Solo base · macros del plato terminado':'Sin guarnición extra'}<p>${total(r.macro)}</p></article>`);
+   return Array(f.n).fill(`<article><b>${esc(r.name)}</b><p>${new Date(f.date).toLocaleDateString('es-ES')} · 1 ración</p>${r.kids?'Infantil · '+esc(r.base||'Plato completo'):r.sauce?(r.parts?'Salsa · '+porPartes[r.id][1]:'Solo salsa'):r.parts?'Solo base · macros del plato terminado':'Sin guarnición extra'}<p>${total(r.macro)}</p></article>`);
   }).join('');
   open('Etiquetas por ración',`<p>Selecciona las tandas para imprimir una etiqueta por táper.</p>${lots.map((f,i)=>`<label class="jCheck"><input type="checkbox" id="lot${i}" checked> ${esc(by(f.id).name)} · ${new Date(f.date).toLocaleDateString('es-ES')} × ${f.n}</label>`).join('')}${btn('print','Imprimir etiquetas','','dark')}`);
   actions.print=()=>{const html=preview();if(!html)return;close();$('#labels').innerHTML=html;$('#labels').hidden=false;document.body.classList.add('printing');window.print()};

@@ -706,3 +706,49 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  #pairScopes button {font-size:.71rem}
  #pairBar.linked .pairSymbol {display:none}
 }
+
+/* Infantil: comidas y cenas por tandas. */
+#kidsBar {margin:16px 0 4px}
+.kidsIntro {display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:var(--soft);border-radius:16px;padding:14px 18px;font-size:.94rem;line-height:1.45;margin-bottom:14px}
+.kidsIntro>span {color:var(--muted)}
+#kidsGuide {margin-left:auto}
+#kidsGuide[open] {flex-basis:100%}
+#kidsGuide summary,.kidsStats summary {cursor:pointer;font-weight:650;padding:7px 0}
+#kidsGuide summary {display:flex;align-items:center;gap:6px;color:var(--red)}
+#kidsGuide summary::-webkit-details-marker {display:none}
+#kidsGuide summary svg {width:17px;height:17px}
+#kidsGuide[open] summary svg {transform:rotate(180deg)}
+#kidsGuide p {margin:8px 0;max-width:85ch}
+#kidsGuide .ronerLinks {margin-top:14px}
+#kidsBar .kidsMeals {display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:30px;padding:3px;margin-right:6px}
+#kidsBar .kidsMeals button:not([aria-pressed=true]) {border-color:transparent;background:transparent}
+#kidsBar .kidsMeals button:hover {border-color:var(--line)}
+#kidsBar [data-keep-kids] {display:inline-flex;justify-content:center;align-items:center;gap:6px;background:#edf5f2;color:#195447;border-color:transparent}
+#kidsBar [data-keep-kids] svg {width:17px;height:17px;flex-shrink:0}
+#kidsBar [data-keep-kids][aria-pressed=true] {background:#195447;color:#fff}
+#kidsBar [data-keep-kids]:hover {border-color:#195447}
+.cardBody .kidsMeta {color:var(--muted);font-size:.87rem;line-height:1.35;margin:6px 0 0}
+#sheet .kidsSheet .line {gap:8px;flex-wrap:wrap}
+#sheet .kidsSheet .jump {height:auto;white-space:normal;text-align:left}
+#sheet .kidsSheet .jump svg {flex-shrink:0}
+.kidsStats {border-top:1px solid var(--line);margin-top:18px;padding:8px 0}
+.kidsStats summary {font-size:.94rem}
+@media(max-width:760px){
+ #kidsBar {margin-top:10px}
+ .kidsIntro {padding:12px 14px;display:block;font-size:.87rem;margin-bottom:12px}
+ .kidsIntro>span {display:block;margin:4px 0}
+ #kidsGuide summary {min-height:36px;padding:4px 0}
+ #kidsBar .ronerPills {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #kidsBar .kidsMeals {grid-column:1/-1;margin:0}
+ #kidsBar .ronerPills>button {grid-column:span 2}
+ #kidsBar .ronerPills>[data-keep-kids] {grid-column:span 3;gap:4px}
+ #kidsBar .ronerPills button {min-width:0;padding:0 3px;min-height:44px;font-size:clamp(.76rem,3.54vw,.88rem)}
+ #grid .cardBody .kidsMeta {font-size:.76rem}
+ #grid .cardKind:has(~.kidsMeta)>span:first-child {display:block}
+ #grid .cardKind:has(~.kidsMeta) .mode {display:none}
+}
+@media(max-width:520px){
+ #sheet .kidsSheet .ronerPills {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sheet .kidsSheet .ronerPills button {min-height:44px;font-size:.88rem}
+ #sheet .kidsSheet .chill .line button {flex-basis:100%}
+}
