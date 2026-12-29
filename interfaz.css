@@ -752,3 +752,4 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  #sheet .kidsSheet .ronerPills button {min-height:44px;font-size:.88rem}
  #sheet .kidsSheet .chill .line button {flex-basis:100%}
 }
+#sheet .kidsSheet .kidsBatchTip {font-size:.92rem;border-radius:14px;padding:14px 16px;background:#edf5f2;color:#195447}

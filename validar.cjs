@@ -343,25 +343,25 @@ for(const r of quickMains){
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
 const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack&&!r.sauce&&!r.kids);
 const photoIds=Array.from({length:221},(_,i)=>i<105?313+i:i<189?434+(i-105):530+(i-189));
-assert.equal(allRecipes.length,635);
-assert.equal(new Set(ids(allRecipes)).size,635);
+assert.equal(allRecipes.length,647);
+assert.equal(new Set(ids(allRecipes)).size,647);
 // Comidas y cenas infantiles: mismo catálogo, compras y congelador, fuera del plan automático.
 {
  const kids=engine.find({},'Infantil');
- assert.deepEqual(ids(kids),Array.from({length:50},(_,i)=>602+i));
+ assert.deepEqual(ids(kids),Array.from({length:62},(_,i)=>602+i));
  for(const kidsMeal of ['comidas','cenas']){
   const rows=engine.find({kidsMeal},'Infantil');
-  assert.equal(rows.length,25);
+  assert.equal(rows.length,31);
   assert(rows.every(r=>r.kids===kidsMeal));
   assert.deepEqual(ids(rows),ids(engine.find({},'Todas','','infantil '+kidsMeal)));
  }
  assert.deepEqual(ids(engine.find({},'Todas','','meal prep')),ids(kids));
- assert.equal(engine.find({},'Infantil','full').length,24);
+ assert.equal(engine.find({},'Infantil','full').length,36);
  assert.equal(engine.find({},'Infantil','parts').length,26);
  assert.deepEqual(ids(engine.find({big:true},'Infantil')),ids(kids));
  for(const kidsType of ['Carne','Pescado','Arroz','Pasta','Rápidas','Legumbres']){
   const hits=engine.find({kidsType},'Infantil');
-  assert(hits.length&&hits.length<50,kidsType);
+  assert(hits.length&&hits.length<62,kidsType);
   if(kidsType==='Rápidas')assert(hits.every(r=>r.time<=20));
  }
  for(const r of kids){
@@ -380,7 +380,7 @@ assert.equal(new Set(ids(allRecipes)).size,635);
  engine.db.ice.push({id:620,n:8,date:Date.now()},{id:649,n:10,date:Date.now()});
  assert.deepEqual(engine.Diet.stock(),prev);
  engine.db.ice.splice(-2);
- console.log('Infantil · 25 comidas y 25 cenas · 24 platos completos y 26 bases. Compra y stock verificados.');
+ console.log('Infantil · 31 comidas y 31 cenas · 36 platos completos y 26 bases. Compra y stock verificados.');
 }
 
 
@@ -446,12 +446,12 @@ const savedLots=engine.db.ice;
 engine.db.ice=sauceList.map(r=>({id:r.id,n:2}));
 assert.deepEqual(Object.keys(Diet.stock()),[]);
 engine.db.ice=savedLots;
-assert.equal(engine.libraryRecentCount,254);
+assert.equal(engine.libraryRecentCount,266);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
  ['Roner',8,ids(roner)],
- ['Infantil',50,Array.from({length:50},(_,i)=>602+i)],
- ['Nuevas',254,ids([...recentMains,...newSnacks,...sauceList,...engine.find({},'Infantil')])],
+ ['Infantil',62,Array.from({length:62},(_,i)=>602+i)],
+ ['Nuevas',266,ids([...recentMains,...newSnacks,...sauceList,...engine.find({},'Infantil')])],
  ['Rápidas',12,ids(quickMains)],
  ['Bocadillos',100,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],

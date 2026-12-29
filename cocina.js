@@ -372,11 +372,13 @@ const sandwichFilters={
  rapidos:r=>r.time<=5,
  calientes:r=>r.hot||[37,38,39,40,41,323,367,376,380,403,450,452,457,462,463,465,466,468,495,497,499,501,503,506,508,509,511,512,516].includes(r.id)
 };
-function setLibraryHash(){
- if(page!=='inicio')return;
+function libraryPath(){
  const category=showNew?'nuevos':collectionPaths[filter];
  const target=[category,filter==='Infantil'&&criteria.kidsMeal,filter==='Bocadillos'?sandwichView:hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
- history.replaceState(null,'','#'+target);
+ return target;
+}
+function setLibraryHash(){
+ if(page==='inicio')history.replaceState(null,'','#'+libraryPath());
 }
 const ronerSources=`<div class="ronerLinks" aria-label="Fuentes de la guía">
  <a href="https://douglasbaldwin.com/sous-vide.html#Poultry" target="_blank" rel="noopener">Cocción de aves · Baldwin</a>
@@ -394,7 +396,7 @@ const sauceFilters={
  ligeras:r=>r.macro[0]<=50
 };
 const kidsTypes={
- Pasta:r=>/macarrones|espirales|espaguetis|fideos|canelones|lasana/.test(norm(r.name)),
+ Pasta:r=>/macarrones|espirales|espaguetis|fideos|canelones|lasana|coditos/.test(norm(r.name)),
  Arroz:r=>/arroz|risotto/.test(norm(r.name)),
  Carne:r=>hasIngredient(r,'carne'),
  Pescado:r=>hasIngredient(r,'pescado'),
@@ -1074,7 +1076,7 @@ function route(){
  if(refine.open)refine.close();
  if(categories.open)categories.close();
  window.Pareja?.onRoute();
- const path=location.hash.slice(1)||(typeof Hogar==='undefined'?'inicio':'hoy');
+ const path=location.hash.slice(1).replace(/^infantiles(?=\/|$)/,'infantil')||(typeof Hogar==='undefined'?'inicio':'hoy');
  if(typeof Hogar!=='undefined')Hogar.onRoute();
  if(/^receta-\d+$/.test(path)){
    const id=+path.slice(7),r=by(id)||snackByPhoto.get(id);
@@ -1084,7 +1086,7 @@ function route(){
    }
  }
  const closed=dialog.open;if(closed)dialog.close();
- if((path===page||page==='inicio'&&[...Object.values(collectionPaths),...Object.values(hashByMode),'nuevos'].includes(path.split('/')[0]))&&closed&&grid.innerHTML){if(page==='inicio'||page==='favoritas')render();else dashboard();return}
+ if(closed&&grid.innerHTML&&path===(page==='inicio'?libraryPath():page)){if(page==='inicio'||page==='favoritas')render();else dashboard();return}
  if(typeof Planner!=='undefined')Planner.dismiss();
  page=['hoy','lotes','despensa','copias','historial','dieta','productos','cesta','tandas','plan-invierno','dia','favoritas','compra','congelador','guia'].includes(path)?path:'inicio';
  $$('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+(['dia','productos','cesta'].includes(page)?'dieta':['lotes','despensa','copias','historial'].includes(page)?'hoy':page)));
@@ -1292,9 +1294,9 @@ function kidsSheet(r){
    <button class="btn dark" id="addcart" data-addcart></button>
    <details class="kidsStats"><summary>Información por ración</summary>${stats(r,false)}<p class="tiny">Estimación del plato servido. Ajusta la cantidad a su apetito.</p></details>
   </aside>
-  <section><h3>Preparación</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol>
+  <section><h3>Preparación</h3>${r.base?'<p class="kidsBatchTip"><strong>Si cocinas para congelar</strong> · '+r.freeze+'</p>':''}<ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol>
    <h3>Truco de cocina</h3><p>${r.tip}</p>
-   <p class="tiny">Para congelar, revisa antes qué parte preparar hoy y qué dejar para el día de servir.</p></section>
+   </section>
   </div>
   <div class="chill"><h3>${ico('ice')} ${portion}</h3>
    <h4>Para congelar</h4><p>${r.freeze}</p>

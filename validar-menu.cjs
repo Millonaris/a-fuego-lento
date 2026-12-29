@@ -564,7 +564,7 @@ for(const id of rollSnacks){
  console.log(count,'dulces con estevia opcional. Cantidad por molde, ajuste y compra comprobados.');
 }
 const images=new Set();
-for(let id=0;id<652;id++){
+for(let id=0;id<664;id++){
  const img=fs.readFileSync('img/'+id+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  const hash=require('node:crypto').createHash('sha256').update(img).digest('hex');
@@ -649,5 +649,5 @@ assert.deepEqual(manual[2],{...D.breakfast(108),lock:true});
 assert.equal(D.replaceMeal(day,1,227)[1].x,0);
 st.simple=false;D.generate(week);
 assert.equal(new Set(st.week.flat().filter(m=>m.template!=null).map(m=>m.template)).size,14);
-console.log(swaps,'sustituciones probadas. 221 desayunos y meriendas, 332 platos, 32 salsas, 50 infantiles, 652 imágenes.');
+console.log(swaps,'sustituciones probadas. 221 desayunos y meriendas, 332 platos, 32 salsas, 62 infantiles, 664 imágenes.');
 checkEntrypoint();
