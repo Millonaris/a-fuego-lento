@@ -711,6 +711,9 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
 #kidsBar {margin:16px 0 4px}
 .kidsIntro {display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:var(--soft);border-radius:16px;padding:14px 18px;font-size:.94rem;line-height:1.45;margin-bottom:14px}
 .kidsIntro>span {color:var(--muted)}
+#kidsNew {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:24px;border:1px solid #edc3af;background:#fff2eb;color:#a33915;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+#kidsNew:hover {border-color:currentColor}
+#kidsNew[aria-pressed=true] {color:white;background:#ad3b14;border-color:#ad3b14}
 #kidsGuide {margin-left:auto}
 #kidsGuide[open] {flex-basis:100%}
 #kidsGuide summary,.kidsStats summary {cursor:pointer;font-weight:650;padding:7px 0}
@@ -735,7 +738,10 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
 .kidsStats summary {font-size:.94rem}
 @media(max-width:760px){
  #kidsBar {margin-top:10px}
- .kidsIntro {padding:12px 14px;display:block;font-size:.87rem;margin-bottom:12px}
+ .kidsIntro {padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 6px;font-size:.87rem;margin-bottom:12px}
+ .kidsIntro>strong,.kidsIntro>span,#kidsGuide[open] {grid-column:1/-1}
+ #kidsNew {justify-self:start;padding:0 11px}
+ #kidsGuide[open] {margin-left:0;min-width:0}
  .kidsIntro>span {display:block;margin:4px 0}
  #kidsGuide summary {min-height:36px;padding:4px 0}
  #kidsBar .ronerPills {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}

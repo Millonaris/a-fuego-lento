@@ -374,7 +374,7 @@ const sandwichFilters={
 };
 function libraryPath(){
  const category=showNew?'nuevos':collectionPaths[filter];
- const target=[category,filter==='Infantil'&&criteria.kidsMeal,filter==='Bocadillos'?sandwichView:hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
+ const target=[category,filter==='Infantil'&&criteria.kidsMeal,filter==='Infantil'&&criteria.kidsNew&&'nuevas',filter==='Bocadillos'?sandwichView:hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
  return target;
 }
 function setLibraryHash(){
@@ -396,7 +396,7 @@ const sauceFilters={
  ligeras:r=>r.macro[0]<=50
 };
 const kidsTypes={
- Pasta:r=>/macarrones|espirales|espaguetis|fideos|canelones|lasana|coditos/.test(norm(r.name)),
+ Pasta:r=>/macarrones|espirales|espaguetis|fideos|canelones|lasana(?! blanca de patata)|coditos|noquis|fideua|raviol|triangulos de pasta/.test(norm(r.name)),
  Arroz:r=>/arroz|risotto/.test(norm(r.name)),
  Carne:r=>hasIngredient(r,'carne'),
  Pescado:r=>hasIngredient(r,'pescado'),
@@ -407,6 +407,7 @@ function updateBar(list){
  const kids=filter==='Infantil';
  $('#kidsBar').hidden=!kids;
  if(kids){
+   $('#kidsNew').setAttribute('aria-pressed',String(!!criteria.kidsNew));
    for(const el of $$('#kidsBar [data-meal-kids]'))el.setAttribute('aria-pressed',String((criteria.kidsMeal||'')===el.dataset.mealKids));
    for(const el of $$('#kidsBar [data-keep-kids]'))el.setAttribute('aria-pressed',String(kind.value===el.dataset.keepKids));
    for(const el of $$('#kidsBar [data-kids]'))el.setAttribute('aria-pressed',String(criteria.kidsType===el.dataset.kids));
@@ -660,7 +661,8 @@ sauces.forEach((sauce,i)=>libraryOrder.splice(4+(interval+1)*i,0,sauce));
 // Alternar comidas y cenas infantiles sin modificar el orden de Mi dieta.
 const kidsLunch=kidsBook.filter(r=>r.kids==='comidas'),kidsDinner=kidsBook.filter(r=>r.kids==='cenas');
 const kidsOrder=kidsLunch.flatMap((r,i)=>[r,kidsDinner[i]]);
-kidsOrder.forEach((r,i)=>libraryOrder.splice(5+i*12,0,r));
+const kidsInterval=(libraryOrder.length-5)/kidsOrder.length;
+kidsOrder.forEach((r,i)=>libraryOrder.splice(5+i+Math.floor(i*kidsInterval),0,r));
 const libraryRecentCount=libraryOrder.filter(r=>r.recent).length;
 rail.innerHTML=collections.map(([name,id,,short])=>
  `<button type="button" aria-label="${name}" title="${name}" data-filter="${name}">${categoryIcon(id)}<span>${short||name}</span></button>`
@@ -723,6 +725,7 @@ function balanceLeft(){
 }
 function satisfies(r,f,b){
  if(!Agenda.matches(r,f))return false;
+ if(filter==='Infantil'&&f.kidsNew&&!r.kidsNew)return false;
  if(filter==='Infantil'&&(f.kidsMeal&&r.kids!==f.kidsMeal||Object.hasOwn(kidsTypes,f.kidsType)&&!kidsTypes[f.kidsType](r)))return false;
  if(r.kids&&(f.day||f.fat==='remaining'))return false;
  if(filter==='Salsas'&&Object.hasOwn(sauceFilters,f.sauce)&&!sauceFilters[f.sauce](r))return false;
@@ -761,6 +764,7 @@ function pill(label,fn,clear=false){
 function entries(f){
  const e=[];
  if(filter==='Infantil'){
+  if(f.kidsNew)e.push(['Infantiles nuevas',()=>{delete f.kidsNew}]);
   if(f.kidsMeal)e.push([f.kidsMeal==='comidas'?'Comidas':'Cenas',()=>{delete f.kidsMeal}]);
   if(Object.hasOwn(kidsTypes,f.kidsType))e.push([f.kidsType,()=>{delete f.kidsType}]);
  }
@@ -1011,7 +1015,7 @@ function activeFilters(){
  if(zone.value)labels.push([zone.value,()=>{zone.value='';const keep=country.value;setCountries();country.value=keep}]);
  if(country.value)labels.push([country.value,()=>{country.value=''}]);
  if(kind.value)labels.unshift([conservation.find(row=>row[0]===kind.value)[1],()=>{kind.value=''}]);
- if(filter!=='Todas')labels.unshift([showNew?'Selección de guisos':filter,()=>{filter='Todas';sandwichView='';delete criteria.sauce;delete criteria.kidsMeal;delete criteria.kidsType;showNew=false;chips()}]);
+ if(filter!=='Todas')labels.unshift([showNew?'Selección de guisos':filter,()=>{filter='Todas';sandwichView='';delete criteria.sauce;delete criteria.kidsNew;delete criteria.kidsMeal;delete criteria.kidsType;showNew=false;chips()}]);
  $('#useSaved').hidden=!db.searchPreset;strip.replaceChildren();strip.hidden=!labels.length||(labels.length===1&&filter!=='Todas'&&!db.searchPreset);
  if(strip.hidden)return;
  for(const [label,remove] of labels)strip.append(pill(label,()=>{remove();setLibraryHash();render()},true));
@@ -1069,7 +1073,11 @@ function reset(to='inicio'){
  sandwichView=path[0]==='bocadillos'&&Object.hasOwn(sandwichFilters,path[1])?path[1]:'';
  filter=showNew?'Guisos':Object.keys(collectionPaths).find(k=>path.includes(collectionPaths[k]))||'Todas';
  if(filter==='Bocadillos')kind.value='';
- if(filter==='Infantil'&&['comidas','cenas'].includes(path[1]))criteria.kidsMeal=path[1];
+ if(filter==='Infantil'){
+   if(path.includes('nuevas'))criteria.kidsNew=true;
+   const meal=path.find(part=>part==='comidas'||part==='cenas');
+   if(meal)criteria.kidsMeal=meal;
+ }
  sort.value='default';chips();render();
 }
 function route(){
@@ -1101,6 +1109,10 @@ document.addEventListener('click',e=>{
  if(d.fav){const id=+d.fav;db.fav=isFav(id)?db.fav.filter(x=>x!==id):[...db.fav,id];save();window.Pareja?.changed(id,isFav(id));$$('[data-fav="'+id+'"]').forEach(x=>{x.classList.toggle('on',isFav(id));x.setAttribute('aria-pressed',isFav(id))});if((page==='favoritas'||criteria.fav)&&!dialog.open)render()}
  else if(d.slide){slide=(slide+featuredMeals.length+Number(d.slide))%featuredMeals.length;featured();hero.querySelector('[data-slide="'+d.slide+'"]').focus({preventScroll:true})}
  else if('method' in d){draftMethod=d.method;refreshDraft()}
+ else if('kidsNew' in d){
+   if(criteria.kidsNew)delete criteria.kidsNew;else criteria.kidsNew=true;
+   setLibraryHash();render();
+ }
  else if('mealKids' in d){
    if(d.mealKids)criteria.kidsMeal=d.mealKids;else delete criteria.kidsMeal;
    setLibraryHash();render();
