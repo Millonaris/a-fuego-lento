@@ -344,24 +344,32 @@ const Hogar=(()=>{
  function cook(id,n){
   const r=A.recipe(id),cooked=r.snack?(r.batch||1):n;
   const variants={base:r.batch?['Precalienta el horno a 175 °C con calor arriba y abajo. Forra un molde de 22 × 10 cm con papel de horno.',...r.steps,'Comprueba el centro con un palillo y hornea unos minutos más si sale con masa cruda. Deja enfriar y corta en '+cooked+' partes iguales.']:r.steps};
-  if(r.roner||r.sauce)variants.base=[...r.steps,r.freeze,r.finish];
+  if(r.roner)variants.base=[...r.steps,r.freeze,r.finish];
+  if(r.sauce){
+   variants.base=r.tm6;
+   if(r.traditional)variants.traditional=r.traditional;
+   if(r.mode!=='fresh')variants.freeze=[r.freeze];
+   variants.serve=[r.finish,r.side];
+  }
   if(r.kids){
    variants.freeze=[r.freeze,'Enfría en porciones pequeñas y congela a −18 °C o menos. Si lleva arroz cocido, enfríalo y congélalo en la primera hora.'];
    variants.serve=['Descongela la ración en la nevera.',r.finish,'Recalienta una sola vez hasta alcanzar 75 °C en el centro. Deja templar la comida y corta los bocados antes de servir.'];
   }
   if(A.pressure.includes(id))variants.pressure=pressure(r);
   if(A.air.includes(id))variants.air=air(r);
-  const title={base:r.kids?'Preparar':'Original',freeze:'Congelar',serve:'Al servir',pressure:'Olla exprés',air:'Freidora de aire'};
+  const title={base:r.sauce?'TM6':r.kids?'Preparar':'Original',traditional:'Tradicional',freeze:'Congelar',serve:'Al servir',pressure:'Olla exprés',air:'Freidora de aire'};
   let step=0,mode='base',wake=null,alive=true,interval=null,end=0;
   const summary=r.snack?`<small>${cooked} ${cooked===1?'ración':'raciones'}${r.batch?' · Un molde':''}</small>`:`<label class="kSize">Raciones <select id="cookCount">${Array.from({length:12},(_,i)=>`<option ${i+1===n?'selected':''}>${i+1}</option>`).join('')}</select></label>`;
   open('Modo cocina',`<div class="jRow">${pic(r.id)}<div><b>${esc(r.name)}</b>${summary}</div></div>
     ${Object.keys(variants).length>1?`<div class="jActions">${Object.keys(variants).map(v=>btn('method',title[v],v)).join('')}</div>`:''}
+    ${allergenNotice(r)}${r.sauce?sauceAllergy+'<p class="tm6Guide">'+tm6Guide+'</p><div class="tm6Batch" id="kBatch"></div>':''}
     <details class="kItems"></details>
     <div id="kStep"></div>
-    <section class="kTimer"><div class="jActions"><label>Min <input aria-label="Minutos del temporizador" type="number" value="${r.roner?ronerBase.minutes:5}" min="0.1" max="480" step="0.1" inputmode="decimal" id="kMin"></label>${btn('timer','Iniciar','','','clock')}<strong id="kLeft"></strong></div>
+    <section class="kTimer"><div class="jActions"><label><span id="kUnit">Min</span> <input aria-label="Minutos del temporizador" type="number" value="${r.roner?ronerBase.minutes:5}" min="0.1" max="480" step="0.1" inputmode="decimal" id="kMin"></label>${btn('timer','Iniciar','','','clock')}<strong id="kLeft"></strong></div>
     ${r.roner?'<small>Para el baño, inicia los 90 minutos cuando el agua vuelva a 65 °C tras la última bolsa.</small>':''}
     <p id="kAlert" role="status"></p></section><small id="wake"></small><small> El temporizador funciona mientras mantengas abierto el modo cocina.</small>`,true);
   function quantities(count){
+   if(r.sauce)$('#kBatch').innerHTML=tm6Batch(r,count);
    const items=r.snack?A.needs(r,cooked):r.ingredients.map(([q,unit,name])=>({q:q*count/4,unit,name}));
    $('.kItems').innerHTML=`<summary>Ingredientes · <span id="kItems">0</span>/${items.length}</summary>
     ${items.map(a=>`<label class="jCheck"><input type="checkbox"><span>${esc(a.name)}</span><b>${qty(a.q,a.unit)}</b></label>`).join('')}
@@ -371,8 +379,19 @@ const Hogar=(()=>{
   if(!r.snack)$('#cookCount').onchange=e=>{quantities(+e.target.value);$('.kItems').open=true};
   function paint(){
     const a=variants[mode],final=step===a.length-1;
+    if(r.sauce&&!interval){
+     const duration=mode==='base'&&a[step].match(/ · (\d+) (min|s) \/ /);
+     const sec=duration?.[2]==='s',field=$('#kMin');
+     $('#kUnit').textContent=sec?'Seg':'Min';
+     field.setAttribute('aria-label',(sec?'Segundos':'Minutos')+' del temporizador');
+     field.max=sec?'3600':'480';
+     field.min=sec?'1':'0.1';
+     field.step=sec?'1':'0.1';
+     field.value=duration?duration[1]:'';
+     $('#kAlert').textContent='';
+    }
     for(const b of $$('[data-act=method]'))b.setAttribute('aria-pressed',String(b.dataset.n===mode));
-    $('#kStep').innerHTML=`<div><span>Paso ${step+1} de ${a.length}</span><progress max="${a.length}" value="${step+1}"></progress></div><p>${esc(a[step])}</p>
+    $('#kStep').innerHTML=`<div><span>Paso ${step+1} de ${a.length}</span><progress max="${a.length}" value="${step+1}"></progress></div>${r.sauce&&mode==='base'?tm6Step(a[step],'p'):'<p>'+esc(a[step])+'</p>'}
      ${mode==='pressure'?`<a target="_blank" rel="noopener" href="${reference}">Tabla orientativa de Tefal</a>`:''}
      <div class="jActions">${step?btn('prev','Anterior'):''}${btn('nextStep',final?'He terminado':'Siguiente',id,'dark',final?'check':'next')}</div>`;
   }
@@ -397,7 +416,7 @@ const Hogar=(()=>{
   actions.timer=()=>{
    if(interval){stop();return}
    const field=$('#kMin');if(!field.reportValidity()||!+field.value)return;
-   end=Date.now()+60000*Number(field.value);$('#kAlert').textContent='';$('[data-act=timer]').textContent='Parar';interval=setInterval(tick,500);tick();
+   end=Date.now()+($('#kUnit').textContent==='Seg'?1000:60000)*Number(field.value);$('#kAlert').textContent='';$('[data-act=timer]').textContent='Parar';interval=setInterval(tick,500);tick();
   };
   actions.method=v=>{mode=v;step=0;paint()};
   actions.prev=()=>{step--;paint()};

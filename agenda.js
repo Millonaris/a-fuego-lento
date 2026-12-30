@@ -10,7 +10,7 @@ const Agenda=(()=>{
  const photo=m=>m?.id||Diet.snacks[m?.template??m?.photo]?.image||((m?.template??m?.photo)!=null?313+(m.template??m.photo):0);
  const recipe=id=>by(id)||snackByPhoto.get(id);
  const rating=id=>db.ratings?.[id]||{};
- const allowed=id=>rating(id).taste!=='no';
+ const allowed=id=>rating(id).taste!=='no'&&!recipe(id)?.crustaceanAlert;
  function rank(id,frozen=false){
   const p=rating(id);
   return (p.taste==='love'?4:p.taste==='yes'?2:0)+(isFav(id)?1:0)+(frozen?(p.thaw==='good'?2:p.thaw==='bad'?-6:0):0)-(p.slow?2:0);

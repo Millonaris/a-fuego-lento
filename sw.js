@@ -3,13 +3,13 @@
 const BASE=self.registration.scope;
 const at=path=>new URL(path,BASE).href;
 const PREFIX='afuegolento-'+new URL(BASE).pathname+'-';
-const VERSION=PREFIX+'1055cd0df255';
-const GALLERY=PREFIX+'galeria-7fa5fc881eab2ec9';
+const VERSION=PREFIX+'db55ddab720f';
+const GALLERY=PREFIX+'galeria-80d04372455be569';
 const files=["./", "productos.js", "recetas.js", "infantil.js", "bocados.js", "motor.js", "agenda.js", "fichas.js", "dieta.js", "copias.js", "hogar.js", "cocina.js", "pareja.js", "hogar.css", "dieta.css", "interfaz.css", "actualizar.js", "estilo.css", "app.js", "manifest.webmanifest", "olla.svg", "icono-192.png", "icono-512.png", "icono-adaptable.png", "fonts/dm-sans-latin-wght-normal.woff2", "fonts/fraunces-latin-standard-normal.woff2", "fonts/fraunces-latin-standard-italic.woff2"];
 const main=new Set(files.map(at));
 // Estos diez bocadillos ahora llevan el pan de bonÀrea. El resto de fotos se puede reutilizar.
 const changedPhotos=new Set([446,459,494,509,530,532,534,536,538,540].map(i=>at('img/'+i+'.webp')));
-const images=new Set(Array.from({length:702},(_,i)=>at('img/'+i+'.webp')));
+const images=new Set(Array.from({length:772},(_,i)=>at('img/'+i+'.webp')));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  await Promise.all(files.map(async path=>{
@@ -62,8 +62,9 @@ self.addEventListener('fetch',ev=>{
     const cached=await cache.match(href);
     if(cached)return cached;
     // Las nuevas tandas infantiles conservan las fotos de las ediciones anteriores.
-    if(GALLERY===PREFIX+'galeria-7fa5fc881eab2ec9'){
-      const prior=await caches.match(href,{cacheName:PREFIX+'galeria-b97c3cfe0d7d2d7a'})
+    if(GALLERY===PREFIX+'galeria-80d04372455be569'){
+      const prior=await caches.match(href,{cacheName:PREFIX+'galeria-7fa5fc881eab2ec9'})
+        ||await caches.match(href,{cacheName:PREFIX+'galeria-b97c3cfe0d7d2d7a'})
         ||await caches.match(href,{cacheName:PREFIX+'galeria-167630a7cdc21e88'})
         ||await caches.match(href,{cacheName:PREFIX+'galeria-4aaf60f2aefd762a'})
         ||await caches.match(href,{cacheName:PREFIX+'galeria-d89a176440f8c3b3'})

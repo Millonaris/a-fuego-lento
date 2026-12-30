@@ -94,6 +94,7 @@ const conservation=[
  ['fresh','Al momento','clock','Monta estas recetas al servir para conservar la textura.']
 ];
 for(const dish of kidsBook)if(dish.base)porPartes[dish.id]=[dish.base,dish.finish];
+for(const sauce of sauces)if(sauce.base&&!porPartes[sauce.id])porPartes[sauce.id]=[sauce.base,sauce.acabado];
 function whenServing(id){const t=porPartes[id][1];return t[0].toLowerCase()+t.slice(1)}
 function splitText(r){
  const [first]=porPartes[r.id];
@@ -319,7 +320,7 @@ for(const r of recipesById.values()){
  r.group=r.section?r.section:r.pie?'Horno':r.stew?'Guisos':r.id<=36?'Fajitas':r.id<=41?'Bocadillos':r.id<=48||r.id===53||r.id>=67?'Ensaladas':r.id<=52?'Tortillas':r.id>=55&&r.id<=60?'Pizzas':r.id<=64?'Horno':'Pasta';
  r.cold=!!enFrio[r.id];r.parts=!!porPartes[r.id];
  // Los pedidos anteriores aún usan r.parts para calcular el contenido de la compra.
- r.mode=isSandwich(r)||r.quick&&!r.stew?'fresh':r.cold?'cold':r.parts?'parts':'full';
+ r.mode=(r.sauce&&r.mode==='fresh')||isSandwich(r)||r.quick&&!r.stew?'fresh':r.cold?'cold':r.parts?'parts':'full';
  const foodNames=r.ingredients.filter(i=>!i[2].startsWith('caldo')).map(i=>i[2]).join(' ');
  r.beans=/frijoles|gandules|carillas|judías rojas|habichuelas|garbanzos|alubias|lentejas|judiones|judías (blancas|pintas)|habas/.test(foodNames);
  const base=pairings(r);
@@ -374,7 +375,7 @@ const sandwichFilters={
 };
 function libraryPath(){
  const category=showNew?'nuevos':collectionPaths[filter];
- const target=[category,filter==='Infantil'&&criteria.kidsMeal,filter==='Infantil'&&criteria.kidsNew&&'nuevas',filter==='Bocadillos'?sandwichView:hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
+ const target=[category,filter==='Salsas'&&criteria.sauceNew&&'nuevas',filter==='Salsas'&&criteria.saucePair,filter==='Infantil'&&criteria.kidsMeal,filter==='Infantil'&&criteria.kidsNew&&'nuevas',filter==='Bocadillos'?sandwichView:hashByMode[kind.value]].filter(Boolean).join('/')||'inicio';
  return target;
 }
 function setLibraryHash(){
@@ -388,10 +389,16 @@ const ronerSources=`<div class="ronerLinks" aria-label="Fuentes de la guía">
 $('#ronerTips').innerHTML=`<div><b>Prepara las bolsas</b><p>${ronerBase.prep}</p><p>${ronerBase.sear}</p></div>
  <div><b>Cocina la tanda</b><p>${ronerBase.cook}</p><p>Prepara la salsa aparte mientras se cocina la carne. Si vas a comer ahora, abre la bolsa y sirve directamente con la salsa.</p></div>
  <div><b>Guarda y recalienta</b><p>${ronerBase.chill} ${ronerBase.freeze}</p><p>${ronerBase.reheat}</p></div>${ronerSources}`;
+const saucePairs={carne:'Carnes',pescado:'Pescados',pollo:'Pollo',pavo:'Pavo',cerdo:'Cerdo',ternera:'Ternera'};
+function sauceMatches(r,pair){
+ return pair==='carne'?r.pairs.some(p=>p!=='pescado'):r.pairs.includes(pair);
+}
+const sauceAllergy=`<div class="tm6Allergy" role="note"><strong>Alergia a crustáceos</strong> · Revisa cada envase, también caldos, condimentos y salsas. Descarta los que indiquen crustáceos, posibles trazas o te generen dudas. Evita el contacto cruzado en la pescadería, en el vaso, la tapa y los utensilios.</div>`;
+$('#sauceAllergy').innerHTML=sauceAllergy;
 const sauceFilters={
- cremosas:r=>[570,571,572,573,576,578,582,585,588,589,593,594,596,597,599,600,601].includes(r.id),
- fruta:r=>[574,580,582,583,584,585,586,587,591].includes(r.id),
- huerta:r=>r.id>=592||[571,572,575,577,578,579,581].includes(r.id),
+ cremosas:r=>r.tags?.includes('cremosas')||[570,571,572,573,576,578,582,585,588,589,593,594,596,597,599,600,601].includes(r.id),
+ fruta:r=>r.tags?.includes('fruta')||[574,580,582,583,584,585,586,587,591].includes(r.id),
+ huerta:r=>r.tags?.includes('huerta')||(r.id>=592&&r.id<=601)||[571,572,575,577,578,579,581].includes(r.id),
  rapidas:r=>r.time<=20,
  ligeras:r=>r.macro[0]<=50
 };
@@ -419,6 +426,11 @@ function updateBar(list){
  $('#sauceBar').hidden=filter!=='Salsas';
  if(filter==='Salsas')for(const el of $$('#sauceBar [data-sauce]')){
    el.setAttribute('aria-pressed',String((criteria.sauce||'')===el.dataset.sauce));
+ }
+ if(filter==='Salsas'){
+   $('[data-sauce-new]').setAttribute('aria-pressed',String(!!criteria.sauceNew));
+   for(const el of $$('[data-sauce-pair]'))el.setAttribute('aria-pressed',String(criteria.saucePair===el.dataset.saucePair));
+   for(const el of $$('[data-sauce-keep]'))el.setAttribute('aria-pressed',String(kind.value===el.dataset.sauceKeep));
  }
  const showRoner=filter==='Roner';
  $('#ronerBar').hidden=!showRoner;
@@ -579,8 +591,13 @@ function storageNote(r,detail=false){
  if(r.kids||isSandwich(r)||!r.parts&&!r.cold)return '';
  return `<div class="nextday${detail?' breakdown':''}${r.cold?' fridgeNote':''}">${r.cold?enFrio[r.id]:splitText(r)}</div>`;
 }
+function allergenNotice(r){
+ if(!r.crustaceanAlert)return '';
+ const label=r.crustaceanAlert==='contains'?'Contiene crustáceos':'Revisa el preparado por posible presencia de crustáceos';
+ return '<div class="tm6Allergy" role="note"><strong>'+label+'</strong></div>';
+}
 function card(r){
- const context=r.kids?'Infantil · '+(r.kids==='comidas'?'Comida':'Cena'):r.sauce?'Salsa':r.roner?'Roner · 65 °C':r.quick?r.quick:r.world?r.origin:r.pie?'Pastel de carne':r.snack?(r.basic?'Básico':r.group):r.group;
+ const context=r.kids?'Infantil · '+(r.kids==='comidas'?'Comida':'Cena'):r.sauce?'Salsa · TM6':r.roner?'Roner · 65 °C':r.quick?r.quick:r.world?r.origin:r.pie?'Pastel de carne':r.snack?(r.basic?'Básico':r.group):r.group;
  const tag=r.breadType==='chapata'?'Cristal · bonÀrea':isSandwich(r)?(r.families.find(f=>!['Carne o pescado','Pescado'].includes(f))||'Bocadillo'):context;
  const label=r.sideX?pairingNote(r):'';
  const cost=sort.value==='price'||criteria.affordable?Agenda.price(r):null;
@@ -589,7 +606,7 @@ function card(r){
   <span class="time">${ico('clock')}${r.time} min</span></div>
   <div class="cardBody">
    <div class="cardKind${r.sauce?' sauceKind':''}"><span>${tag}</span>${storageBadge(r)}</div>
-   <h3>${r.name}</h3>
+   <h3>${r.name}</h3>${allergenNotice(r)}
    ${page==='favoritas'&&window.Pareja?.linked()?window.Pareja.label(r.id):''}
    ${r.kids?`<p class="kidsMeta">${r.base?'Congela · '+r.base:'Congela el plato completo'}</p>`:`<div class="facts">
     <strong>${ico('flame')}${r.kcal} kcal</strong>
@@ -624,6 +641,9 @@ function enrich(r){
  const names=r.ingredients.map(i=>norm(i[2]));
  const core=names.filter(s=>!s.startsWith('caldo')).join(' ');
  r.products=names.join(' ');
+ // Alerta sobre los ingredientes identificados, sin clasificar otros platos como libres de alérgenos.
+ if(/\b(langostinos?|gambas?|crustaceos?|bogavante|cigalas?|camarones?|cangrejos?)\b/.test(r.products))r.crustaceanAlert='contains';
+ else if(/\bpasta de curry|curry (rojo|massaman)|kimchi|salsa de pescado\b/.test(r.products))r.crustaceanAlert='check';
  r.families=Object.keys(proteinFamilies).filter(name=>proteinFamilies[name](core));
  r.veg=!/\b(pollo|pavo|ternera|vacuno|jamon|melva|sardinillas|cordero|cerdo|atun|salmon|bonito|bacalao|merluza|abadejo|pescadilla|langostinos?|caballa|anchoa|pescado|kimchi)\b/.test(r.products);
  r.lean=!names.some(s=>s.startsWith('aceite '));
@@ -631,7 +651,7 @@ function enrich(r){
  r.oven=/\b(horno|hornea\w*|gratina\w*)/.test(norm(r.steps.join(' ')).replaceAll('papel de horno',''));
  r.amount=names.filter(s=>s!=='agua').length;
  if(r.sauce){
-   r.key+=' salsa salsas'+(sauceFilters.cremosas(r)?' cremosa cremosas':'')+(sauceFilters.fruta(r)?' fruta frutas':'')+(sauceFilters.huerta(r)?' huerta':'')+(sauceFilters.ligeras(r)?' ligera ligeras':'');
+   r.key+=' salsa salsas thermomix tm6 '+r.pairs.join(' ')+(sauceFilters.cremosas(r)?' cremosa cremosas':'')+(sauceFilters.fruta(r)?' fruta frutas':'')+(sauceFilters.huerta(r)?' huerta':'')+(sauceFilters.ligeras(r)?' ligera ligeras':'');
  }
  r.key+=(r.sauce||r.snack||r.kids?'':' comidas y cenas')+' '+norm(r.families.filter(f=>f!=='Carne o pescado').join(' '))+(r.veg?' sin carne':'')+(r.oven?' horno':' sin horno')+(r.lean?' sin aceite':'');
 }
@@ -707,8 +727,8 @@ function naturalQuery(r,input){
   if(term==='salsas'&&!invert){if(!r.sauce)return false;continue}
   if(term==='bocadillos'&&!invert){if(!isSandwich(r))return false;continue}
   if(term==='nuevas'||term==='recientes'){if((invert||token.startsWith('-'))?r.recent:!r.recent)return false;continue}
-  if(r.sauce&&!invert&&['pollo','pavo','merluza','ternera','cerdo','pescado'].includes(term)&&words.includes('para '+term)){
-    if(!norm(r.side).includes(term==='pescado'?'merluza':term))return false;
+  if(r.sauce&&!invert&&['pollo','pavo','merluza','ternera','cerdo','carne','carnes','pescado','pescados'].includes(term)&&words.includes('para '+term)){
+    if(term==='merluza'?!norm(r.side).includes(term):!sauceMatches(r,term.replace(/s$/,'')))return false;
     continue;
   }
   if(invert||token.startsWith('-')){
@@ -728,6 +748,7 @@ function satisfies(r,f,b){
  if(filter==='Infantil'&&f.kidsNew&&!r.kidsNew)return false;
  if(filter==='Infantil'&&(f.kidsMeal&&r.kids!==f.kidsMeal||Object.hasOwn(kidsTypes,f.kidsType)&&!kidsTypes[f.kidsType](r)))return false;
  if(r.kids&&(f.day||f.fat==='remaining'))return false;
+ if(filter==='Salsas'&&(f.sauceNew&&!r.latestSauce||f.saucePair&&!sauceMatches(r,f.saucePair)))return false;
  if(filter==='Salsas'&&Object.hasOwn(sauceFilters,f.sauce)&&!sauceFilters[f.sauce](r))return false;
  if(f.basic&&!r.basic)return false;
  const sweet=r.snack&&r.kind[0]==='D';
@@ -768,6 +789,8 @@ function entries(f){
   if(f.kidsMeal)e.push([f.kidsMeal==='comidas'?'Comidas':'Cenas',()=>{delete f.kidsMeal}]);
   if(Object.hasOwn(kidsTypes,f.kidsType))e.push([f.kidsType,()=>{delete f.kidsType}]);
  }
+ if(filter==='Salsas'&&f.sauceNew)e.push(['50 salsas nuevas',()=>{delete f.sauceNew}]);
+ if(filter==='Salsas'&&f.saucePair)e.push([saucePairs[f.saucePair],()=>{delete f.saucePair}]);
  if(filter==='Salsas'&&Object.hasOwn(sauceFilters,f.sauce)){
    const label=$('#sauceBar [data-sauce="'+f.sauce+'"]').textContent;
    e.push([label,()=>{delete f.sauce}]);
@@ -1015,7 +1038,7 @@ function activeFilters(){
  if(zone.value)labels.push([zone.value,()=>{zone.value='';const keep=country.value;setCountries();country.value=keep}]);
  if(country.value)labels.push([country.value,()=>{country.value=''}]);
  if(kind.value)labels.unshift([conservation.find(row=>row[0]===kind.value)[1],()=>{kind.value=''}]);
- if(filter!=='Todas')labels.unshift([showNew?'Selección de guisos':filter,()=>{filter='Todas';sandwichView='';delete criteria.sauce;delete criteria.kidsNew;delete criteria.kidsMeal;delete criteria.kidsType;showNew=false;chips()}]);
+ if(filter!=='Todas')labels.unshift([showNew?'Selección de guisos':filter,()=>{filter='Todas';sandwichView='';delete criteria.sauce;delete criteria.saucePair;delete criteria.sauceNew;delete criteria.kidsNew;delete criteria.kidsMeal;delete criteria.kidsType;showNew=false;chips()}]);
  $('#useSaved').hidden=!db.searchPreset;strip.replaceChildren();strip.hidden=!labels.length||(labels.length===1&&filter!=='Todas'&&!db.searchPreset);
  if(strip.hidden)return;
  for(const [label,remove] of labels)strip.append(pill(label,()=>{remove();setLibraryHash();render()},true));
@@ -1045,7 +1068,7 @@ function render(){
  }
  const sorter=compareOrder(sort.value,average()[2]);
  if(sorter)list.sort(sorter);
- pool=list;$('#lottery').disabled=!pool.length;
+ pool=list.filter(r=>!r.crustaceanAlert);$('#lottery').disabled=!pool.length;
  activeFilters();
  $('#results').textContent=criteria.day?'Se tienen en cuenta las calorías y la grasa disponibles en Mi día para el plato que ves.':'';
  $('#heading').innerHTML=(page==='favoritas'?(window.Pareja?.title()||'Mis favoritas'):filter==='Nuevas'?'Recetas nuevas':filter==='Mundo'?'Cocinas del mundo':filter==='Pasteles'?'Pasteles de carne':showNew?'Selección de guisos':filter==='Invierno'?'Guisos de invierno':filter==='Guisos'?'Guisos y estofados':filter!=='Todas'?filter:'Recetario')+'<span class="resultnum">'+list.length+'</span>';
@@ -1073,6 +1096,11 @@ function reset(to='inicio'){
  sandwichView=path[0]==='bocadillos'&&Object.hasOwn(sandwichFilters,path[1])?path[1]:'';
  filter=showNew?'Guisos':Object.keys(collectionPaths).find(k=>path.includes(collectionPaths[k]))||'Todas';
  if(filter==='Bocadillos')kind.value='';
+ if(filter==='Salsas'){
+   if(path.includes('nuevas'))criteria.sauceNew=true;
+   const pair=path.find(p=>Object.hasOwn(saucePairs,p));
+   if(pair)criteria.saucePair=pair;
+ }
  if(filter==='Infantil'){
    if(path.includes('nuevas'))criteria.kidsNew=true;
    const meal=path.find(part=>part==='comidas'||part==='cenas');
@@ -1124,6 +1152,18 @@ document.addEventListener('click',e=>{
  else if('kids' in d){
    if(d.kids===criteria.kidsType)delete criteria.kidsType;else criteria.kidsType=d.kids;
    render();
+ }
+ else if('sauceNew' in d){
+   if(criteria.sauceNew)delete criteria.sauceNew;else criteria.sauceNew=true;
+   setLibraryHash();render();
+ }
+ else if('saucePair' in d){
+   if(criteria.saucePair===d.saucePair)delete criteria.saucePair;else criteria.saucePair=d.saucePair;
+   setLibraryHash();render();
+ }
+ else if('sauceKeep' in d){
+   kind.value=kind.value===d.sauceKeep?'':d.sauceKeep;
+   setLibraryHash();render();
  }
  else if('sauce' in d){
    if(!d.sauce||criteria.sauce===d.sauce)delete criteria.sauce;
@@ -1198,7 +1238,7 @@ function ing(){
  $('#addcart').innerHTML=ico('basket')+(db.cart[cur.id]?(db.cart[cur.id]===count&&garnish===(db.sides[cur.id]?.x||0)&&(!garnish||grams===db.sides[cur.id]?.grams)?'Ver lista de la compra':'Actualizar la compra'):'Añadir a la compra');
  const btn=$('#addice');
  if(btn)btn.innerHTML=ico('ice')+'Anotar '+count+(count===1?' ración':' raciones');
- if(cur.sauce)sauceYield();else if(!cur.kids)total();
+ if(cur.sauce){sauceYield();$('#tm6Batch').innerHTML=tm6Batch(cur,count)}else if(!cur.kids)total();
 }
 function recipeCover(r){
  return `<div class="bar"><button class="round" data-back aria-label="Cerrar receta">${ico('close')}</button>${fav(r)}</div>
@@ -1211,6 +1251,9 @@ function recipeCover(r){
 const sauceBases={
  pollo:['pechuga de pollo sin piel',180],
  pavo:['pechuga de pavo fresca',180],
+ cerdo:['lomo de cerdo fresco sin grasa visible',180],
+ ternera:['filetes de ternera para plancha',180],
+ bacalao:['lomo de bacalao al punto de sal descongelado',200],
  merluza:['merluza fresca sin piel ni espinas',200]
 };
 function sauceServing(r,base,weight,rice){
@@ -1228,38 +1271,59 @@ function sauceYield(){
  const net=Number(weight.value);
  $('#sauceYield').textContent=net>0&&net<=50000?'≈ '+qty(net/count,'g')+' por ración':'Divide el peso neto entre '+count+'.';
 }
+const tm6Guide='Estos programas son para 4 raciones. Respeta el máximo de 2,2 l. A partir de 95 °C coloca el cestillo sobre la tapa en lugar del cubilete. Antes de triturar en caliente, para el motor, espera a que cese el hervor, quita el cestillo y coloca el cubilete. Sube la velocidad poco a poco, sin calor ni Turbo.';
+function tm6Batch(r,n){
+ const times=Math.floor(n/4),extra=n%4;
+ const intro=times>0?times+(times===1?' tanda':' tandas')+' de 4'+(extra?' y otra de '+extra:'')+'.':'Tanda de '+n+'.';
+ const note=extra?' Para menos de 4 raciones, comprueba que las cuchillas alcancen la mezcla y vigila la reducción. Si hay muy poca cantidad, prepara 4 raciones.':'';
+ if(n<=4)return '<p>'+intro+note+'</p>';
+ const list=size=>'<strong>Por tanda de '+size+'</strong><ul>'+r.ingredients.map(([q,u,k])=>'<li><span>'+k+'</span><b>'+qty(q*size/4,u)+'</b></li>').join('')+'</ul>';
+ return '<p>'+intro+' Mantén los tiempos de cada tanda.'+note+'</p><details><summary>Ver ingredientes por tanda</summary>'+list(4)+(extra?list(extra):'')+'</details>';
+}
+function tm6Step(step,tag='li'){
+ const text=step.replace(/ · (\d+ (?:min|s) \/ [^.]*vel\. \d+(?: a \d+)?)\./,(_,program)=>{
+   const lid=/(?:95|100|105|110|115|120)\s*°C/.test(program)?'Cestillo sobre la tapa':'Cubilete';
+   return '.<strong class="tm6Program">'+program+' · '+lid+'</strong>';
+ });
+ return '<'+tag+'>'+text+'</'+tag+'>';
+}
 function sauceSheet(r){
  garnish=0;grams=0;recipeRef=null;
  $('#sheet').innerHTML=`${recipeCover(r)}<div class="inset sauceSheet">
- <div class="label">${ico('clock')} Salsa · ${r.time} min · ${r.active} min activos</div>
+ <div class="label">${ico('clock')} TM6 · ${r.time} min · ${r.active} min activos</div>
  <h2 id="rtitle">${r.name}</h2><p>${r.desc}</p>
+ <p class="tm6Pairs"><strong>Para</strong> ${r.pairs.map(p=>saucePairs[p].toLowerCase()).join(' · ')}</p>
+ ${sauceAllergy}
  <div class="sauceStats"><strong>Una ración de salsa</strong>${stats(r,false)}</div>
- <button class="jump" data-jump>${ico(r.parts?'split':'ice')} ${storageTitle[r.mode]}</button>${storageNote(r,true)}
+ <button class="jump" data-jump>${ico(r.mode==='fresh'?'clock':r.parts?'split':'ice')} ${storageTitle[r.mode]}</button>${storageNote(r,true)}
  ${typeof Hogar!=='undefined'?Hogar.tools(r):''}
  <div class="goRecipe"><button data-recipe-part="aside">Ingredientes</button><button data-recipe-part="section">Preparación</button><button data-jump>Conservación</button></div>
  <div class="cols"><aside><h3>Ingredientes</h3><div class="line"><strong>Raciones</strong><div id="portions"></div></div>
  <div class="ronerPills" role="group" aria-label="Raciones de salsa">${[4,8,12].map(n=>'<button data-roner-batch="'+n+'">'+n+' raciones</button>').join('')}</div>
- <ul id="foods"></ul><p class="tiny">Pulsa la cámara para consultar el producto y sus nutrientes. La compra incluye solo los ingredientes de la salsa.</p>
+ <div class="tm6Batch" id="tm6Batch"></div><ul id="foods"></ul><p class="tiny">Pulsa la cámara para consultar el producto y sus nutrientes. La compra incluye solo los ingredientes de la salsa.</p>
  <button class="btn dark" id="addcart" data-addcart></button></aside>
- <section><h3>Preparación</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol>
+ <section><h3>Thermomix TM6</h3><p class="tm6Guide">${tm6Guide}</p>
+ <ol>${r.tm6.map(tm6Step).join('')}</ol>
+ ${r.traditional?'<details class="tm6Other"><summary>Preparación tradicional</summary><ol>'+r.traditional.map(t=>'<li>'+t+'</li>').join('')+'</ol></details>':''}
  <h3>Cómo servirla</h3><p>${r.side}</p></section></div>
  <div class="build sauceMix"><h3>Combina tu salsa</h3>
  <p>Elige carne o pescado sin salsa y añade arroz si quieres. Las recetas de Roner ya cuentan su propia salsa.</p>
  <div class="ronerPills" role="group" aria-label="Carne o pescado">
- <button data-base="">Sin extra</button><button data-base="pollo">Pollo</button><button data-base="pavo">Pavo</button><button data-base="merluza">Merluza</button></div>
+ <button data-base="">Sin extra</button><button data-base="pollo">Pollo</button><button data-base="pavo">Pavo</button><button data-base="cerdo">Cerdo</button><button data-base="ternera">Ternera</button><button data-base="merluza">Merluza</button><button data-base="bacalao">Bacalao</button></div>
  <div class="sauceField" id="baseRow" hidden><label for="baseWeight">Peso en crudo (g)</label><input id="baseWeight" type="number" min="1" max="2000" step="1" inputmode="numeric" required></div>
  <strong>Arroz blanco cocido</strong>
  <div class="ronerPills" role="group" aria-label="Arroz cocido por ración"><button data-rice="0">Sin arroz</button><button data-rice="125">1 vasito <span>125 g</span></button><button data-rice="250">2 vasitos <span>250 g</span></button></div>
  <strong id="mixTitle"></strong><div id="macros" aria-live="polite"></div><button class="btn dark" id="saveSauce">${ico('day')} Añadir a Mi día</button></div>
- <div class="chill"><h3>${ico('ice')} Del congelador al plato</h3>
+ <div class="chill"><h3>${r.mode==='fresh'?ico('clock')+' Al momento':ico('ice')+' Del congelador al plato'}</h3>
  <p>${r.freeze}</p>
- ${r.parts?'<p><strong>Al servir,</strong> '+whenServing(r.id)+'</p>':''}
+
  <div class="sauceField"><label for="sauceWeight">Peso final de la salsa (g)</label><input type="number" id="sauceWeight" inputmode="decimal" min="0.1" max="50000" step="any" placeholder="Opcional"></div>
  <output id="sauceYield" for="sauceWeight"></output>
- <h4>Cómo recalentarla</h4><p>${r.finish}</p>
- <div class="ronerLinks"><a href="https://www.aesan.gob.es/AECOSAN/docs/documentos/publicaciones/seguridad_alimentaria/congelar_descongelar.pdf" target="_blank" rel="noopener">Congelación · AESAN</a><a href="https://aesan.gob.es/actualidad/campanyas-seguridad-alimentaria/campania_verano" target="_blank" rel="noopener">Recalentado · AESAN</a></div>
+ <h4>${r.mode==='fresh'?'Cómo servirla':'Cómo recalentarla'}</h4><p>${r.finish}</p>
+ <div class="ronerLinks"><a href="https://globalsupport.vorwerk.com/hc/es/articles/5615387394460-Lo-que-hay-que-saber-sobre-el-uso-del-cubilete-TM6" target="_blank" rel="noopener">Uso del cubilete · Vorwerk</a><a href="https://portal-public.aesan.gob.es/dam/jcr%3Aba066bf6-210a-4533-9a62-0491ae37a388/Cuadriptico_Alergias_Alimentarias_interactivo.pdf" target="_blank" rel="noopener">Alergias · AESAN</a></div>
+ ${r.mode==='fresh'?'':`<div class="ronerLinks"><a href="https://www.aesan.gob.es/AECOSAN/docs/documentos/publicaciones/seguridad_alimentaria/congelar_descongelar.pdf" target="_blank" rel="noopener">Congelación · AESAN</a><a href="https://aesan.gob.es/actualidad/campanyas-seguridad-alimentaria/campania_verano" target="_blank" rel="noopener">Recalentado · AESAN</a></div>
  <div class="line"><strong>Mi congelador</strong><div class="iceBtns"><button class="btn dark" id="addice" data-addice="all"></button></div></div>
- <p class="tiny">Guarda solo la salsa. Cuando uses una ración, réstala en Mi congelador.</p></div></div>`;
+ <p class="tiny">Guarda solo la salsa. Cuando uses una ración, réstala en Mi congelador.</p>`}</div></div>`;
  let base='',rice=0,entry;
  const field=$('#baseWeight'),submit=$('#saveSauce');
  function calculate(){
@@ -1328,7 +1392,7 @@ function recipe(r){
    cur=null;
    $('#sheet').innerHTML=`${recipeCover(r)}
    <div class="inset snackInset"><div class="label">${ico('clock')} ${r.time} min · Desayuno o merienda</div>
-    <h2 id="rtitle">${r.name}</h2>${typeof Hogar!=='undefined'?Hogar.tools(r):''}${Planner.snackDetails(r.template)}</div>`;
+    <h2 id="rtitle">${r.name}</h2>${allergenNotice(r)}${typeof Hogar!=='undefined'?Hogar.tools(r):''}${Planner.snackDetails(r.template)}</div>`;
    if(!dialog.open)dialog.showModal();
    dialog.scrollTop=0;return;
  }
@@ -1349,7 +1413,7 @@ function recipe(r){
  const available=[...r.options,...(legacy?[garnish]:[])];
  const flexible=!r.baseCarb||legacy;
  $('#sheet').innerHTML=`${recipeCover(r)}<div class="inset">
- <div class="label">${ico(r.roner?'thermo':'pot')} ${r.roner?'Roner · ':''}${r.active} min de trabajo activo${r.stew||r.pie||r.roner?' · Sin aceite añadido':''}</div>${r.recent?"":locality(r)}<h2 id="rtitle">${r.name}</h2><p>${r.desc}</p>
+ <div class="label">${ico(r.roner?'thermo':'pot')} ${r.roner?'Roner · ':''}${r.active} min de trabajo activo${r.stew||r.pie||r.roner?' · Sin aceite añadido':''}</div>${r.recent?"":locality(r)}<h2 id="rtitle">${r.name}</h2>${allergenNotice(r)}<p>${r.desc}</p>
  ${r.roner?'<div class="ronerFacts">'+ico('thermo')+'65 °C · 90 min de baño · Máx. 3 cm</div>':''}<div id="servingStats"></div>
  <p class="tiny" id="servingCaption"></p>
  ${r.mode==='fresh'?'':`<button class="jump" data-jump>${ico(r.cold?'fridge':r.parts?'split':'ice')} ${storageTitle[r.mode]}</button>`}

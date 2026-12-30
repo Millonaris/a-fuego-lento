@@ -12,7 +12,13 @@ Consulta las [orientaciones para familias de la Agencia de Salud Pública de Cat
 
 ## Salsas
 
-Elige una de las [32 salsas](https://millonaris.github.io/a-fuego-lento/#salsas) para cocinar aparte. Los ingredientes se ajustan de 1 a 12 raciones. Para preparar doce pechugas con tres sabores distintos, cocina cuatro raciones de cada salsa y etiqueta los recipientes con el nombre y la fecha.
+Las [50 salsas nuevas](https://millonaris.github.io/a-fuego-lento/#salsas/nuevas) se pueden filtrar por [carnes](https://millonaris.github.io/a-fuego-lento/#salsas/nuevas/carne) y [pescados](https://millonaris.github.io/a-fuego-lento/#salsas/nuevas/pescado). Algunas combinan con ambos. Las 32 originales conservan la opción de preparación tradicional.
+
+Las recetas de esta sección se han formulado sin crustáceos. Revisa las etiquetas en cada compra, evita las posibles trazas y el contacto cruzado. Las referencias de la tienda y los valores nutricionales orientativos no acreditan la ausencia de alérgenos. La revisión de recetas se limita a Salsas. Fuera de la sección, se han marcado aparte los platos con langostinos y algunos preparados que requieren comprobar el envase. El generador de menús y «Sorpréndeme» omiten esos platos. Los menús guardados y las elecciones manuales se mantienen.
+
+Los programas de Thermomix TM6 se indican para tandas de cuatro raciones. Sigue las instrucciones de seguridad de Vorwerk, incluido el uso del cestillo sobre la tapa a partir de 95 °C.
+
+Elige una de las [102 salsas](https://millonaris.github.io/a-fuego-lento/#salsas) para cocinar aparte. Los ingredientes se ajustan de 1 a 12 raciones. Para preparar doce pechugas con tres sabores distintos, cocina cuatro raciones de cada salsa y etiqueta los recipientes con el nombre y la fecha.
 
 El cálculo de **Mi día** parte de una ración de salsa. Puedes añadir carne o pescado sin salsa, pesados en crudo, y uno o dos vasitos de arroz blanco cocido. En los platos de Roner ya se incluye la salsa de la receta. **Compra** y **Congelador** guardan solo la tanda de salsa. Descuenta las raciones de salsa con el botón de restar. El menú automático sigue eligiendo platos completos.
 

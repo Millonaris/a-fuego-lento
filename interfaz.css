@@ -759,3 +759,25 @@ dialog :is(h1,h2,h3,h4),#personal :is(h2,h3,h4),.bar:before,.snackShelf b,.swapP
  #sheet .kidsSheet .chill .line button {flex-basis:100%}
 }
 #sheet .kidsSheet .kidsBatchTip {font-size:.92rem;border-radius:14px;padding:14px 16px;background:#edf5f2;color:#195447}
+
+/* Salsas TM6 */
+#sauceBar .ronerPills {margin-block:9px}
+.tm6Allergy {border-left:3px solid #bf5128;border-radius:4px 12px 12px 4px;color:#693317;background:#fff2e6;font-size:.92rem;line-height:1.45;margin:12px 0 16px;padding:12px 15px}
+#sauceBar [data-sauce-new][aria-pressed=false] {color:#963411;border-color:#ffc1a8;background:var(--tint)}
+.tm6Program {display:block;margin:7px 0;padding:9px 12px;background:#e8f4ec;color:#204e37;border-radius:10px;font-size:.93rem;font-weight:650;line-height:1.5;font-variant-numeric:tabular-nums}
+.tm6Pairs {margin:8px 0;color:var(--red)}
+.tm6Batch,.tm6Guide,#sheet .tm6Guide {background:#f6f5f2;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.91rem;line-height:1.48;margin-bottom:15px}
+.tm6Batch p {margin:0}
+.tm6Batch summary,.tm6Other summary {margin:6px 0;font-weight:650;color:var(--red);cursor:pointer}
+.tm6Batch ul {padding:0;list-style:none}
+.tm6Batch li {display:flex;justify-content:space-between;gap:12px}
+.tm6Batch li b {white-space:nowrap}
+.cardBody .tm6Allergy {font-size:.84rem;margin:6px 0;padding:6px 9px}
+@media(max-width:760px){
+ #sauceBar .tm6Focus {grid-template-columns:repeat(12,minmax(0,1fr))}
+ #sauceBar .tm6Focus button {grid-column:span 3}
+ #sauceBar .tm6Focus button:nth-child(-n+3) {grid-column:span 4}
+ #sauceBar .ronerPills button {white-space:normal;line-height:1.1;min-height:44px}
+ #sheet .sauceMix .ronerPills [data-base] {flex:1 0 22%}
+ .tm6Allergy {font-size:.87rem}
+}

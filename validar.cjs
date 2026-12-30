@@ -42,7 +42,7 @@ function loadKitchen(saved={}){
  const code=files.map(read).join('\n;\n')+`
  return {by,ProductCard,Agenda,Copias,localStorage,document,recipes,order,porPartes,featuredMeals,recentCount,libraryRecentCount,winterCount,db,Diet,menuFoods,foodsMarket,foodIndex,
   snackBook,sides,shortSides,shoppingPairs,legacyProducts,ingredientEstimates,storeReady,referenceFor,nutrientBase,
-  preferred,portion,sauceServing,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
+  preferred,portion,sauceServing,tm6Step,tm6Batch,compareOrder,compareDish,pairing,plateIntro,naturalQuery,hasIngredient,card,reset,
   equivalentSide,servingSide,fit,getFoods,recipe,sideTypes,sidePresets,sideSelect,sideHint,sideGroups,Planner,Bread,
   satisfies:(r,f,b={fat:80,kcal:2800})=>satisfies(r,{...blankFilters(),...f},b),
   find:(f={},category='Todas',mode='',q='')=>{
@@ -72,7 +72,8 @@ assert.deepEqual(counts(recipes),{full:283,parts:23,cold:12,fresh:14});
 assert.deepEqual(counts(guisos),{full:257,parts:5});
 assert.deepEqual(counts(nuevos),{full:24});
 assert(!guisos.some(r=>r.ingredients.some(i=>i[2].includes("aceite"))));
-assert(!/sofri|sofrí|pocha la|calienta el aceite/i.test(src));
+// El índice de búsqueda de guisos añade «sin sofrito». Se revisa todo el plato salvo ese índice.
+assert(!/sofri|sofrí|pocha la|calienta el aceite/i.test(JSON.stringify(recipes.map(({key,...dish})=>dish))));
 assert.equal(order.length,332);assert.equal(new Set(order).size,332);
 assert.equal(recipes.length,332);
 assert.equal(guisos.length,262);
@@ -343,8 +344,8 @@ for(const r of quickMains){
 const {Diet}=engine,allRecipes=engine.find(),snacks=allRecipes.filter(r=>r.snack);
 const findPlates=(...args)=>engine.find(...args).filter(r=>!r.snack&&!r.sauce&&!r.kids);
 const photoIds=Array.from({length:221},(_,i)=>i<105?313+i:i<189?434+(i-105):530+(i-189));
-assert.equal(allRecipes.length,685);
-assert.equal(new Set(ids(allRecipes)).size,685);
+assert.equal(allRecipes.length,755);
+assert.equal(new Set(ids(allRecipes)).size,755);
 // Comidas y cenas infantiles: mismo catálogo, compras y congelador, fuera del plan automático.
 {
  const kids=engine.find({},'Infantil');
@@ -425,25 +426,79 @@ assert.deepEqual(ids(engine.find({protein:'25',time:'10'},'Desayunos y meriendas
 // Las familias nuevas amplían las categorías anteriores, incluidos los bocadillos del recetario de platos.
 const newSnacks=snacks.filter(r=>Diet.snacks[r.template].family);
 assert.equal(newSnacks.length,104);
+const flagged=allRecipes.filter(r=>r.crustaceanAlert);
+assert.deepEqual(ids(flagged.filter(r=>r.crustaceanAlert==='contains')),[45,534,556]);
+assert.deepEqual(ids(flagged.filter(r=>r.crustaceanAlert==='check')),[19,131,132,133,134,136,139,140,150]);
+for(const r of flagged){
+ assert(!engine.Agenda.allowed(r.id),r.name);
+ assert.match(engine.card(r),/crustáceos/,r.name);
+}
 const sauceList=engine.find({},'Salsas');
-assert.deepEqual(ids(sauceList),Array.from({length:32},(_,i)=>570+i));
+const originalSauces=sauceList.filter(r=>r.id<=601),latestSauces=sauceList.filter(r=>r.id>=722);
+assert.deepEqual(ids(sauceList),[...Array.from({length:32},(_,i)=>570+i),...Array.from({length:70},(_,i)=>702+i)]);
+assert.equal(new Set(sauceList.map(r=>r.name)).size,102);
 assert.deepEqual(ids(engine.find({},'Todas','','salsas')),ids(sauceList));
-assert.deepEqual(counts(sauceList),{full:29,parts:3});
-for(const [group,term,n] of [['rapidas','rápidas',13],['fruta','con fruta',9],['cremosas','cremosas',17],['huerta','de la huerta',17]]){
+for(const term of ['tm6','thermomix'])assert.deepEqual(ids(engine.find({},'Todas','',term)),ids(sauceList));
+assert.deepEqual(counts(originalSauces),{full:29,parts:3});
+assert.deepEqual(counts(sauceList),{full:70,parts:22,fresh:10});
+assert.deepEqual(ids(engine.find({sauceNew:true},'Salsas')),ids(latestSauces));
+assert.deepEqual(ids(engine.find({market:true},'Salsas')),ids(sauceList.filter(r=>r.storeReady)));
+for(const saucePair of ['carne','pescado','pollo','pavo','cerdo','ternera']){
+ const match=r=>r.pairs.some(p=>saucePair==='carne'?p!=='pescado':p===saucePair);
+ assert.deepEqual(ids(engine.find({saucePair},'Salsas')),ids(sauceList.filter(match)),saucePair);
+ assert.deepEqual(ids(engine.find({},'Todas','','salsas para '+saucePair)),ids(sauceList.filter(match)),saucePair);
+ assert.deepEqual(ids(engine.find({saucePair,sauceNew:true},'Salsas')),ids(latestSauces.filter(match)),saucePair);
+}
+for(const [group,term,n] of [['rapidas','rápidas',7],['fruta','con fruta',9],['cremosas','cremosas',17],['huerta','de la huerta',17],['ligeras','ligeras',17]]){
  const filtered=engine.find({sauce:group},'Salsas');
- assert.equal(filtered.length,n);
+ assert.equal(filtered.filter(r=>r.id<=601).length,n,group);
+ const matches=r=>group==='rapidas'?r.time<=20:group==='ligeras'?r.macro[0]<=50:r.tags.includes(group);
+ assert.deepEqual(ids(filtered.filter(r=>r.id>=702)),ids(sauceList.filter(r=>r.id>=702&&matches(r))),group);
  assert.deepEqual(ids(engine.find({},'Todas','','salsas '+term)),ids(filtered));
 }
 assert(engine.find({},'Todas','','salsas para pollo').some(r=>r.id===570));
+// Control del texto y de las referencias del catálogo. Las trazas dependen de la etiqueta de cada envase.
+const crustaceans=/crust[aá]ce[oa]|gamb[ao]|langost|kril|cangrej|carabiner[oa]|n[eé]cora|bogavant|galera|camar[oó]n|cigala|centoll|buey de mar|percebe|marisc|bisque|fumet|caldo de pescado|shrimp|prawn|crab|lobster/i;
+const tm6Program=/\b(\d+) (min|s) \/ (?:(\d+) °C \/ )?(?:giro inverso \/ )?vel\. (\d+)(?: a (\d+))?\./;
 for(const r of sauceList){
- assert(r.storeReady&&r.sauce&&r.active<=r.time&&r.steps.length>=3&&!r.options.length&&r.lean,r.name);
- assert(r.macro[0]>0&&r.macro[0]<100&&r.macro[3]<7,r.name);
+ const label=r.id+' · '+r.name;
+ assert(r.sauce&&r.active>0&&r.active<=r.time&&!r.options.length&&r.side&&r.finish&&r.freeze,label);
+ assert.equal(r.latestSauce,r.id>=722,label);
+ assert.equal(!!r.base,r.mode==='parts',label);
+ assert(r.pairs.length&&r.pairs.every(p=>['pollo','pavo','cerdo','ternera','pescado'].includes(p)),label);
+ assert(Array.isArray(r.tm6)&&r.tm6.length>=3,label);
+ assert.deepEqual(r.steps,r.tm6,label);
+ assert.doesNotMatch(JSON.stringify(r),crustaceans,label);
+ let seconds=0,programs=0;
+ for(const step of r.tm6){
+  assert(typeof step==='string'&&step.trim(),label);
+  assert.doesNotMatch(step,/\bturbo\b/i,label);
+  if(!step.includes('vel.'))continue; // También hay acabados manuales, horno y sartén.
+  assert.match(step,tm6Program,label+' · '+step);
+  const [,duration,unit,temp,speed,end=speed]=step.match(tm6Program);
+  assert(+duration>0&&+speed>=1&&+speed<=+end&&+end<=10,label);
+  if(temp)assert(+temp<=120&&+end<=3,label);
+  assert(engine.tm6Step(step).includes(+temp>=95?'Cestillo sobre la tapa':'Cubilete'),label+' · '+step);
+  seconds+=duration*(unit==='min'?60:1);
+  programs++;
+ }
+ assert(programs>=2&&seconds<=60*r.time,label);
+ assert(r.macro[0]>0&&r.macro.every(v=>Number.isFinite(v)&&v>=0),label);
+ if(r.id<=601)assert(r.storeReady&&r.lean&&r.macro[0]<100&&r.macro[3]<7,label);
+ if(r.id>=722)assert(r.storeReady,label);
  assert.equal(engine.by(r.id),r);
  const macros=[0,0,0,0];
- for(const [q,u,k] of r.ingredients){
-  const p=referenceFor(k);assert.equal(p.unit,u);assert(storeReady(p)&&q>0);
+ let complete=true;
+ for(const [q,u,k,...values] of r.ingredients){
+  const p=referenceFor(k),ingredient=label+' · '+k;
+  assert(p&&Number.isFinite(q)&&q>0,ingredient);
+  assert.equal(p.unit,u,ingredient);
+  assert.deepEqual(values,p.values,ingredient);
+  assert.doesNotMatch(JSON.stringify(p),crustaceans,ingredient);
+  complete&&=storeReady(p);
   p.values.forEach((v,i)=>macros[i]+=v*q/nutrientBase(p)/4);
  }
+ assert.equal(r.storeReady,complete,label);
  assertNutrients(r.macro,macros,r.name);
  assert.deepEqual(engine.sauceServing(r,'',0,0).values,Diet.round(macros));
  for(const rice of [0,125,250]){
@@ -452,16 +507,19 @@ for(const r of sauceList){
  }
  assert(!order.includes(r)&&fs.statSync('img/'+r.id+'.webp').size>10000,r.name);
 }
+assert.match(engine.tm6Batch(engine.by(722),8),/2 tandas de 4/);
+assert.match(engine.tm6Batch(engine.by(722),10),/2 tandas de 4 y otra de 2/);
+assert.match(engine.tm6Batch(engine.by(722),12),/3 tandas de 4/);
 const savedLots=engine.db.ice;
 engine.db.ice=sauceList.map(r=>({id:r.id,n:2}));
 assert.deepEqual(Object.keys(Diet.stock()),[]);
 engine.db.ice=savedLots;
-assert.equal(engine.libraryRecentCount,304);
+assert.equal(engine.libraryRecentCount,374);
 const newFamilyIds=family=>ids(newSnacks.filter(r=>Diet.snacks[r.template].family===family));
 const categories=[
  ['Roner',8,ids(roner)],
  ['Infantil',100,Array.from({length:100},(_,i)=>602+i)],
- ['Nuevas',304,ids([...recentMains,...newSnacks,...sauceList,...engine.find({},'Infantil')])],
+ ['Nuevas',374,ids([...recentMains,...newSnacks,...sauceList,...engine.find({},'Infantil')])],
  ['Rápidas',12,ids(quickMains)],
  ['Bocadillos',100,[37,38,39,40,41,318,323,326,333,363,367,376,380,395,403,436,437,442,443,444,...newFamilyIds('bocadillo')]],
  ['Tostadas francesas',13,[348,...newFamilyIds('francesa')]],
